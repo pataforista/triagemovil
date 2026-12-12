@@ -141,3 +141,5 @@ un paciente crónico no se suelta sin seguimiento; 12 contrasta con 48 (COVID, c
 Incidencia: mi lista inicial sumaba 71 porque omití el caso 33 (pánico situacional); con él, CE = 21. Se asignó a CE por criterio mío, sin que el revisor lo viera en la tabla.
 
 **Revisión completa:** los 186 casos tienen destino cerrado.
+
+**Adenda (v2.9.1):** caso nuevo «Psicosis puerperal estable» → HOSPITAL (puérpera día 12, delirio de sustitución, sin ideación de daño, orientada, afebril). Total: 187 casos.

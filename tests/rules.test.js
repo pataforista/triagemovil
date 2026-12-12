@@ -132,7 +132,7 @@ test('revisión clínica: destinos decididos por el revisor', () => {
 });
 
 test('los destinos nuevos tienen casos y su destino coincide con su categoría', () => {
-  assert.equal(CASES_HOSPITAL.length, 12);
+  assert.equal(CASES_HOSPITAL.length, 13);
   assert.equal(CASES_REF_CE.length, 11);
   assert.equal(CASES_ALTA.length, 47);
   assert.equal(CASES_CE.length, 37);

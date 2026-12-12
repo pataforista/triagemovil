@@ -204,6 +204,7 @@ export const CASES_HOSPITAL = [
     { type: "HOSPITAL", score: 190, sprite: "🌪️", diag: "Depresión agitada", txt: ["Estoy triste pero no paro de moverme."], vitals: ["FC 105 | TA 130/85"] },
     { type: "HOSPITAL", score: 190, sprite: "💘", diag: "Hipomanía sexual", txt: ["5 desconocidos esta semana, nada me para."], vitals: ["FC 98 | Conductas de riesgo"] },
     { type: "HOSPITAL", score: 190, sprite: "👁️", diag: "Psicosis Breve", txt: ["El vecino me espía."], vitals: ["FC 90 | Sin agresividad actual"] },
+    { type: "HOSPITAL", score: 190, sprite: "🤱", diag: "Psicosis puerperal estable", txt: ["Creo que cambiaron a mi bebé en el hospital; no se parece a mí."], vitals: ["Post-parto día 12 | FC 92 | TA 118/76 | Temp 36.8°C | Orientada | Insomnio 3 noches | Delirio de sustitución | Sin ideación de daño a sí misma ni al bebé | Acompañada por su madre"], nota: "Ingreso con vigilancia y valoración de TEC si no responde; el bebé queda con la familia. Si aparece ideación de daño al bebé o a sí misma, desorganización grave o fiebre: URGENCIAS." },
 ];
 
 // ======================== CASOS REFERIR A CE ========================

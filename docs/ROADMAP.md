@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.9.0`
+Última actualización: **2026-12-12** · versión `2.9.1`
 
 ---
 
@@ -147,7 +147,7 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos (186): ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 12 · REF_CE 11 · REF_URG 17 · Trampa 30 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 18).
+Inventario actual de casos (187): ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 30 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 18).
 El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
@@ -275,7 +275,6 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
-- [ ] Escribir un caso de psicosis puerperal estable (sin ideación de daño) con destino HOSPITAL.
 - [ ] Decidir el peso de REF_URG en guardias altas (~20 % en la 8); opción recomendada: bajar las trampas REF_URG allí.
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
@@ -294,6 +293,11 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.9.1 · Caso nuevo: psicosis puerperal estable → HOSPITAL
+- Caso 187: puérpera día 12, delirio de sustitución del bebé, orientada, afebril, sin ideación de daño y acompañada. Contrasta con los dos casos puerperales de URGENCIAS (ideación de daño al bebé) y con la depresión posparto moderada (CE).
+- Nota educativa: ingreso con vigilancia y valoración de TEC; si aparece ideación de daño, desorganización grave o fiebre, URGENCIAS.
+- Inventario: HOSPITAL 13 (total 187). Resuelto el pendiente «psicosis puerperal estable».
 
 ### 2026-12-12 · 2.9.0 · Revisión de ALTA completa (72 casos) · los 186 casos revisados
 - Se quedan en ALTA (47): situacionales y autolimitados, fobias específicas, reaseguro tras datos normales y posparto leve (EPDS 8, con red de apoyo).
