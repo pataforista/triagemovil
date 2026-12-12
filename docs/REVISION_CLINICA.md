@@ -74,3 +74,14 @@ institución (antes decía «se refiere a urgencias», que contradecía el desti
 de daño al bebé o a sí misma: HOSPITAL o URGENCIAS». «Costocondritis» se mantiene en CE por decisión del revisor.
 
 Con esto **ya no queda ningún caso en «falta confirmar»**. Siguen sin revisar los 129 casos clásicos de ALTA, OBS y UCE.
+
+## Bloque 6 · UCE sin revisar, médicos vs psiquiátricos · CONFIRMADO y aplicado (v2.7.0)
+
+Regla: se queda lo psiquiátrico y la agitación; lo orgánico se refiere, salvo maniobras básicas de estabilización.
+
+- **REFERIR a urgencias (10):** sobredosis, intento suicida violento, sobredosis de tricíclicos, ahorcamiento frustrado, suicidio frustrado (arma),
+  broncoaspiración, hemorragia digestiva masiva, insuficiencia respiratoria, hiponatremia sintomática, golpe de calor.
+- **URGENCIAS con nota (2):** intoxicación por opioides (naloxona IV) y status epiléptico (benzodiacepina IV); ambos se refieren si no responden.
+- **URGENCIAS, psiquiátricos y agitación (10, sin cambio):** agitación violenta, intoxicación cocaína/metanfetamina, plan suicida letal, psicosis puerperal,
+  agitación homicida, fuga psicomotriz, psicotoxicosis, infanticidio inminente, psicosis con autoagresión, psicosis puerperal con infanticidio.
+- **Frontera pendiente (7):** delirium tremens (106, 116, 127), SNM (107), catatonia maligna (108, 118), encefalitis anti-NMDA (113).

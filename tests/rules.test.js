@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargesAfter, eliminateOptions, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
-import { categoryWeights, generatePatient, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_UCE } from '../src/data/patients.js';
+import { categoryWeights, generatePatient, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
 
@@ -135,6 +135,8 @@ test('los destinos nuevos tienen casos y su destino coincide con su categoría',
   assert.equal(CASES_HOSPITAL.length, 8);
   assert.equal(CASES_REF_CE.length, 6);
   assert.equal(CASES_CE.length, 12);
+  assert.equal(CASES_REF_URG.length, 10);
+  assert.ok(CASES_REF_URG.every((c) => c.type === 'REF_URG' && c.score === 180));
   for (const [dest, pool] of [['HOSPITAL', CASES_HOSPITAL], ['REF_CE', CASES_REF_CE], ['CE', CASES_CE]]) {
     for (const c of pool) assert.equal(c.type, dest, `${c.diag} no es ${dest}`);
   }
@@ -142,7 +144,7 @@ test('los destinos nuevos tienen casos y su destino coincide con su categoría',
 });
 
 test('los diagnósticos de todos los casos son únicos', () => {
-  const all = [...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_TRAMPA];
+  const all = [...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_REF_URG, ...CASES_TRAMPA, ...CASES_UCE];
   const names = all.map((c) => c.diag);
   assert.equal(new Set(names).size, names.length);
 });
@@ -150,7 +152,8 @@ test('los diagnósticos de todos los casos son únicos', () => {
 test('los pesos activan cada destino nuevo en su guardia', () => {
   assert.equal(categoryWeights(2).CE, 0);
   assert.ok(categoryWeights(3).CE > 0 && categoryWeights(3).REF_CE === 0);
-  assert.ok(categoryWeights(4).REF_CE > 0 && categoryWeights(4).HOSPITAL === 0);
+  assert.ok(categoryWeights(4).REF_CE > 0 && categoryWeights(4).REF_URG > 0 && categoryWeights(4).HOSPITAL === 0);
+  assert.equal(categoryWeights(3).REF_URG, 0);
   assert.ok(categoryWeights(5).HOSPITAL > 0);
 });
 
@@ -192,4 +195,14 @@ test('Módulo B: acierto con ayuda vale 75 %, sin bono de rapidez, y no cambia l
   assert.equal(ok.fast, false);
   assert.equal(evaluateDecision(helped, 'ALTA', 1000).points, -RULES.wrongPenalty);
   assert.equal(evaluateDecision(patient({ type: 'OBS', score: 120 }), 'OBS', 1000).points, 120 + RULES.speedBonus);
+});
+
+test('revisión de UCE: 121 y 122 se quedan (maniobras básicas); los médicos se refieren', () => {
+  const uce = Object.fromEntries(CASES_UCE.map((c) => [c.diag, c]));
+  assert.ok(uce['Intoxicación por opioides (coma)'].nota.includes('Naloxona'));
+  assert.ok(uce['Status epiléptico'].nota.includes('Benzodiacepina'));
+  const ref = CASES_REF_URG.map((c) => c.diag);
+  for (const d of ['Sobredosis', 'Golpe de calor', 'Hemorragia digestiva masiva', 'Hiponatremia sintomática']) assert.ok(ref.includes(d), d);
+  assert.ok(!CASES_UCE.some((c) => ref.includes(c.diag)));
+  assert.equal(CASES_UCE.length, 20);
 });

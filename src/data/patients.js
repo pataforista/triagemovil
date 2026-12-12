@@ -130,34 +130,24 @@ export const CASES_OBS = [
 export const CASES_UCE = [
     { type: "UCE", score: 200, sprite: "🤬", diag: "Agitación Violenta", txt: ["¡Los voy a matar a todos!"], vitals: ["FC 140 | Requiere sujeción"] },
     { type: "UCE", score: 200, sprite: "⚡", diag: "Intox. Cocaína/Met", txt: ["¡Soy Dios! ¡Nada me lastima!"], vitals: ["FC 160 | TA 180/110 | Midriasis"] },
-    { type: "UCE", score: 200, sprite: "💊", diag: "Sobredosis", txt: ["Me tomé todo el frasco."], vitals: ["Somnolencia | FC inestable"] },
-    { type: "UCE", score: 200, sprite: "🩸", diag: "Intento Suicida Violento", txt: ["(Herida profunda)"], vitals: ["Sangrado activo | Hipotensión"] },
     { type: "UCE", score: 200, sprite: "🪑", diag: "Plan Suicida Letal", txt: ["Tengo la pistola en mi mochila."], vitals: ["FC 100 | Frialdad afectiva"] },
     { type: "UCE", score: 200, sprite: "👺", diag: "Delirium Tremens", txt: ["¡Las arañas me comen!"], vitals: ["FC 140 | Temp 40°C | Temblor"] },
     { type: "UCE", score: 200, sprite: "🌡️", diag: "SNM (Síndrome Neuroléptico Maligno)", txt: ["(Rigidez extrema, no responde)"], vitals: ["Temp 40.5°C | CPK muy alta"] },
     { type: "UCE", score: 200, sprite: "🗿", diag: "Catatonia Maligna", txt: ["(Postura extraña, no come)"], vitals: ["Fiebre central | Deshidratación"] },
     { type: "UCE", score: 200, sprite: "🤱🔪", diag: "Psicosis Puerperal", txt: ["Mi bebé es el diablo, debo ahogarlo."], vitals: ["Post-parto día 3 | Desorganización"] },
     { type: "UCE", score: 200, sprite: "⚔️", diag: "Agitación Homicida", txt: ["¡Mataré a todos, tengo un arma!"], vitals: ["FC 160 | Requiere seguridad"] },
-    { type: "UCE", score: 200, sprite: "💊💊💊", diag: "Sobredosis Tricíclicos", txt: ["Se tomó 50 pastillas."], vitals: ["QRS ancho | Arritmia | Convulsión"] },
-    { type: "UCE", score: 200, sprite: "🪢", diag: "Ahorcamiento Frustrado", txt: ["(Marca en cuello, cianosis)"], vitals: ["Sat 85% | Hematoma cervical"] },
     { type: "UCE", score: 200, sprite: "🧠💥", diag: "Encefalitis anti-NMDA", txt: ["(Conducta bizarra, convulsiones)"], vitals: ["FC 140 | Temp 38.8 | Mov. orofaciales"] },
     { type: "UCE", score: 200, sprite: "🚗", diag: "Fuga psicomotriz extrema", txt: ["(Corre hacia el tráfico gritando)"], vitals: ["FC 150 | Hipertermia | Riesgo atropello"] },
     { type: "UCE", score: 200, sprite: "🍄💀", diag: "Psicotoxicosis (Hongos)", txt: ["Habla con árboles, intenta volar."], vitals: ["FC 140 | Midriasis | Conducta de alto riesgo"] },
     { type: "UCE", score: 200, sprite: "🫀💥", diag: "Delirium Tremens Arritmia", txt: ["(Temp 40, pulso irregular)"], vitals: ["FA con RVR | FC 170 | Inestable"] },
-    { type: "UCE", score: 200, sprite: "🔫💥", diag: "Suicidio frustrado (Arma)", txt: ["(Herida en sien, consciente)"], vitals: ["Glasgow 12 | Neurocirugía urgente"] },
     { type: "UCE", score: 200, sprite: "🪨🔥", diag: "Catatonía Maligna (Fiebre)", txt: ["(Rigidez, fiebre 39.5)"], vitals: ["FC 150 | CPK 8000 | TA 80/50"] },
     { type: "UCE", score: 200, sprite: "🤱🔪💀", diag: "Infanticidio Inminente", txt: ["La voz me dice que ahogue al bebé."], vitals: ["FC 120 | Post-parto | Riesgo letal"] },
-    { type: "UCE", score: 200, sprite: "🫁💀", diag: "Broncoaspiración", txt: ["(Vómito, cianosis, no respira bien)"], vitals: ["Sat 65% | Glasgow 8"] },
     // NUEVOS UCE
-    { type: "UCE", score: 200, sprite: "💉", diag: "Intoxicación por opioides (coma)", txt: ["(No responde, pinchazos de naloxona)"], vitals: ["FR 6 | Miosis puntiforme | Sat 70%"] },
-    { type: "UCE", score: 200, sprite: "🧠💢", diag: "Status epiléptico", txt: ["(Convulsiona sin parar)"], vitals: ["Convulsiones tónico-clónicas | FC 160"] },
+    { type: "UCE", score: 200, sprite: "💉", diag: "Intoxicación por opioides (coma)", txt: ["(No responde, pinchazos de naloxona)"], vitals: ["FR 6 | Miosis puntiforme | Sat 70%"], nota: "Naloxona IV. Si no responde, recae la depresión respiratoria o requiere infusión continua: referir a urgencias." },
+    { type: "UCE", score: 200, sprite: "🧠💢", diag: "Status epiléptico", txt: ["(Convulsiona sin parar)"], vitals: ["Convulsiones tónico-clónicas | FC 160"], nota: "Benzodiacepina IV. Si no cede en 5-10 min o es refractario: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "💢", diag: "Psicosis aguda con autoagresión", txt: ["¡Me voy a sacar los ojos!"], vitals: ["FC 140 | Riesgo inminente"] },
-    { type: "UCE", score: 200, sprite: "🩸🏃", diag: "Hemorragia digestiva masiva", txt: ["Vomito sangre, me siento desmayar."], vitals: ["TA 80/50 | FC 130 | Hematemesis"] },
-    { type: "UCE", score: 200, sprite: "🫁🪫", diag: "Insuficiencia respiratoria (hipoxia)", txt: ["(Confuso, agitado, cianótico)"], vitals: ["Sat 75% | PaO2 50 | Taquipnea"] },
-    { type: "UCE", score: 200, sprite: "🧂", diag: "Hiponatremia sintomática", txt: ["Convulsión, confusión, náusea."], vitals: ["Na 115 | Glasgow 10"] },
     { type: "UCE", score: 200, sprite: "🍺⚡", diag: "Delirium tremens (convulsión)", txt: ["(Temblor generalizado, alucinaciones severas)"], vitals: ["FC 150 | Temp 39 | CIWA 30"] },
     { type: "UCE", score: 200, sprite: "🤰💔", diag: "Psicosis puerperal con infanticidio", txt: ["Ya intenté ahogar a mi bebé una vez."], vitals: ["Post-parto día 5 | Riesgo alto"] },
-    { type: "UCE", score: 200, sprite: "🌡️💀", diag: "Golpe de calor", txt: ["(Aturdido, confuso, piel caliente)"], vitals: ["Temp 41.5°C | FC 160 | TA 80/50"] },
     { type: "UCE", score: 200, sprite: "🍺", diag: "Abstinencia Moderada (CIWA 15)", txt: ["24h sin beber, tiemblo y veo cosas."], vitals: ["CIWA 15 | FC 115"], nota: "CIWA 15 con alucinaciones: benzodiacepinas IV y vigilancia. Si hay convulsión o delirium tremens franco, requiere cuidados médicos que este servicio no tiene: referir a urgencias de otra institución." },
 ];
 
@@ -239,6 +229,21 @@ export const CASES_REF_CE = [
     { type: "REF_CE", score: 100, sprite: "🔵", diag: "Alopecia areata", txt: ["Mi pelo se cae en parches; creo que es por estrés."], vitals: ["FC 74 | Placas redondas sin pelo | Piel sana | Sin signos de arrancamiento"] },
 ];
 
+// ======================== CASOS REFERIR A URGENCIAS ========================
+// Emergencias médicas (no psiquiátricas ni de agitación) que este servicio no puede tratar.
+export const CASES_REF_URG = [
+    { type: "REF_URG", score: 180, sprite: "💊", diag: "Sobredosis", txt: ["Me tomé todo el frasco."], vitals: ["Somnolencia | FC inestable"] },
+    { type: "REF_URG", score: 180, sprite: "🩸", diag: "Intento Suicida Violento", txt: ["(Herida profunda)"], vitals: ["Sangrado activo | Hipotensión"] },
+    { type: "REF_URG", score: 180, sprite: "💊💊💊", diag: "Sobredosis Tricíclicos", txt: ["Se tomó 50 pastillas."], vitals: ["QRS ancho | Arritmia | Convulsión"] },
+    { type: "REF_URG", score: 180, sprite: "🪢", diag: "Ahorcamiento Frustrado", txt: ["(Marca en cuello, cianosis)"], vitals: ["Sat 85% | Hematoma cervical"] },
+    { type: "REF_URG", score: 180, sprite: "🔫💥", diag: "Suicidio frustrado (Arma)", txt: ["(Herida en sien, consciente)"], vitals: ["Glasgow 12 | Neurocirugía urgente"] },
+    { type: "REF_URG", score: 180, sprite: "🫁💀", diag: "Broncoaspiración", txt: ["(Vómito, cianosis, no respira bien)"], vitals: ["Sat 65% | Glasgow 8"] },
+    { type: "REF_URG", score: 180, sprite: "🩸🏃", diag: "Hemorragia digestiva masiva", txt: ["Vomito sangre, me siento desmayar."], vitals: ["TA 80/50 | FC 130 | Hematemesis"] },
+    { type: "REF_URG", score: 180, sprite: "🫁🪫", diag: "Insuficiencia respiratoria (hipoxia)", txt: ["(Confuso, agitado, cianótico)"], vitals: ["Sat 75% | PaO2 50 | Taquipnea"] },
+    { type: "REF_URG", score: 180, sprite: "🧂", diag: "Hiponatremia sintomática", txt: ["Convulsión, confusión, náusea."], vitals: ["Na 115 | Glasgow 10"] },
+    { type: "REF_URG", score: 180, sprite: "🌡️💀", diag: "Golpe de calor", txt: ["(Aturdido, confuso, piel caliente)"], vitals: ["Temp 41.5°C | FC 160 | TA 80/50"] },
+];
+
 import { LEVELS } from './levels.js';
 
 // Primero se elige la categoría (con pesos por nivel) y después un caso dentro de ella.
@@ -247,23 +252,23 @@ import { LEVELS } from './levels.js';
 const random = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const randint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
-const POOLS = { ALTA: CASES_ALTA, OBS: CASES_OBS, UCE: CASES_UCE, TRAP: CASES_TRAMPA, CE: CASES_CE, HOSPITAL: CASES_HOSPITAL, REF_CE: CASES_REF_CE };
+const POOLS = { ALTA: CASES_ALTA, OBS: CASES_OBS, UCE: CASES_UCE, TRAP: CASES_TRAMPA, CE: CASES_CE, HOSPITAL: CASES_HOSPITAL, REF_CE: CASES_REF_CE, REF_URG: CASES_REF_URG };
 
 /** Parte del reparto que se llevan los destinos nuevos desde la guardia que los desbloquea. */
-const NEW_SHARE = { CE: [3, 0.1], REF_CE: [4, 0.07], HOSPITAL: [5, 0.1] };
+const NEW_SHARE = { CE: [3, 0.1], REF_CE: [4, 0.07], REF_URG: [4, 0.03], HOSPITAL: [5, 0.1] };
 
 /** Probabilidad de cada categoría según el nivel (suman 1). */
 export function categoryWeights(levelId) {
-  if (levelId <= 1) return { ALTA: 0.6, OBS: 0.4, UCE: 0, TRAP: 0, CE: 0, REF_CE: 0, HOSPITAL: 0 };
+  if (levelId <= 1) return { ALTA: 0.6, OBS: 0.4, UCE: 0, TRAP: 0, CE: 0, REF_CE: 0, REF_URG: 0, HOSPITAL: 0 };
   // Trampas desde la guardia 3: 5 % y suben 5 % por nivel (máx. 30 %).
   const trap = levelId >= 3 ? Math.min(0.05 * (levelId - 2), 0.3) : 0;
   const rest = 1 - trap;
   const share = (cat) => (levelId >= NEW_SHARE[cat][0] ? NEW_SHARE[cat][1] : 0);
-  const [ce, refCe, hosp] = [share('CE'), share('REF_CE'), share('HOSPITAL')];
-  const classic = rest * (1 - ce - refCe - hosp);
+  const [ce, refCe, refUrg, hosp] = [share('CE'), share('REF_CE'), share('REF_URG'), share('HOSPITAL')];
+  const classic = rest * (1 - ce - refCe - refUrg - hosp);
   return {
     ALTA: classic * 0.4, OBS: classic * 0.3, UCE: classic * 0.3, TRAP: trap,
-    CE: rest * ce, REF_CE: rest * refCe, HOSPITAL: rest * hosp,
+    CE: rest * ce, REF_CE: rest * refCe, REF_URG: rest * refUrg, HOSPITAL: rest * hosp,
   };
 }
 

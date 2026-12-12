@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.6.3`
+Última actualización: **2026-12-12** · versión `2.7.0`
 
 ---
 
@@ -147,8 +147,8 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos (186): ALTA 72 · OBS 28 · UCE 30 · CE 12 · HOSPITAL 8 · REF_CE 6 · Trampa 30 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 18).
-El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG solo sale como trampa.
+Inventario actual de casos (186): ALTA 72 · OBS 28 · UCE 20 · CE 12 · HOSPITAL 8 · REF_CE 6 · REF_URG 10 · Trampa 30 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 18).
+El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
 
@@ -276,7 +276,7 @@ plantilla de PR siguen siendo necesarias.
 
 Prioridad alta
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
-- [ ] Revisión clínica de los casos clásicos sin revisar (129: ALTA 72, OBS 28, UCE 29; exactitud de destinos y signos vitales). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
+- [ ] Revisión clínica de los casos clásicos sin revisar (119: ALTA 72, OBS 28, UCE 19; exactitud de destinos y signos vitales). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
@@ -292,6 +292,13 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.7.0 · Revisión de UCE, bloque 1: 10 casos médicos pasan a REFERIR a urgencias
+- Nuevo grupo `CASES_REF_URG` (180 puntos): sobredosis, intento suicida violento, tricíclicos, ahorcamiento frustrado, suicidio frustrado (arma),
+  broncoaspiración, hemorragia digestiva, insuficiencia respiratoria, hiponatremia sintomática y golpe de calor.
+- 121 (opioides) y 122 (status epiléptico) se quedan en URGENCIAS por ser maniobras básicas (naloxona IV, benzodiacepina IV); llevan nota.
+- UCE queda en 20 casos. Peso de REF_URG: 3 % del reparto desde la guardia 4 (con 6 % llegaba a 21 % en la 8 y desplazaba a ALTA).
+- Pendiente: 7 casos frontera (106, 107, 108, 113, 116, 118, 127) y 129 casos clásicos sin revisar (ahora 119: ALTA 72, OBS 28, UCE 19).
 
 ### 2026-12-12 · 2.6.3 · Aviso educativo en la app
 - Texto «Juego educativo… no sustituyen protocolos clínicos ni el criterio médico» en la portada (`IntroScreen`) y al final del manual (`TutorialModal`), 11 px.
