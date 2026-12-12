@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-10-18** · versión `2.2.0`
+Última actualización: **2026-12-12** · versión `2.2.1`
 
 ---
 
@@ -277,6 +277,11 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.2.1 · Revisión clínica: primeros ajustes
+- Caso 142: «Pseudocrisis psicógena» → «Crisis no epilépticas psicógenas (CNEP)» (término vigente; destino sin cambio: ALTA).
+- Revisión clínica en curso por el dueño, por bloques; hoja de trabajo `revision_clinica_triage.xlsx` (no versionada). El pendiente de §10 sigue abierto.
+- En evaluación (sin implementar): nuevos destinos «ALTA a consulta externa» y «Referencia a otra institución» (urgencias / consulta externa). Cambia la mecánica, no solo la etiqueta.
 
 ### 2026-10-18 · 2.2.0 · Animaciones, sonido y despliegue en Cloudflare
 **Despliegue**
