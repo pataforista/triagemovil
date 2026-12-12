@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.2.2`
+Última actualización: **2026-12-12** · versión `2.2.3`
 
 ---
 
@@ -68,6 +68,7 @@ src/
 tests/rules.test.js          Pruebas de rules.js, vitals.js y el generador
 scripts/check-roadmap.mjs    Verificador de este documento (CI + hook)
 docs/DISENO_V3_DESTINOS.md   Propuesta v3.0 (no implementada): destinos nuevos y Módulo B
+docs/REVISION_CLINICA.md     Registro de decisiones del revisor, por bloques
 ```
 
 **Principio de diseño:** la lógica que decide puntos vive en `src/game/` como funciones puras y probadas.
@@ -138,7 +139,7 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos: ALTA 75 · OBS 30 · UCE 30 · Trampa 29 (ALTA 7, OBS 9, UCE 13).
+Inventario actual de casos: ALTA 75 · OBS 30 · UCE 30 · Trampa 29 (ALTA 6, OBS 10, UCE 13).
 
 ### Agregar un caso
 En `src/data/patients.js`, dentro del arreglo de su categoría:
@@ -279,6 +280,11 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.2.3 · Revisión clínica, bloque 1
+- Caso 142 (CNEP): destino real ALTA → **OBS** por decisión del revisor. Trampas: ALTA 6, OBS 10, UCE 13.
+- Nuevo `docs/REVISION_CLINICA.md`: registro de decisiones por bloques. Las que requieren CE o REFERIR
+  (144, 149, 150, 159) quedan pendientes de la v3.0. El pendiente de revisión clínica de §10 sigue abierto (1 de 8 bloques).
 
 ### 2026-12-12 · 2.2.2 · Diseño v3.0 de destinos y Módulo B (solo documentación)
 - Nuevo `docs/DISENO_V3_DESTINOS.md`: servicios (qué ofrece y qué no cada destino), nuevos destinos (CE, HOSPITAL,

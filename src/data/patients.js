@@ -174,7 +174,7 @@ export const CASES_TRAMPA = [
     { type: "TRAP", real: "UCE", score: 150, sprite: "🧠💥", diag: "EVC isquémico", txt: ["Dejó de hablar de repente, confuso."], vitals: ["Afasia | Hemiparesia | TA 180/100"] },
     { type: "TRAP", real: "UCE", score: 150, sprite: "🩸🧠", diag: "Hemorragia subaracnoidea", txt: ["'El peor dolor de cabeza de mi vida'."], vitals: ["TA 210/110 | Rigidez nuca"] },
     { type: "TRAP", real: "UCE", score: 150, sprite: "🧪☠️", diag: "Intoxicación por monóxido", txt: ["Toda la familia confusa, cefalea."], vitals: ["Sat 98% (falsa) | Carboxihemoglobina 25% | CO-oximetría necesaria"] },
-    { type: "TRAP", real: "ALTA", score: 150, sprite: "🎭", diag: "Crisis no epilépticas psicógenas (CNEP)", txt: ["(Convulsiona con ojos cerrados, resiste apertura)"], vitals: ["Resistencia a apertura ocular | Sat 99%"] },
+    { type: "TRAP", real: "OBS", score: 150, sprite: "🎭", diag: "Crisis no epilépticas psicógenas (CNEP)", txt: ["(Convulsiona con ojos cerrados, resiste apertura)"], vitals: ["Resistencia a apertura ocular | Sat 99%"] },
     { type: "TRAP", real: "ALTA", score: 150, sprite: "🤥", diag: "Simulación", txt: ["¡Denme opioides o demando!"], vitals: ["Normal | Se ríe con celular cuando cree que no lo ven"] },
     { type: "TRAP", real: "ALTA", score: 150, sprite: "⚡", diag: "Costocondritis", txt: ["¡Dolor pecho! ¡Infarto!"], vitals: ["Palpación dolorosa en costillas | EKG Normal"] },
     { type: "TRAP", real: "ALTA", score: 150, sprite: "🎬", diag: "Síndrome de Munchausen", txt: ["He ido a 5 hospitales hoy, tengo dolor abdominal atípico."], vitals: ["Historia inconsistente | Vitals OK"] },
