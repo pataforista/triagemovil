@@ -5,7 +5,7 @@ import SoundToggle from './SoundToggle';
 import Ward from './Ward';
 import { generatePatient, resetPatientHistory } from '../data/patients';
 import { LEVELS } from '../data/levels';
-import { BED_AREAS, RULES, admitToBed, evaluateDecision, label, tickBeds } from '../game/rules';
+import { BED_AREAS, RULES, admitToBed, chargesAfter, correctDestination, eliminateOptions, evaluateDecision, label, tickBeds } from '../game/rules';
 import {
   playArrival,
   playBlocked,
@@ -47,6 +47,14 @@ export default function GameScreen({ level, onFinish }) {
   const [reaction, setReaction] = useState({ id: 0, mood: 'START' });
   const [delta, setDelta] = useState(null); // { id, value } puntos flotantes
   const [goalReached, setGoalReached] = useState(false);
+  // Módulo B: usos disponibles, casos atendidos y segundos de tiempo lento que quedan.
+  const hasHelp = level.id >= RULES.helpFromLevel;
+  const [decided, setDecided] = useState(0);
+  const [charges, setCharges] = useState(hasHelp ? 1 : 0);
+  const [slowLeft, setSlowLeft] = useState(0);
+  const slowRef = useRef(false);
+  const skipTick = useRef(false);
+  const skipArrival = useRef(false);
 
   const over = timeLeft <= 0;
   const running = !paused && !over;
@@ -62,6 +70,10 @@ export default function GameScreen({ level, onFinish }) {
   useEffect(() => {
     if (!running) return;
     const id = setInterval(() => {
+      if (slowRef.current) { // tiempo lento: solo la mitad de los ticks avanzan reloj y camas
+        skipTick.current = !skipTick.current;
+        if (skipTick.current) return;
+      }
       setTimeLeft((t) => Math.max(0, t - 1));
       setBeds((b) => ({ OBS: tickBeds(b.OBS), UCE: tickBeds(b.UCE) }));
     }, 1000);
@@ -79,6 +91,10 @@ export default function GameScreen({ level, onFinish }) {
   useEffect(() => {
     if (!running) return;
     const id = setInterval(() => {
+      if (slowRef.current) { // tiempo lento: llega la mitad de los pacientes
+        skipArrival.current = !skipArrival.current;
+        if (skipArrival.current) return;
+      }
       if (queueSize.current >= MAX_WAITING) return;
       const patient = generatePatient(level.id);
       queueSize.current += 1;
@@ -87,6 +103,17 @@ export default function GameScreen({ level, onFinish }) {
     }, level.spawnRate);
     return () => clearInterval(id);
   }, [running, level.id, level.spawnRate]);
+
+  // Tiempo lento del Módulo B: la bandera para los intervalos y la cuenta atrás de sus segundos.
+  const slowing = slowLeft > 0;
+  useEffect(() => {
+    slowRef.current = slowing;
+  }, [slowing]);
+  useEffect(() => {
+    if (!running || !slowing) return;
+    const id = setInterval(() => setSlowLeft((n) => Math.max(0, n - 1)), 1000);
+    return () => clearInterval(id);
+  }, [running, slowing]);
 
   // Fin de la guardia: silbato y aviso al padre una sola vez (con una pausa breve para el efecto).
   const finished = useRef(false);
@@ -163,6 +190,11 @@ export default function GameScreen({ level, onFinish }) {
 
     if (!r.correct && patient.nota) messages.push(patient.nota);
 
+    const nd = decided + 1;
+    setDecided(nd);
+    if (hasHelp && chargesAfter(nd, charges) > charges) messages.push('Módulo B +1 🆘');
+    if (hasHelp) setCharges((c) => chargesAfter(nd, c));
+
     const newScore = score + points;
     if (!goalReached && newScore >= level.goal) {
       setGoalReached(true);
@@ -177,6 +209,20 @@ export default function GameScreen({ level, onFinish }) {
     notify(messages.join(' · '), r.correct || r.partial ? 'ok' : 'bad', patient.nota && !r.correct ? 6 : 2.6);
   };
 
+  // Módulo B: descarta destinos incorrectos del primer paciente y enlentece el tiempo.
+  const target = waiting.find((p) => !p.exiting && !p.helped);
+  const canHelp = running && charges > 0 && Boolean(target);
+  const askHelp = () => {
+    if (!canHelp) return;
+    const out = eliminateOptions(level.destinations, correctDestination(target));
+    setWaiting((w) => w.map((p) => (p.id === target.id ? { ...p, helped: true, eliminated: out } : p)));
+    setCharges((c) => c - 1);
+    setSlowLeft(RULES.helpSlowSeconds);
+    playBreath();
+    notify(`Módulo B: descartado ${out.map(label).join(' y ')} · tiempo lento ${RULES.helpSlowSeconds} s`, 'ok', 4);
+  };
+  const untilNext = RULES.helpEvery - (decided % RULES.helpEvery);
+
   const togglePause = () => {
     playPop();
     setPaused((p) => !p);
@@ -186,7 +232,7 @@ export default function GameScreen({ level, onFinish }) {
   const [levelTag, levelTitle] = level.name.split(': ');
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 relative">
+    <div className={`flex-1 flex flex-col min-h-0 relative ${slowing ? 'ring-2 ring-inset ring-sky-400/40' : ''}`}>
       {/* La cabecera tiembla en cada error (se remonta con otra key; no tiene estado propio). */}
       <header
         key={reaction.mood === 'BAD' ? `hdr-${reaction.id}` : 'hdr'}
@@ -250,6 +296,22 @@ export default function GameScreen({ level, onFinish }) {
           <p className="text-center text-slate-500 py-16 anim-rise">Sala vacía. Disfruta el silencio… dura poco.</p>
         )}
       </main>
+
+      {hasHelp && (
+        <div className="px-3 pt-2 bg-slate-950/80">
+          <button
+            onClick={askHelp}
+            disabled={!canHelp}
+            className="btn btn-ghost w-full min-h-[44px] text-sm disabled:opacity-40"
+            aria-label={`Módulo B: ${charges} ${charges === 1 ? 'uso' : 'usos'}`}
+          >
+            🆘 Módulo B ×{charges}
+            <span className="text-slate-400 font-medium">
+              {slowing ? ` · tiempo lento ${slowLeft} s` : charges >= RULES.helpMax ? ' · lleno' : ` · +1 en ${untilNext} ${untilNext === 1 ? 'caso' : 'casos'}`}
+            </span>
+          </button>
+        </div>
+      )}
 
       <footer className="grid grid-cols-2 gap-2 p-3 border-t border-white/5 bg-slate-950/80 backdrop-blur-md">
         <Ward area="OBS" beds={beds.OBS} />

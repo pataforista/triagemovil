@@ -49,8 +49,18 @@ export default function TutorialModal({ onClose }) {
           </p>
         </section>
 
+        <section className="mb-5">
+          <h3 className="eyebrow mb-2">3 · Módulo B (pedir ayuda)</h3>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Desde la guardia {RULES.helpFromLevel}, cuando dudes, pide ayuda al Módulo B: descarta destinos incorrectos del
+            primer paciente y el tiempo corre al {RULES.helpSlowFactor * 100} % durante {RULES.helpSlowSeconds} s.
+            Ganas un uso cada {RULES.helpEvery} casos (máximo {RULES.helpMax}). Acertar con ayuda vale {RULES.helpScoreShare * 100} %
+            y no da bono de rapidez, pero no rompe tu racha.
+          </p>
+        </section>
+
         <section className="mb-6">
-          <h3 className="eyebrow mb-2">3 · Puntuación</h3>
+          <h3 className="eyebrow mb-2">4 · Puntuación</h3>
           <ul className="text-sm text-slate-300 space-y-1 list-disc list-inside">
             <li>Acierto: puntos del caso; +{RULES.speedBonus} si decides en menos de {RULES.speedBonusMs / 1000} s.</li>
             <li>Error: −{RULES.wrongPenalty}. Mandar a casa a un paciente de URGENCIAS: −{RULES.undertriagePenalty}.</li>

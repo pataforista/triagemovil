@@ -39,6 +39,13 @@ export const RULES = {
   pitySeconds: 15,
   comboThreshold: 3,
   bedSeconds: { OBS: 6, UCE: 12 },
+  // Módulo B (pedir ayuda): pista que descarta destinos y enlentece el tiempo.
+  helpFromLevel: 2,       // primera guardia con Módulo B
+  helpEvery: 5,           // +1 uso cada 5 casos atendidos
+  helpMax: 2,             // usos que se pueden guardar
+  helpSlowSeconds: 8,     // duración del tiempo lento (segundos reales)
+  helpSlowFactor: 0.5,    // reloj, llegadas y camas al 50 %
+  helpScoreShare: 0.75,   // un acierto con ayuda vale 75 % y no da bono de rapidez
 };
 
 /** Destino clínicamente correcto. Las trampas guardan su destino real en `real`. */
@@ -53,7 +60,10 @@ export function evaluateDecision(patient, decision, now = Date.now()) {
   const fast = now - patient.spawnTime < RULES.speedBonusMs;
 
   if (decision === expected) {
-    return { correct: true, partial: false, points: patient.score + (fast ? RULES.speedBonus : 0), expected, fast, undertriage: false };
+    const points = patient.helped
+      ? Math.round(patient.score * RULES.helpScoreShare)
+      : patient.score + (fast ? RULES.speedBonus : 0);
+    return { correct: true, partial: false, points, expected, fast: fast && !patient.helped, undertriage: false };
   }
 
   // Casi acierto: misma familia, otra variante. Medio puntaje, sin castigo y sin romper la racha.
@@ -86,3 +96,20 @@ export function admitToBed(beds, patient, area) {
 /** Avanza un segundo el reloj de las camas y libera las que llegan a cero. */
 export const tickBeds = (beds) =>
   beds.map((b) => (b && b.timeLeft > 1 ? { ...b, timeLeft: b.timeLeft - 1 } : null));
+
+/** Usos de Módulo B después de atender `decided` casos (+1 cada `helpEvery`, con tope). */
+export const chargesAfter = (decided, charges) =>
+  decided > 0 && decided % RULES.helpEvery === 0 ? Math.min(RULES.helpMax, charges + 1) : charges;
+
+/**
+ * Pista del Módulo B: elige destinos INCORRECTOS para descartar. Nunca el correcto.
+ * Descarta 1 de cada 3 opciones (mínimo 1): con 3 destinos quita 1; con 7 quita 2.
+ */
+export function eliminateOptions(destinations, correct, rng = Math.random) {
+  const wrong = destinations.filter((d) => d !== correct);
+  const count = Math.min(wrong.length, Math.max(1, Math.floor(destinations.length / 3)));
+  const pool = [...wrong];
+  const out = [];
+  while (out.length < count) out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
+  return out;
+}

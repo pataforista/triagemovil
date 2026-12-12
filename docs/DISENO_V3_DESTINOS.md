@@ -1,7 +1,7 @@
 # Diseño v3.0 · Destinos, servicios y Módulo B
 
-> **Estado: etapas 1 y 2 implementadas y activas** (v2.4.0): destinos, botones, puntuación, progresión y casos de la revisión.
-> Etapa 3 (Módulo B): pendiente. Desviación: mandar a OBS un caso de urgencias sigue siendo error normal (−10), no crítico.
+> **Estado: etapas 1, 2 y 3 implementadas y activas** (v2.6.0): destinos, botones, puntuación, progresión, casos y Módulo B.
+> Desviaciones: mandar a OBS un caso de urgencias sigue siendo error normal (−10); HOSPITAL vale 190; el Módulo B arranca en la guardia 2 con 1 uso y la pista descarta 1 de cada 3 opciones.
 > Las reglas de gamificación de abajo las fijó Claude por delegación del dueño; el dueño puede vetarlas.
 > Lo marcado **[CLÍNICO]** lo decide la revisión médica de los 164 casos, no este documento.
 > Uso educativo: no es protocolo clínico.

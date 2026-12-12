@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.5.1`
+Última actualización: **2026-12-12** · versión `2.6.0`
 
 ---
 
@@ -116,6 +116,7 @@ Todas en `src/game/rules.js` → objeto `RULES`.
 | Racha | desde 3 aciertos seguidos (cambia mensaje y reacción) |
 | Piedad | 3 errores seguidos → +15 s |
 | Estancia en cama | OBS 6 s, UCE 12 s |
+| Módulo B (guardia 2+) | Botón «pedir ayuda»: descarta destinos incorrectos del primer paciente (1 de cada 3 opciones, mín. 1; nunca el correcto) y pone reloj, llegadas y camas al 50 % durante 8 s. Empieza con 1 uso; +1 cada 5 casos atendidos (máx. 2). Acertar con ayuda vale 75 % y no da bono de rapidez; no rompe la racha |
 | Casi acierto (v3.0) | Misma familia, otra variante (ALTA↔CE, UCE↔HOSPITAL, REF_URG↔REF_CE): 50 % de los puntos del caso, sin castigo y sin romper la racha |
 | REFERIR equivocado (v3.0) | −15 |
 | Error crítico (v3.0) | Mandar a ALTA o CE un caso de UCE, HOSPITAL o REF_URG: −20 |
@@ -274,7 +275,6 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
-- [ ] Etapa 3 de `docs/DISENO_V3_DESTINOS.md` (Módulo B).
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
 - [ ] Revisión clínica de los 164 casos por un médico (exactitud de destinos y signos vitales).
 
@@ -292,6 +292,14 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.6.0 · Módulo B (etapa 3 del diseño v3.0)
+- Comodín «pedir ayuda» desde la guardia 2: pista que descarta destinos incorrectos + tiempo lento (50 % durante 8 s).
+  Recarga +1 cada 5 casos atendidos, máximo 2 guardados; empieza con 1. Acierto con ayuda: 75 %, sin bono de rapidez, sin romper racha.
+- Reglas puras en `rules.js` (`RULES.help*`, `chargesAfter`, `eliminateOptions`); 3 pruebas nuevas (22 en total).
+- UI: botón con usos y cuenta regresiva en `GameScreen`; la tarjeta tacha los destinos descartados y lo dice (`PatientCard`); manual actualizado.
+- Verificado en navegador (guardia 4): el reloj bajó 3 s en 6 s con tiempo lento y 4 s en 4 s sin él; la recarga llegó tras 5 casos.
+- El simulador (`npm run simulate`) **no** modela el Módulo B; sus resultados son un piso.
 
 ### 2026-12-12 · 2.5.1 · Revisión clínica: solapamientos y casos pendientes
 - A **CE**: «TDAH inatento», «Duelo complicado», «Tricotilomanía» (antes ALTA) y «Depresión postparto moderada» (antes OBS); 90 puntos.
