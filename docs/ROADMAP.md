@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.2.1`
+Última actualización: **2026-12-12** · versión `2.2.2`
 
 ---
 
@@ -67,6 +67,7 @@ src/
     └── haptics.js           Vibración (navigator.vibrate)
 tests/rules.test.js          Pruebas de rules.js, vitals.js y el generador
 scripts/check-roadmap.mjs    Verificador de este documento (CI + hook)
+docs/DISENO_V3_DESTINOS.md   Propuesta v3.0 (no implementada): destinos nuevos y Módulo B
 ```
 
 **Principio de diseño:** la lógica que decide puntos vive en `src/game/` como funciones puras y probadas.
@@ -261,6 +262,7 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
+- [ ] Aprobar o vetar `docs/DISENO_V3_DESTINOS.md` y, tras la revisión clínica, implementarlo como v3.0.
 - [ ] Revisión clínica de los 164 casos por un médico (exactitud de destinos y signos vitales).
 
 Prioridad media
@@ -277,6 +279,11 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.2.2 · Diseño v3.0 de destinos y Módulo B (solo documentación)
+- Nuevo `docs/DISENO_V3_DESTINOS.md`: servicios (qué ofrece y qué no cada destino), nuevos destinos (CE, HOSPITAL,
+  REFERIR a urgencias / a CE), Módulo B como comodín (pista que descarta un destino + tiempo al 50 % durante 8 s,
+  +1 uso cada 5 casos), puntuación, progresión por guardia e interfaz. **Propuesta, no implementada.**
 
 ### 2026-12-12 · 2.2.1 · Revisión clínica: primeros ajustes
 - Caso 142: «Pseudocrisis psicógena» → «Crisis no epilépticas psicógenas (CNEP)» (término vigente; destino sin cambio: ALTA).
