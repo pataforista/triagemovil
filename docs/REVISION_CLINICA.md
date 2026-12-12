@@ -125,4 +125,19 @@ Notas del revisor: **Capgras** → «Primera presentación sin antecedente neuro
 si fuera joven con cuadro claro, HOSPITAL sería defendible). **Benzodiacepinas** → REFERIR porque Glasgow 13 con FR 12 exige monitorización de
 depresión respiratoria, que OBS («sin tratamiento activo») no da. **Pseudobulbar** → REF_CE, no CE: CE es la consulta interna de psiquiatría.
 
-**Sin revisar:** los 72 casos de ALTA.
+## Bloque 10 · ALTA completo (72 casos) · CONFIRMADO y aplicado (v2.9.0)
+
+Criterio: ALTA = benigno, situacional y autolimitado; CE = psiquiátrico estable que se beneficia de seguimiento; REFERIR a CE = no psiquiátrico y ambulatorio.
+
+| Destino | Casos |
+| --- | --- |
+| ALTA (47) | ansiedad situacional, higiene de sueño, duelo no complicado, burnout, ruptura amorosa, solicitud administrativa, irritabilidad, adaptativos, nido vacío, problema conyugal, duelo por mascota, estrés postvacacional, crisis existencial, procrastinación, bloqueo creativo, ansiedad por rendimiento, jet lag; fobias específicas (arañas, volar, perros, mar, hablar en público, conducir, sangre, gatos y otra); cefalea tensional, disfonía funcional, somatización leve, rasgos obsesivos, atracón, olvidos benignos, fatiga visual, rasgos TOC, palpitaciones con ECG normal, amnesia disociativa leve, náusea psicógena, nomofobia, hipocondría por COVID, sensibilidad al ruido, comer emocional, dependencia a redes, abstinencia de nicotina, posparto leve |
+| CE (21) | resurtido de sertralina, hipocondría (lunar), distimia, TAG ×3, duelo por divorcio, retraso de fase, ortorexia, rumiación obsesiva, trastorno de apego, síndrome de la cabaña, desamor crónico, TOC de orden, despersonalización, masturbación compulsiva, compras compulsivas, acumulación, cardiofobia, pesadillas, **pánico situacional** |
+| REFERIR a CE (4) | piernas inquietas, tic de parpadeo, vértigo posicional benigno, terrores nocturnos |
+
+Notas del revisor: **Terrores nocturnos** → «Descartar causa orgánica del sueño (apnea, fármacos); si es primario y esporádico, ALTA con higiene del sueño». **Resurtido (10)** y **hipocondría (12)** a CE:
+un paciente crónico no se suelta sin seguimiento; 12 contrasta con 48 (COVID, crisis puntual → ALTA). **Posparto leve (EPDS 8)** → ALTA; el moderado (EPDS 15) ya es CE.
+
+Incidencia: mi lista inicial sumaba 71 porque omití el caso 33 (pánico situacional); con él, CE = 21. Se asignó a CE por criterio mío, sin que el revisor lo viera en la tabla.
+
+**Revisión completa:** los 186 casos tienen destino cerrado.

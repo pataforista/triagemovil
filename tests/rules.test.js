@@ -133,8 +133,9 @@ test('revisión clínica: destinos decididos por el revisor', () => {
 
 test('los destinos nuevos tienen casos y su destino coincide con su categoría', () => {
   assert.equal(CASES_HOSPITAL.length, 12);
-  assert.equal(CASES_REF_CE.length, 7);
-  assert.equal(CASES_CE.length, 16);
+  assert.equal(CASES_REF_CE.length, 11);
+  assert.equal(CASES_ALTA.length, 47);
+  assert.equal(CASES_CE.length, 37);
   assert.equal(CASES_REF_URG.length, 17);
   assert.ok(CASES_REF_URG.every((c) => c.type === 'REF_URG' && c.score === 180));
   for (const [dest, pool] of [['HOSPITAL', CASES_HOSPITAL], ['REF_CE', CASES_REF_CE], ['CE', CASES_CE]]) {
