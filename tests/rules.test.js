@@ -50,11 +50,12 @@ test('los pacientes generados son válidos', () => {
   for (const l of LEVELS) {
     for (let i = 0; i < 200; i++) {
       const p = generatePatient(l.id);
-      assert.ok(['ALTA', 'OBS', 'UCE'].includes(correctDestination(p)), `${p.diag} sin destino válido`);
+      assert.ok(DECISIONS.includes(correctDestination(p)), `${p.diag} sin destino válido`);
+      assert.ok(l.destinations.includes(correctDestination(p)), `${p.diag} (${correctDestination(p)}) no está desbloqueado en la guardia ${l.id}`);
       assert.ok(p.score > 0 && p.name && p.complaint && p.vitals);
     }
   }
-  for (const t of CASES_TRAMPA) assert.ok(['ALTA', 'OBS', 'UCE'].includes(t.real), `${t.diag} sin real`);
+  for (const t of CASES_TRAMPA) assert.ok(DECISIONS.includes(t.real), `${t.diag} sin real`);
 });
 
 test('signos vitales: rangos de alarma', () => {
@@ -107,4 +108,24 @@ test('REFERIR equivocado cuesta más que un error normal', () => {
 
 test('los niveles solo ofrecen destinos conocidos', () => {
   for (const l of LEVELS) for (const d of l.destinations) assert.ok(DECISIONS.includes(d), `nivel ${l.id}: ${d}`);
+});
+
+test('progresión: cada guardia solo suma destinos y nunca quita', () => {
+  for (let i = 1; i < LEVELS.length; i++) {
+    for (const d of LEVELS[i - 1].destinations) assert.ok(LEVELS[i].destinations.includes(d), `guardia ${i + 1} perdió ${d}`);
+  }
+  assert.deepEqual(LEVELS[0].destinations, ['ALTA', 'OBS']);
+  assert.ok(LEVELS[2].destinations.includes('CE') && !LEVELS[2].destinations.includes('REF_URG'));
+  assert.ok(LEVELS[3].destinations.includes('REF_URG') && !LEVELS[3].destinations.includes('HOSPITAL'));
+  assert.ok(LEVELS[4].destinations.includes('HOSPITAL'));
+});
+
+test('revisión clínica: destinos decididos por el revisor', () => {
+  const real = (d) => CASES_TRAMPA.find((t) => t.diag.startsWith(d)).real;
+  assert.equal(real('Crisis no epilépticas'), 'OBS');
+  for (const d of ['Costocondritis', 'Síndrome de Munchausen', 'Parálisis del sueño', 'Debilidad funcional']) assert.equal(real(d), 'CE');
+  for (const d of ['Meningitis bacteriana', 'EVC isquémico', 'Hemorragia subaracnoidea', 'TVNS', 'Tirotoxicosis', 'TEP masivo', 'Hematoma subdural', 'Anorexia']) assert.equal(real(d), 'REF_URG', d);
+  assert.equal(real('Hipoglucemia severa'), 'UCE');
+  assert.equal(real('Encefalopatía de Wernicke'), 'UCE');
+  assert.equal(CASES_TRAMPA.length, 29);
 });

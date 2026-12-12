@@ -4,7 +4,10 @@ import { RULES, label } from '../game/rules';
 const AREAS = [
   { key: 'ALTA', color: 'text-alta', desc: 'Leves o "quejosos". Se van a casa.', ex: 'Resfriado, ansiedad situacional, receta.' },
   { key: 'OBS', color: 'text-obs', desc: 'Urgencia real pero estable. Ocupa cama.', ex: 'Dolor abdominal, asma leve, intoxicación estable.' },
+  { key: 'CE', color: 'text-alta', desc: 'Se va a casa estable, pero con cita de seguimiento. (Desde la guardia 3.)', ex: 'Costocondritis, parálisis del sueño, Munchausen.' },
   { key: 'UCE', color: 'text-uce', desc: 'Riesgo vital o agresividad. Ocupa cama.', ex: 'Infarto, sepsis, Glasgow bajo, psicosis agresiva.' },
+  { key: 'REF_URG', color: 'text-sky-300', desc: 'Lo que el servicio no puede tratar (solo hay psiquiatría y agitación). Se refiere. (Desde la guardia 4.)', ex: 'Ictus, hemorragia subaracnoidea, meningitis, TEP.' },
+  { key: 'HOSPITAL', color: 'text-uce', desc: 'Tratamiento largo, con sujeción o TEC. No ocupa cama. (Desde la guardia 5.)', ex: 'Psicosis resistente, depresión grave.' },
 ];
 
 export default function TutorialModal({ onClose }) {

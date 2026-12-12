@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.3.2`
+Última actualización: **2026-12-12** · versión `2.4.0`
 
 ---
 
@@ -118,15 +118,12 @@ Todas en `src/game/rules.js` → objeto `RULES`.
 | REFERIR equivocado (v3.0) | −15 |
 | Error crítico (v3.0) | Mandar a ALTA o CE un caso de UCE, HOSPITAL o REF_URG: −20 |
 
-**Destinos (v3.0, etapa 1).** `DECISIONS` = ALTA, CE, OBS, UCE, HOSPITAL, REF_URG, REF_CE; en pantalla `UCE` se llama
-**URGENCIAS** (`LABELS`, el id interno no cambia). Solo OBS y UCE ocupan cama (`BED_AREAS`). Los botones se
-muestran según `level.destinations`; **hoy todas las guardias tienen solo ALTA / OBS / UCE**: los nuevos están
-programados y probados pero apagados hasta la etapa 2 (casos y progresión). Ver `docs/DISENO_V3_DESTINOS.md`.
-
-- **Destino correcto** = `patient.real ?? patient.type`. Los casos trampa tienen `type: "TRAP"` y su
-  destino verdadero en `real`.
-- Elegir OBS/UCE ocupa una cama **aunque la decisión sea incorrecta** (el residente lo ingresó igual).
-- Tras cada decisión el aviso muestra el diagnóstico real cuando hubo error (función educativa).
+**Destinos (v3.0, etapas 1 y 2: activos).** `DECISIONS` = ALTA, CE, OBS, UCE, HOSPITAL, REF_URG, REF_CE; en pantalla
+`UCE` se llama **URGENCIAS** (`LABELS`; el id interno no cambia). Solo OBS y UCE ocupan cama (`BED_AREAS`). Cada
+guardia declara `destinations` en `levels.js`: son los botones disponibles **y** los destinos que el generador puede
+producir (`generatePatient` descarta casos cuyo destino correcto aún no está desbloqueado). Capacidad real del
+servicio: solo trata cuadros psiquiátricos y agitaciones, por eso **todo caso orgánico se refiere a urgencias**
+(`REF_URG`). Diseño completo en `docs/DISENO_V3_DESTINOS.md`; decisiones del revisor en `docs/REVISION_CLINICA.md`.
 
 ## 6. Pacientes y dificultad
 
@@ -147,7 +144,10 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos: ALTA 75 · OBS 30 · UCE 30 · Trampa 29 (ALTA 6, OBS 10, UCE 13).
+Inventario actual de casos: ALTA 75 · OBS 30 · UCE 30 · Trampa 29 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 17).
+**Sin casos todavía:** HOSPITAL y REF_CE (sus botones existen pero ningún caso los tiene como respuesta correcta).
+
+Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
 
 ### Agregar un caso
 En `src/data/patients.js`, dentro del arreglo de su categoría:
@@ -271,7 +271,7 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
-- [ ] Aprobar o vetar `docs/DISENO_V3_DESTINOS.md` y, tras la revisión clínica, implementarlo como v3.0.
+- [ ] Etapa 3 de `docs/DISENO_V3_DESTINOS.md` (Módulo B) y casos con destino HOSPITAL y REF_CE.
 - [ ] Revisión clínica de los 164 casos por un médico (exactitud de destinos y signos vitales).
 
 Prioridad media
@@ -288,6 +288,14 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.4.0 · Destinos v3.0, etapa 2 (casos y progresión) · activos
+- Destinos desbloqueados por guardia (`levels.js`); `generatePatient` solo produce casos de destinos ya desbloqueados.
+  Aviso «Nuevo destino» al iniciar la guardia. Manual con CE, REFERIR a urgencias y HOSPITAL.
+- Revisión clínica aplicada: 145, 144, 149, 150 → CE; 159, 137, 139, 140, 141, 147, 148, 152, 153-158, 160, 161, 164
+  → REF_URG (21 casos). Trampas: ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 17. 15 pruebas.
+- Observado: en la guardia 4 el 6 % de los pacientes son REF_URG, en la 8 el 18 %; CE solo 1-2 % (pocos casos).
+- Pendiente: etapa 3 (Módulo B); casos para HOSPITAL y REF_CE; reasignar casos no trampa (ALTA/OBS/UCE) a CE/HOSPITAL.
 
 ### 2026-12-12 · 2.3.2 · Capacidad del servicio y bloque 3 propuesto (solo documentación)
 - Dato del dueño: el servicio solo trata cuadros psiquiátricos y agitaciones. Regla de referencia: todo caso

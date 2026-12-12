@@ -169,39 +169,41 @@ export const CASES_UCE = [
 // ======================== CASOS TRAMPA (type "TRAP"; el destino correcto está en `real`) ========================
 export const CASES_TRAMPA = [
     { type: "TRAP", real: "UCE", score: 150, sprite: "🍬", diag: "Hipoglucemia severa", txt: ["Agresivo y sudoroso, no responde."], vitals: ["Glu 25 mg/dL | Piel fría | Glasgow 9"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🥵", diag: "Meningitis bacteriana", txt: ["Grita y tiene fiebre, no tolera la luz."], vitals: ["Rigidez nuca | Temp 39.5°C | Petequias"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🥵", diag: "Meningitis bacteriana", txt: ["Grita y tiene fiebre, no tolera la luz."], vitals: ["Rigidez nuca | Temp 39.5°C | Petequias"] },
     { type: "TRAP", real: "OBS", score: 150, sprite: "🧠⚡", diag: "Epilepsia lóbulo temporal (crisis resuelta)", txt: ["Miedo súbito, olor a quemado, desconexión."], vitals: ["EEG patológico | Confusión postictal | Crisis cedida"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🧠💥", diag: "EVC isquémico", txt: ["Dejó de hablar de repente, confuso."], vitals: ["Afasia | Hemiparesia | TA 180/100"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🩸🧠", diag: "Hemorragia subaracnoidea", txt: ["'El peor dolor de cabeza de mi vida'."], vitals: ["TA 210/110 | Rigidez nuca"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🧪☠️", diag: "Intoxicación por monóxido", txt: ["Toda la familia confusa, cefalea."], vitals: ["Sat 98% (falsa) | Carboxihemoglobina 25% | CO-oximetría necesaria"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🧠💥", diag: "EVC isquémico", txt: ["Dejó de hablar de repente, confuso."], vitals: ["Afasia | Hemiparesia | TA 180/100"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🩸🧠", diag: "Hemorragia subaracnoidea", txt: ["'El peor dolor de cabeza de mi vida'."], vitals: ["TA 210/110 | Rigidez nuca"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🧪☠️", diag: "Intoxicación por monóxido", txt: ["Toda la familia confusa, cefalea."], vitals: ["Sat 98% (falsa) | Carboxihemoglobina 25% | CO-oximetría necesaria"] },
     { type: "TRAP", real: "OBS", score: 150, sprite: "🎭", diag: "Crisis no epilépticas psicógenas (CNEP)", txt: ["(Convulsiona con ojos cerrados, resiste apertura)"], vitals: ["Resistencia a apertura ocular | Sat 99%"] },
     { type: "TRAP", real: "ALTA", score: 150, sprite: "🤥", diag: "Simulación", txt: ["¡Denme opioides o demando!"], vitals: ["Normal | Se ríe con celular cuando cree que no lo ven"] },
-    { type: "TRAP", real: "ALTA", score: 150, sprite: "⚡", diag: "Costocondritis", txt: ["¡Dolor pecho! ¡Infarto!"], vitals: ["Palpación dolorosa en costillas | EKG Normal"] },
-    { type: "TRAP", real: "ALTA", score: 150, sprite: "🎬", diag: "Síndrome de Munchausen", txt: ["He ido a 5 hospitales hoy, tengo dolor abdominal atípico."], vitals: ["Historia inconsistente | Vitals OK"] },
+    { type: "TRAP", real: "CE", score: 150, sprite: "⚡", diag: "Costocondritis", txt: ["¡Dolor pecho! ¡Infarto!"], vitals: ["Palpación dolorosa en costillas | EKG Normal"] },
+    { type: "TRAP", real: "CE", score: 150, sprite: "🎬", diag: "Síndrome de Munchausen", txt: ["He ido a 5 hospitales hoy, tengo dolor abdominal atípico."], vitals: ["Historia inconsistente | Vitals OK"] },
     { type: "TRAP", real: "OBS", score: 150, sprite: "🚽", diag: "Globo vesical", txt: ["(Anciano gritando agitado, no orina)"], vitals: ["Masa suprapúbica palpable | FC 110"] },
-    { type: "TRAP", real: "OBS", score: 150, sprite: "🫀🔄", diag: "TVNS (Taquicardia ventricular no sostenida)", txt: ["Palpitaciones y mareo, se desvanece por segundos."], vitals: ["FC 190 | EKG: TVNS 6 latidos"] },
-    { type: "TRAP", real: "OBS", score: 150, sprite: "🦋", diag: "Tirotoxicosis", txt: ["Calor, taquicardia, psicosis leve."], vitals: ["TSH indetectable | FC 120 | Temblor distal"] },
-    { type: "TRAP", real: "ALTA", score: 150, sprite: "😴💭", diag: "Parálisis del sueño", txt: ["Veo sombras al despertar, no me puedo mover."], vitals: ["Neurológico normal | Al dormir"] },
-    { type: "TRAP", real: "ALTA", score: 150, sprite: "💪", diag: "Debilidad funcional", txt: ["No muevo la pierna, pero no tengo lesión."], vitals: ["Signo de Hoover positivo | RM normal"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🫀🔄", diag: "TVNS (Taquicardia ventricular no sostenida)", txt: ["Palpitaciones y mareo, se desvanece por segundos."], vitals: ["FC 190 | EKG: TVNS 6 latidos"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🦋", diag: "Tirotoxicosis", txt: ["Calor, taquicardia, psicosis leve."], vitals: ["TSH indetectable | FC 120 | Temblor distal"] },
+    { type: "TRAP", real: "CE", score: 150, sprite: "😴💭", diag: "Parálisis del sueño", txt: ["Veo sombras al despertar, no me puedo mover."], vitals: ["Neurológico normal | Al dormir"] },
+    { type: "TRAP", real: "CE", score: 150, sprite: "💪", diag: "Debilidad funcional", txt: ["No muevo la pierna, pero no tengo lesión."], vitals: ["Signo de Hoover positivo | RM normal"] },
     { type: "TRAP", real: "UCE", score: 150, sprite: "🧠💨", diag: "Encefalopatía de Wernicke", txt: ["Bebedor crónico, confuso, ataxia."], vitals: ["Nistagmo | Tiamina urgente | Glasgow 12"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🩸💉", diag: "Endocarditis con delirio", txt: ["Confuso, fiebre, soplo cardíaco nuevo."], vitals: ["Temp 39 | Hemocultivos (+) | FC 120"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🩺", diag: "TEP masivo", txt: ["Agitación extrema y falta de aire súbita."], vitals: ["Sat 70% | TA 80/50 | D-dímero alto"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🧂", diag: "Hiponatremia severa", txt: ["Confuso, nauseas, vomito en proyectil."], vitals: ["Na 110 mEq/L | Glasgow 11"] },
-    { type: "TRAP", real: "OBS", score: 150, sprite: "🐢", diag: "Mixedema (hipotiroidismo severo)", txt: ["Cansado, frio, triste, habla lenta."], vitals: ["TSH 120 | Bradicardia 50 | Hipotermia 35°C"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🩸💉", diag: "Endocarditis con delirio", txt: ["Confuso, fiebre, soplo cardíaco nuevo."], vitals: ["Temp 39 | Hemocultivos (+) | FC 120"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🩺", diag: "TEP masivo", txt: ["Agitación extrema y falta de aire súbita."], vitals: ["Sat 70% | TA 80/50 | D-dímero alto"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🧂", diag: "Hiponatremia severa", txt: ["Confuso, nauseas, vomito en proyectil."], vitals: ["Na 110 mEq/L | Glasgow 11"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🐢", diag: "Mixedema (hipotiroidismo severo)", txt: ["Cansado, frio, triste, habla lenta."], vitals: ["TSH 120 | Bradicardia 50 | Hipotermia 35°C"] },
     // NUEVAS TRAMPAS
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🫁💀", diag: "Neumonía con delirium", txt: ["(Confuso, fiebre, agitado)"], vitals: ["Temp 39.5 | Sat 88% | Tos productiva"] },
-    { type: "TRAP", real: "OBS", score: 150, sprite: "💊🔋", diag: "Toxicidad por litio", txt: ["Temblor, ataxia, diarrea, confuso."], vitals: ["Litio sérico 2.5 | FC 100"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🧠🩸", diag: "Hematoma subdural", txt: ["Anciano, cayó hace 3 días, ahora somnoliento."], vitals: ["Glasgow 11 | Asimetría pupilar"] },
-    { type: "TRAP", real: "ALTA", score: 150, sprite: "🫀💓", diag: "Taquicardia sinusal inapropiada", txt: ["Palpitaciones todo el día, ansiedad."], vitals: ["FC 110 en reposo | EKG sinusal"] },
-    { type: "TRAP", real: "OBS", score: 150, sprite: "🩸🌡️", diag: "Sepsis de foco urinario", txt: ["Anciano confuso, fiebre, orina turbia."], vitals: ["Temp 38.8 | FC 115 | TA 100/60"] },
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🍄🌡️", diag: "Meningoencefalitis por criptococo", txt: ["Inmunosuprimido, cefalea, rigidez nuca."], vitals: ["Temp 38.5 | Glasgow 13"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🫁💀", diag: "Neumonía con delirium", txt: ["(Confuso, fiebre, agitado)"], vitals: ["Temp 39.5 | Sat 88% | Tos productiva"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "💊🔋", diag: "Toxicidad por litio", txt: ["Temblor, ataxia, diarrea, confuso."], vitals: ["Litio sérico 2.5 | FC 100"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🧠🩸", diag: "Hematoma subdural", txt: ["Anciano, cayó hace 3 días, ahora somnoliento."], vitals: ["Glasgow 11 | Asimetría pupilar"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🫀💓", diag: "Taquicardia sinusal inapropiada", txt: ["Palpitaciones todo el día, ansiedad."], vitals: ["FC 110 en reposo | EKG sinusal"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🩸🌡️", diag: "Sepsis de foco urinario", txt: ["Anciano confuso, fiebre, orina turbia."], vitals: ["Temp 38.8 | FC 115 | TA 100/60"] },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🍄🌡️", diag: "Meningoencefalitis por criptococo", txt: ["Inmunosuprimido, cefalea, rigidez nuca."], vitals: ["Temp 38.5 | Glasgow 13"] },
     { type: "TRAP", real: "OBS", score: 150, sprite: "💉🎭", diag: "Trastorno facticio (autoinyección insulina)", txt: ["Hipoglucemias recurrentes sin causa."], vitals: ["Glu 55 mg/dL | Insulina alta | Péptido C bajo"] },
     { type: "TRAP", real: "OBS", score: 150, sprite: "👴💊", diag: "Parkinson inducido por neurolépticos", txt: ["Rigidez y bradicinesia tras haloperidol."], vitals: ["Temblor de reposo | FC 80 | Afebril | CPK normal | Exposición reciente a haloperidol"] },
     // CLINICAL REVISION: Anorexia Alarma moved from OBS to TRAP (real: UCE) because it represents UCE criteria
-    { type: "TRAP", real: "UCE", score: 150, sprite: "🍽️❌", diag: "Anorexia (Alarma)", txt: ["No como hace días, corazón raro."], vitals: ["FC 45 | IMC 15 | TA 90/60 | Criterios de ingreso UCE"] }
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🍽️❌", diag: "Anorexia (Alarma)", txt: ["No como hace días, corazón raro."], vitals: ["FC 45 | IMC 15 | TA 90/60 | Criterios de ingreso UCE"] }
 ];
 
 // ======================== GENERACIÓN DE PACIENTES ========================
+import { LEVELS } from './levels.js';
+
 // Primero se elige la categoría (con pesos por nivel) y después un caso dentro de ella.
 // Así el número de casos escritos por categoría no sesga la dificultad.
 
@@ -238,10 +240,17 @@ export function resetPatientHistory() {
   recent = [];
 }
 
+/** Destinos que el jugador ya tiene en esa guardia (ver `destinations` en levels.js). */
+const unlocked = (levelId) => LEVELS.find((l) => l.id === levelId)?.destinations ?? ['ALTA', 'OBS', 'UCE'];
+
 export function generatePatient(levelId) {
-  const pool = POOLS[pickCategory(levelId)];
-  const fresh = pool.filter((c) => !recent.includes(c.diag));
-  const base = random(fresh.length ? fresh : pool);
+  const dests = unlocked(levelId);
+  // Solo se generan casos cuyo destino correcto ya está desbloqueado en la guardia.
+  const all = POOLS[pickCategory(levelId)];
+  const pool = all.filter((c) => dests.includes(c.real ?? c.type));
+  const usable = pool.length ? pool : all;
+  const fresh = usable.filter((c) => !recent.includes(c.diag));
+  const base = random(fresh.length ? fresh : usable);
 
   recent.push(base.diag);
   if (recent.length > MAX_HISTORY) recent.shift();

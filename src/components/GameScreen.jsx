@@ -4,6 +4,7 @@ import Supervisor from './Supervisor';
 import SoundToggle from './SoundToggle';
 import Ward from './Ward';
 import { generatePatient, resetPatientHistory } from '../data/patients';
+import { LEVELS } from '../data/levels';
 import { BED_AREAS, RULES, admitToBed, evaluateDecision, label, tickBeds } from '../game/rules';
 import {
   playArrival,
@@ -37,7 +38,12 @@ export default function GameScreen({ level, onFinish }) {
   const [combo, setCombo] = useState(0);
   const [errorStreak, setErrorStreak] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [toast, setToast] = useState(null); // { id, msg, tone }
+  // Al iniciar la guardia se avisa de los destinos que se desbloquean (comparando con la guardia anterior).
+  const [toast, setToast] = useState(() => {
+    const prev = LEVELS.find((l) => l.id === level.id - 1)?.destinations ?? [];
+    const fresh = level.destinations.filter((d) => !prev.includes(d));
+    return prev.length && fresh.length ? { id: 0, msg: `Nuevo destino: ${fresh.map(label).join(' · ')}`, tone: 'ok' } : null;
+  }); // { id, msg, tone }
   const [reaction, setReaction] = useState({ id: 0, mood: 'START' });
   const [delta, setDelta] = useState(null); // { id, value } puntos flotantes
   const [goalReached, setGoalReached] = useState(false);
