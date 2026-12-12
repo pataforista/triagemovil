@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.9.2`
+Última actualización: **2026-12-12** · versión `2.9.3`
 
 ---
 
@@ -275,7 +275,6 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
-- [ ] Decidir el peso de REF_URG en guardias altas (~20 % en la 8); opción recomendada: bajar las trampas REF_URG allí.
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
@@ -293,6 +292,12 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.9.3 · Balance de REF_URG en guardias altas
+- Las trampas con destino REF_URG (18 de 30) pesan 0.4 frente a 1 de las demás al elegir una trampa (`TRAP_REF_URG_WEIGHT` en `patients.js`). No se borra ninguna.
+- Reparto del destino correcto (%), guardias 4 → 8: REF_URG 8.7 / 11.6 / 14.4 / 17.2 / **20.1** antes; 6.4 / 8.2 / 9.9 / 11.6 / **13.4** ahora. En la guardia 8 deja de ser la categoría más frecuente (OBS 22.5, ALTA 21.2, UCE 17.8, CE 13.2, HOSPITAL 7.0, REF_CE 4.9).
+- Prueba nueva: REF_URG < 17 % en la guardia 8 con 4000 pacientes simulados.
+- Resuelto el pendiente «peso de REF_URG»; queda medir el tiempo real de decisión antes de tocar las metas.
 
 ### 2026-12-12 · 2.9.2 · Ajuste de la nota de psicosis puerperal estable
 - TEC solo «si no responde a antipsicóticos» (no es primera línea) y el bebé queda «con la familia, con contacto supervisado» mientras el delirio no ceda. Sin cambios en el destino ni en los números.

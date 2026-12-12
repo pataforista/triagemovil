@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargesAfter, eliminateOptions, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
-import { categoryWeights, generatePatient, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
+import { categoryWeights, generatePatient, trapWeight, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
 
@@ -231,4 +231,16 @@ test('revisión de OBS: 28 casos repartidos', () => {
   assert.ok(has(CASES_REF_CE, 'Síndrome de pseudobulbar'));
   for (const d of ['Desmayo funcional', 'Alucinaciones Auditivas No Imperativas', 'Ataxia psicógena', 'Mareo psicógeno']) assert.ok(has(CASES_CE, d), d);
   assert.ok(CASES_REF_URG.find((c) => c.diag === 'Síndrome de Capgras').nota.includes('imagen'));
+});
+
+test('las trampas REF_URG pesan menos y REF_URG no domina la guardia 8', () => {
+  assert.ok(trapWeight({ real: 'REF_URG' }) < trapWeight({ real: 'OBS' }));
+  let ref = 0;
+  const n = 4000;
+  for (let i = 0; i < n; i++) {
+    const p = generatePatient(8);
+    if ((p.real ?? p.type) === 'REF_URG') ref++;
+  }
+  // Esperado ~13 %; antes de ponderar era ~20 %.
+  assert.ok(ref / n < 0.17, `REF_URG ${(100 * ref / n).toFixed(1)} %`);
 });

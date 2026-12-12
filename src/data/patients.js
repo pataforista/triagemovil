@@ -251,11 +251,21 @@ import { LEVELS } from './levels.js';
 // Así el número de casos escritos por categoría no sesga la dificultad.
 
 const random = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const weightedRandom = (arr, w) => {
+  let r = Math.random() * arr.reduce((a, c) => a + w(c), 0);
+  for (const c of arr) { r -= w(c); if (r < 0) return c; }
+  return arr[arr.length - 1];
+};
 const randint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
 const POOLS = { ALTA: CASES_ALTA, OBS: CASES_OBS, UCE: CASES_UCE, TRAP: CASES_TRAMPA, CE: CASES_CE, HOSPITAL: CASES_HOSPITAL, REF_CE: CASES_REF_CE, REF_URG: CASES_REF_URG };
 
 /** Parte del reparto que se llevan los destinos nuevos desde la guardia que los desbloquea. */
+// Las trampas con destino REF_URG son 18 de 30; sin ponderar, REF_URG llegaba al 20 % en la guardia 8.
+// Cada trampa REF_URG pesa esto frente a 1 de las demás al elegir una trampa.
+export const TRAP_REF_URG_WEIGHT = 0.4;
+export const trapWeight = (c) => (c.real === 'REF_URG' ? TRAP_REF_URG_WEIGHT : 1);
+
 const NEW_SHARE = { CE: [3, 0.1], REF_CE: [4, 0.07], REF_URG: [4, 0.03], HOSPITAL: [5, 0.1] };
 
 /** Probabilidad de cada categoría según el nivel (suman 1). */
@@ -302,7 +312,7 @@ export function generatePatient(levelId) {
   const pool = all.filter((c) => dests.includes(c.real ?? c.type));
   const usable = pool.length ? pool : all;
   const fresh = usable.filter((c) => !recent.includes(c.diag));
-  const base = random(fresh.length ? fresh : usable);
+  const base = all === CASES_TRAMPA ? weightedRandom(fresh.length ? fresh : usable, trapWeight) : random(fresh.length ? fresh : usable);
 
   recent.push(base.diag);
   if (recent.length > MAX_HISTORY) recent.shift();
