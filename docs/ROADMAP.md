@@ -9,15 +9,22 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-10-18** · versión `2.2.0`
+Última actualización: **2026-12-12** · versión `2.12.2`
 
 ---
 
 ## 1. Qué es
 
 Juego móvil (PWA) de triage en urgencias para residentes de primer año. El jugador recibe pacientes con
-queja principal y signos vitales y decide su destino: **ALTA** (casa), **OBS** (observación) o **UCE**
-(unidad de cuidados especiales / choque). Ocho guardias de dificultad creciente; si llega a la meta de
+queja principal y signos vitales y decide su destino entre siete opciones (cuatro botones; ALTA, URGENCIAS y REFERIR abren una segunda fila):
+**ALTA**, **ALTA a CE** (consulta externa), **OBS** (observación), **URGENCIAS** (id `UCE`; camas y medicación IV), **HOSPITAL**
+(tratamiento largo con sujeción y TEC), **REFERIR a urgencias** y **REFERIR a CE** (ver §3 y `docs/DISENO_V3_DESTINOS.md`).
+Los destinos se desbloquean por guardia y el Módulo B ofrece una ayuda limitada.
+
+**Regla de decisión (del revisor).** El servicio solo trata lo psiquiátrico y la agitación, y sus camas son limitadas (OBS libera en 6 s y URGENCIAS en 12 s; llenarlas
+penaliza). Por eso: lo **médico no psiquiátrico**, aunque sea urgente, se **refiere a urgencias de otra institución** (salvo maniobras básicas de estabilización:
+glucosa, tiamina, naloxona, benzodiacepinas IV); lo **psiquiátrico sin riesgo** va a **CE**; lo **psiquiátrico con riesgo** pasa a **observación**; el que necesita
+medicación IV o contención activa va a **URGENCIAS** y el de tratamiento largo (sujeción, TEC) a **HOSPITAL**. El Módulo B solo da más tiempo (reloj, llegadas y camas al 50 % durante 8 s); no da pistas. Ocho guardias de dificultad creciente; si llega a la meta de
 puntos, "cena".
 
 Uso educativo y lúdico. Los umbrales y casos son didácticos; **no** son un protocolo clínico.
@@ -33,6 +40,7 @@ Uso educativo y lúdico. Los umbrales y casos son didácticos; **no** son un pro
 | `npm run lint` | ESLint (incluye reglas de hooks de React) |
 | `npm test` | Pruebas de la lógica pura (`node --test`, sin dependencias extra) |
 | `npm run check:roadmap` | Falla si cambió la app y este archivo no |
+| `npm run simulate` | Simula las 8 guardias con jugadores artificiales (precisión y tiempo de reacción fijos) para revisar las metas |
 | `npm run generate-icons` | Regenera los íconos PWA desde `public/logo.jpg` |
 
 Node 20+ (`.node-version` = 20; la CI usa 22).
@@ -58,7 +66,7 @@ src/
 │   ├── GameScreen.jsx       Bucle de juego: reloj, llegadas, decisiones, pausa
 │   ├── PatientCard.jsx      Tarjeta de paciente + 3 botones de decisión
 │   ├── Ward.jsx             Monitor de camas OBS / UCE
-│   ├── Supervisor.jsx       Dr. Jaspers: reacción sarcástica a cada decisión
+│   ├── Supervisor.jsx       Dr. Jaspers: reacción sarcástica, en la cabecera (nunca sobre la tarjeta)
 │   ├── SoundToggle.jsx      Botón 🔊/🔇 (portada y pausa); guarda la preferencia
 │   ├── ReportScreen.jsx     Resultado de la guardia, sello, repetir / siguiente
 │   └── EndScreen.jsx        Fin de la residencia
@@ -67,6 +75,9 @@ src/
     └── haptics.js           Vibración (navigator.vibrate)
 tests/rules.test.js          Pruebas de rules.js, vitals.js y el generador
 scripts/check-roadmap.mjs    Verificador de este documento (CI + hook)
+scripts/simulate.mjs         Simulador de guardias (balance de metas)
+docs/DISENO_V3_DESTINOS.md   Propuesta v3.0 (no implementada): destinos nuevos y Módulo B
+docs/REVISION_CLINICA.md     Registro de decisiones del revisor, por bloques
 ```
 
 **Principio de diseño:** la lógica que decide puntos vive en `src/game/` como funciones puras y probadas.
@@ -112,16 +123,22 @@ Todas en `src/game/rules.js` → objeto `RULES`.
 | Racha | desde 3 aciertos seguidos (cambia mensaje y reacción) |
 | Piedad | 3 errores seguidos → +15 s |
 | Estancia en cama | OBS 6 s, UCE 12 s |
+| Módulo B (guardia 2+) | Botón «pedir ayuda»: pone reloj, llegadas y camas al 50 % durante 8 s. No toca al paciente ni da pistas; la puntuación no cambia. No se puede reactivar mientras dura. Empieza con 1 uso; +1 cada 5 casos atendidos (máx. 2) |
+| Casi acierto (v3.0) | Misma familia, otra variante (ALTA↔CE, UCE↔HOSPITAL, REF_URG↔REF_CE): 50 % de los puntos del caso, sin castigo y sin romper la racha |
+| REFERIR equivocado (v3.0) | −15 |
+| Error crítico (v3.0) | Mandar a ALTA o CE un caso de UCE, HOSPITAL o REF_URG: −20 |
 
-- **Destino correcto** = `patient.real ?? patient.type`. Los casos trampa tienen `type: "TRAP"` y su
-  destino verdadero en `real`.
-- Elegir OBS/UCE ocupa una cama **aunque la decisión sea incorrecta** (el residente lo ingresó igual).
-- Tras cada decisión el aviso muestra el diagnóstico real cuando hubo error (función educativa).
+**Destinos (v3.0, etapas 1 y 2: activos).** `DECISIONS` = ALTA, CE, OBS, UCE, HOSPITAL, REF_URG, REF_CE; en pantalla
+`UCE` se llama **URGENCIAS** (`LABELS`; el id interno no cambia). Solo OBS y UCE ocupan cama (`BED_AREAS`). Cada
+guardia declara `destinations` en `levels.js`: son los botones disponibles **y** los destinos que el generador puede
+producir (`generatePatient` descarta casos cuyo destino correcto aún no está desbloqueado). Capacidad real del
+servicio: solo trata cuadros psiquiátricos y agitaciones, por eso **todo caso orgánico se refiere a urgencias**
+(`REF_URG`). Diseño completo en `docs/DISENO_V3_DESTINOS.md`; decisiones del revisor en `docs/REVISION_CLINICA.md`.
 
 ## 6. Pacientes y dificultad
 
 `generatePatient(levelId)` elige **primero la categoría** con pesos por nivel y **después** un caso al azar
-dentro de ella, evitando repetir los últimos 40 diagnósticos. Así, tener 75 casos ALTA y 30 UCE no sesga la
+dentro de ella, evitando repetir los últimos 40 diagnósticos. Así, tener 47 casos ALTA y 16 UCE no sesga la
 mezcla.
 
 | Guardia | Duración | Llegada cada | Camas OBS | Camas UCE | Meta | ALTA / OBS / UCE / Trampa (%) |
@@ -137,17 +154,23 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos: ALTA 75 · OBS 30 · UCE 30 · Trampa 29 (ALTA 7, OBS 9, UCE 13).
+Inventario actual de casos (195): ALTA 47 · OBS 11 · UCE 16 · CE 42 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 5, OBS 5, UCE 2, HOSPITAL 1, REF_CE 1, REF_URG 21).
+El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
+
+Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
 
 ### Agregar un caso
+Campo opcional `nota`: texto que se muestra al fallar o acertar a medias (criterio de escalamiento); úsalo cuando el destino depende de un dato que cambia la decisión.
 En `src/data/patients.js`, dentro del arreglo de su categoría:
 ```js
-{ type: "OBS", score: 100, sprite: "🤢", diag: "Nombre único", txt: ["Queja 1", "Queja 2"], vitals: ["FC 110 | TA 100/60"] }
+{ type: "OBS", score: 120, sprite: "🤢", diag: "Nombre único", txt: ["Queja 1", "Queja 2"], vitals: ["FC 110 | TA 100/60"] }
 ```
 - `diag` debe ser único (lo usa el filtro anti-repetición).
+- Opcionales: `sex: "F" | "M"` y `age: [mín, máx]` cuando el texto del caso lo exige (posparto, «anciano», adjetivos con género); sin ellos, nombre y edad (18–85) son al azar.
 - Signos vitales separados por `|`. `vitals.js` reconoce FC, Sat/SpO₂, TA, Temp, FR, Glu, Glasgow; lo demás
   se muestra como "Hallazgo".
-- Trampa: `type: "TRAP"` y `real: "ALTA" | "OBS" | "UCE"`.
+- Trampa: `type: "TRAP"` y `real` con cualquier destino (`ALTA`, `CE`, `OBS`, `UCE`, `REF_URG`…).
+- Puntos por tipo: ALTA 80 · CE 90 · REF_CE 100 · OBS 120 · REF_URG 180 · HOSPITAL 190 · UCE 200 · trampa 150.
 - `npm test` valida que todo caso tenga un destino válido.
 
 ### Agregar o ajustar una guardia
@@ -261,15 +284,20 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
-- [ ] Revisión clínica de los 164 casos por un médico (exactitud de destinos y signos vitales).
+- [ ] Decisión del revisor sobre casos que no encajan limpio en la regla de decisión (auditoría 2.11.1): **URGENCIAS médicos** (Status epiléptico, Intoxicación por opioides, Psicotoxicosis por hongos; hoy se aceptan como estabilización básica); **ALTA con síntoma médico menor** (Cefalea tensional, Disfonía funcional, Fatiga visual); **REF_URG psiquiátricos** aprobados por inestabilidad médica (Sobredosis, Intento suicida, Capgras, Catatonía maligna).
+- [ ] Hacer que el espacio de camas presione de verdad (hoy casi no se llenan con juego perfecto); decidirlo con el tiempo real de decisión.
+- [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
+- [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
+- [x] Visto bueno clínico a las 8 trampas nuevas (v2.10.1; 6 sin cambios y 2 resueltas con literatura).
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
 - [ ] Récord por guardia en `localStorage` y pantalla de estadísticas (aciertos por categoría, trampas).
 - [ ] Revisión final de la guardia: lista de diagnósticos vistos con su destino correcto.
 - [ ] Balancear metas con datos reales de partidas (hoy son estimaciones).
 
 Prioridad baja
+- [ ] Distinguir por icono o forma los destinos de la segunda fila (URGENCIAS/HOSPITAL y ALTA/ALTA a CE comparten color).
 - [ ] Autohospedar fuentes (eliminar dependencia de Google Fonts y mejorar offline en primera visita).
 - [ ] Pruebas de componentes (p. ej. Vitest + Testing Library) para el bucle de `GameScreen`.
 - [ ] Modo práctica sin reloj.
@@ -277,6 +305,216 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.12.2 · Psicosis paranoide (estable) vuelve a OBS
+
+- Por decisión del revisor, el caso conserva OBS (120 pts): hay síntomas psicóticos activos. Los otros cinco casos movidos en 2.11.2 siguen en CE. Inventario: OBS 11 · CE 42. Pruebas actualizadas.
+
+### 2026-12-12 · 2.12.1 · Revisión del flujo completo (animaciones, sonidos, pantallas)
+
+- Revisión en navegador (390×844): portada, manual, juego, decisión, pausa, Módulo B, reportes de las guardias 1 a 3 y recorrido completo de 8 guardias (506 pacientes, 0 errores de consola) acertando y fallando; también con `prefers-reduced-motion`.
+- Sonido: con un `AudioContext` instrumentado se confirma que suenan el manual, el inicio de guardia, las decisiones, la pausa y las vibraciones de acierto y error. El botón de silencio sigue funcionando.
+- Corrección: el globo del supervisor dejaba ver el título de la guardia a través del fondo semitransparente; ahora el fondo es opaco (`Supervisor.jsx`).
+- Sin otros hallazgos. Limitación: el reloj falso de Playwright congela las animaciones CSS, así que las capturas de movimiento se hicieron con movimiento reducido o en tiempo real; el *ritmo* de las animaciones no se midió.
+
+### 2026-12-12 · 2.12.0 · Módulo B: solo tiempo
+
+- Por decisión del revisor, el Módulo B ya no descarta destinos: solo enlentece el reloj, las llegadas y las camas al 50 % durante 8 s. No se puede usar de nuevo mientras dura el tiempo lento.
+- Se eliminan `eliminateOptions`, `helpScoreShare` y la marca `helped`/`eliminated` del paciente. Un acierto con Módulo B vale lo mismo que sin él (con bono de rapidez si aplica). Las pruebas de la pista y del 75 % se sustituyen por una de puntuación sin cambios.
+- Manual actualizado. Sustituye lo descrito en 2.6.0.
+
+### 2026-12-12 · 2.11.2 · Seis casos de OBS pasan a CE (psiquiátrico sin riesgo)
+
+- Por la regla del revisor, pasan de OBS a CE (90 pts): TOC (limpieza severo), Fuga disociativa, Hipomanía creativa, Psicosis paranoide (estable), TOC de cotejo y Crisis de ira contenida. Aprobado por el revisor («Crisis de ira a CE si no hay riesgo»).
+- Crisis de ira contenida: signos vitales calmados (FC 90, TA 125/80) y «Sin ideas de agredir ni de hacerse daño», para que la tarjeta no contradiga el destino.
+- Inventario: OBS 10 · CE 43. Pruebas actualizadas. El resto de conflictos de la auditoría 2.11.1 se queda como está (§10).
+
+### 2026-12-12 · 2.11.1 · La regla de decisión entra al manual del juego
+
+- Auditoría completa de los 195 casos contra la regla del revisor. Hasta ahora solo se habían verificado los casos nuevos y tres trampas.
+- Manual (`TutorialModal`): nueva «Regla de oro» (médico no psiquiátrico → referir; psiquiátrico sin riesgo → CE; con riesgo → OBS; excepción: maniobra básica en URGENCIAS). Se corrigen ejemplos viejos (costocondritis en CE, infarto y sepsis en URGENCIAS, dolor abdominal y asma en OBS, resfriado en ALTA) y se añade REF_CE.
+- **Sin cambios en los casos**: los conflictos detectados quedan pendientes de decisión del revisor (§10).
+
+### 2026-12-12 · 2.11.0 · Tres trampas médicas a referir y correcciones de interfaz
+- **Epilepsia de lóbulo temporal** (OBS → REFERIR a urgencias), **globo vesical** (OBS → REFERIR a urgencias) y **costocondritis** (CE → REFERIR a CE), por la regla «médico no psiquiátrico se refiere». Cada una con nota educativa.
+- Trampas por destino: ALTA 3 · CE 5 · OBS 5 · UCE 2 · HOSPITAL 1 · REF_CE 1 · REF_URG 21. Con 21 trampas REF_URG el peso baja de 0.65 a **0.5**; REF_URG en la guardia 8: 13.6 %.
+- **Botones principales:** «URGENCIAS» se recortaba a 360 px (3 px) y 320 px (8 px). Ahora no hay recortes a 390, 360 y 320; bajo 340 px los cuatro botones pasan a 2×2 y el texto no lleva interletraje extra.
+- **Globo del supervisor:** tapaba el nombre del paciente (y, con tarjetas altas, sus botones). Pasa a la cabecera, entre pausa y reloj, sin capturar toques.
+- **Nombre, sexo y edad:** nuevos campos opcionales `sex` y `age` por caso. 22 casos fijados (posparto/puerperales y tres «ancianos» con 65–85 años; mujeres con nombre femenino; adjetivos masculinos con nombre masculino). `NAMES_F` y `NAMES_M`; prueba que lo verifica con 3000 pacientes.
+- **Legibilidad:** etiquetas de 11 px a 12 px (signos vitales, eyebrow, avisos), y contraste de «/meta», camas sin uso y «Sin camas esta guardia» sobre 4.5:1 (números de cama: 7:1).
+- Medido en navegador a 390×844, 360×640 y 320×568: 0 botones recortados, 0 solapes del globo, 0 textos < 12 px, 0 objetivos táctiles < 44 px.
+- Pendiente: la segunda fila de botones usa el mismo color para URGENCIAS/HOSPITAL y ALTA/ALTA a CE (coherente con «el color no delata», pero no se distinguen a golpe de vista).
+
+### 2026-12-12 · 2.10.3 · Revisión desde el juego: pistas coherentes con la regla de decisión
+- Criterio nuevo: una tarjeta debe poder resolverse con las reglas del manual; una pista que contradice la regla (p. ej. «sin riesgo» en un caso de observación) es injusta aunque la clínica sea correcta.
+- **Acatisia (OBS):** decía «Sin ideación suicida», lo que por la regla llevaba a CE. Ahora trae el dato de riesgo («preferiría estar muerto antes que seguir así»).
+- **Abstinencia de benzodiacepinas (OBS):** se quita «Sin crisis convulsiva aún» y «Hipersensible»; se añade la dosis y la suspensión brusca (clonazepam 3 mg/día), FC 104 y TA 140/90, para que quede por debajo de «Abstinencia moderada (CIWA 15)» y arriba de la leve.
+- **Pensamientos intrusivos perinatales (CE) y psicosis puerperal estable (HOSPITAL):** ahora se distinguen por el mismo dato de contraste: «Insight conservado» frente a «Sin juicio de realidad».
+- Hallazgo sin cambio de código: con juego perfecto las camas casi no se llenan (0 eventos de la guardia 4 en adelante; duplicar estancias y bajar a 3/3 camas deja < 1 penalización por guardia). El límite real es la velocidad del jugador, no el espacio. Se decide junto con la medición del tiempo real de decisión.
+
+### 2026-12-12 · 2.10.2 · Trampas nuevas ajustadas a la regla de decisión del revisor
+- Se documenta en §1 la regla: médico no psiquiátrico → REFERIR a urgencias; psiquiátrico sin riesgo → CE; con riesgo → observación; IV o contención activa → URGENCIAS; tratamiento largo → HOSPITAL.
+- **Síndrome serotoninérgico: URGENCIAS → REFERIR a urgencias** (es toxicidad médica, no psiquiátrica; la nota indica estabilizar mientras se traslada).
+- **Abstinencia de benzodiacepinas: URGENCIAS → OBS** (psiquiátrico con riesgo de crisis; reinstaurar la benzodiacepina y vigilar; la literatura sitúa la mayoría en manejo no hospitalario). Libera camas de URGENCIAS.
+- Calma súbita tras plan suicida se queda en HOSPITAL: mantiene el gradiente ya aprobado (ideación pasiva → OBS; plan estructurado → HOSPITAL; plan letal inminente → URGENCIAS).
+- Trampas por destino real: ALTA 3 · CE 6 · OBS 7 · UCE 2 · HOSPITAL 1 · REF_URG 19. REF_URG en la guardia 8: 13.9 % (peso 0.65 sin cambio).
+- Pendiente de decisión del revisor (aprobados antes, chocan con la regla): epilepsia de lóbulo temporal, globo vesical y costocondritis (médicos no psiquiátricos que hoy son OBS, OBS y CE).
+
+### 2026-12-12 · 2.10.1 · Notas de las trampas contrastadas con la literatura (Consensus)
+- Síndrome serotoninérgico y abstinencia de benzodiacepinas **se quedan en URGENCIAS** (id `UCE`; es el mismo destino que el delirium tremens). Objeción resuelta: la ciproheptadina no es indispensable (evidencia limitada; el pilar es suspender el agente y dar benzodiacepinas; se refiere si hay hipertermia con rigidez). La abstinencia de benzodiacepinas no se suspende de golpe; se refiere si hay convulsión refractaria, delirium o antecedente de abstinencia complicada.
+- Calma súbita: la nota se apoya en lo mejor documentado (preparar los asuntos y regalar pertenencias, en estudios controlados); la mejoría súbita sale de estudios cualitativos y se presenta como signo a no malinterpretar, no como predictor probado.
+- Pensamientos intrusivos perinatales: la nota añade el tratamiento (exposición y prevención de respuesta o ISRS, sin separar del bebé).
+- Coherencia: la nota de «Abstinencia moderada (CIWA 15)» decía referir ante cualquier convulsión o delirium tremens franco, lo que contradecía los casos de delirium tremens en URGENCIAS; ahora dice «si la convulsión no cede o hay inestabilidad».
+- Sin cambios de destinos ni de puntos.
+
+### 2026-12-12 · 2.10.0 · Ocho trampas nuevas y confirmación del pánico situacional
+- El revisor confirma el caso 33 «Pánico situacional (sin riesgo)» en **CE**.
+- 8 trampas nuevas (30 → 38), redactadas por Claude; **pendientes del visto bueno clínico del revisor**:
+  ALTA: experiencia de presencia en el duelo (ve al difunto, sabe que no es real) y palpitaciones por energizantes (EKG sinusal, FC 104);
+  CE: pensamientos intrusivos perinatales (egodistónicos, sin delirio ni intención) y pseudodemencia depresiva;
+  OBS: acatisia por antipsicótico;
+  UCE: síndrome serotoninérgico (tramadol + sertralina) y abstinencia de benzodiacepinas (riesgo de crisis);
+  HOSPITAL: calma súbita tras plan suicida (desde la guardia 5).
+- Con más trampas de otros destinos, el peso de las trampas REF_URG sube de 0.4 a **0.65** para conservar su proporción (≈ 37 % de las trampas): REF_URG en la guardia 8 queda en 13.2 % (con 0.4 habría bajado a 10 %). Cada trampa no-REF_URG aparece menos (la única trampa ALTA previa pasa de 5.2 % a ~3 % de las trampas con los dos casos ALTA nuevos).
+- Reparto por guardia 4 → 8, REF_URG: 6.5 / 8.1 / 9.8 / 11.5 / 13.2 %. Pruebas: 38 trampas y destino real de cada trampa nueva.
+
+### 2026-12-12 · 2.9.4 · Auditoría final y limpieza de documentación
+- Partida automática de las 8 guardias en el navegador (390×844, reloj simulado, 506 pacientes, respuestas correctas): las 8 aprobadas, los 7 destinos ejercitados, 0 quejas sin destino conocido, 0 errores de consola. Ruta de fallo (REPROBADO, «Repetir esta guardia») verificada.
+- Auditoría de datos (187 casos): diagnósticos únicos, `type` y puntos coherentes con cada pool, trampas con `real`, sin destino ni diagnóstico escritos en la queja o los signos, cada destino desbloqueado con ≥ 5 casos. Sin hallazgos.
+- Documentación corregida: §1 (siete destinos y URGENCIAS), §6 (casos por categoría), guía de casos (puntos por tipo y `real` de las trampas) y README.
+- Sin cambios de código ni de reglas.
+
+### 2026-12-12 · 2.9.3 · Balance de REF_URG en guardias altas
+- Las trampas con destino REF_URG (18 de 30) pesan 0.4 frente a 1 de las demás al elegir una trampa (`TRAP_REF_URG_WEIGHT` en `patients.js`). No se borra ninguna.
+- Reparto del destino correcto (%), guardias 4 → 8: REF_URG 8.7 / 11.6 / 14.4 / 17.2 / **20.1** antes; 6.4 / 8.2 / 9.9 / 11.6 / **13.4** ahora. En la guardia 8 deja de ser la categoría más frecuente (OBS 22.5, ALTA 21.2, UCE 17.8, CE 13.2, HOSPITAL 7.0, REF_CE 4.9).
+- Prueba nueva: REF_URG < 17 % en la guardia 8 con 4000 pacientes simulados.
+- Resuelto el pendiente «peso de REF_URG»; queda medir el tiempo real de decisión antes de tocar las metas.
+
+### 2026-12-12 · 2.9.2 · Ajuste de la nota de psicosis puerperal estable
+- TEC solo «si no responde a antipsicóticos» (no es primera línea) y el bebé queda «con la familia, con contacto supervisado» mientras el delirio no ceda. Sin cambios en el destino ni en los números.
+
+### 2026-12-12 · 2.9.1 · Caso nuevo: psicosis puerperal estable → HOSPITAL
+- Caso 187: puérpera día 12, delirio de sustitución del bebé, orientada, afebril, sin ideación de daño y acompañada. Contrasta con los dos casos puerperales de URGENCIAS (ideación de daño al bebé) y con la depresión posparto moderada (CE).
+- Nota educativa: ingreso con vigilancia y valoración de TEC; si aparece ideación de daño, desorganización grave o fiebre, URGENCIAS.
+- Inventario: HOSPITAL 13 (total 187). Resuelto el pendiente «psicosis puerperal estable».
+
+### 2026-12-12 · 2.9.0 · Revisión de ALTA completa (72 casos) · los 186 casos revisados
+- Se quedan en ALTA (47): situacionales y autolimitados, fobias específicas, reaseguro tras datos normales y posparto leve (EPDS 8, con red de apoyo).
+- A CE (21): psiquiátricos persistentes que piden seguimiento (distimia, TAG ×3, ortorexia, trastorno de apego, desamor crónico, TOC de orden, despersonalización,
+  conductas compulsivas, acumulación, pesadillas, hipocondría, duelo por divorcio, rumiación, cardiofobia, retraso de fase, síndrome de la cabaña, resurtido de
+  sertralina) y **pánico situacional**, que el revisor no vio en la tabla (se me había omitido); confirmado por el revisor en CE en la v2.10.0.
+- A REFERIR a CE (4): piernas inquietas, tic de parpadeo, vértigo posicional benigno y terrores nocturnos (nota: «Descartar causa orgánica del sueño; si es primario y esporádico, ALTA con higiene del sueño»).
+- Inventario: ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 12 · REF_CE 11 · REF_URG 17 · Trampa 30 = 186. Pruebas actualizadas (CE 37, REF_CE 11, ALTA 47).
+- Efecto en el juego: el peso de cada categoría no cambia, pero ALTA tiene menos casos distintos (47) y CE más (37).
+- Pendiente: caso de psicosis puerperal estable → HOSPITAL; peso de REF_URG en guardias altas; medir tiempo real de decisión antes de tocar las metas.
+
+### 2026-12-12 · 2.8.0 · Revisión de OBS completa (28 casos)
+- Se quedan en OBS (16): crisis de pánico, hiperventilación, intoxicación etílica y por cannabis, mal viaje, abstinencia alcohólica leve, ideación suicida pasiva,
+  autolesiones, crisis y fuga disociativas, TEPT agudo, TOC de limpieza y de cotejo, ira contenida, psicosis paranoide estable, hipomanía creativa.
+- A HOSPITAL (4): hipomanía con debut maníaco, depresión agitada, hipomanía sexual, psicosis breve.
+- A REFERIR a urgencias (3): amnesia global transitoria, Capgras (nota: requiere imagen), intoxicación por benzodiacepinas.
+- A REFERIR a CE (1): síndrome pseudobulbar (neurología ambulatoria). A CE (4): desmayo funcional, alucinaciones no imperativas, ataxia y mareo psicógenos.
+- Pendiente de revisión: solo los 72 casos de ALTA.
+
+### 2026-12-12 · 2.7.2 · Revisión de UCE cerrada
+- Los 10 UCE psiquiátricos y de agitación quedan confirmados en URGENCIAS sin cambios (101, 102, 105, 109, 110, 114, 115, 119, 123, 128).
+  102 y 115 (intoxicaciones) llevan nota: «Benzodiacepinas IV; si hay dolor torácico, TA refractaria o hipertermia: referir a urgencias».
+- Los 30 casos UCE originales quedan así: 16 en URGENCIAS y 14 en REFERIR a urgencias. **Revisión de UCE completa.**
+- Corrección de conteo: los UCE sin revisar eran 10 (no 12); sin revisar quedan 100 (ALTA 72, OBS 28).
+- Nuevo pendiente de contenido: escribir una psicosis puerperal estable, sin ideación de daño, con destino HOSPITAL (109, 119 y 128 son
+  variantes del mismo cuadro, las tres con riesgo para el bebé, y van a URGENCIAS).
+
+### 2026-12-12 · 2.7.1 · Revisión de UCE, bloque 2: casos de frontera psiquiátrico/médico
+- Se quedan en URGENCIAS (con nota de escalamiento): delirium tremens (106), delirium tremens con convulsión (127) y catatonia maligna (108).
+- Pasan a REFERIR a urgencias: delirium tremens con arritmia (116), síndrome neuroléptico maligno (107), catatonía maligna con hipotensión (118)
+  y encefalitis anti-NMDA (113). Criterio: inestabilidad hemodinámica o falta de recurso. Frontera 108/118: la hipotensión (TA 80/50).
+- UCE 16 casos, REF_URG 14 propios. Aprobado por el revisor reenviando la tabla sin cambios.
+- Pendiente: 112 casos clásicos sin revisar (ALTA 72, OBS 28, UCE 12). Sigue pendiente decidir el peso de REF_URG en la guardia 8 (~21 %).
+
+### 2026-12-12 · 2.7.0 · Revisión de UCE, bloque 1: 10 casos médicos pasan a REFERIR a urgencias
+- Nuevo grupo `CASES_REF_URG` (180 puntos): sobredosis, intento suicida violento, tricíclicos, ahorcamiento frustrado, suicidio frustrado (arma),
+  broncoaspiración, hemorragia digestiva, insuficiencia respiratoria, hiponatremia sintomática y golpe de calor.
+- 121 (opioides) y 122 (status epiléptico) se quedan en URGENCIAS por ser maniobras básicas (naloxona IV, benzodiacepina IV); llevan nota.
+- UCE queda en 20 casos. Peso de REF_URG: 3 % del reparto desde la guardia 4 (con 6 % llegaba a 21 % en la 8 y desplazaba a ALTA).
+- Pendiente: 7 casos frontera (106, 107, 108, 113, 116, 118, 127) y 129 casos clásicos sin revisar (ahora 119: ALTA 72, OBS 28, UCE 19).
+
+### 2026-12-12 · 2.6.3 · Aviso educativo en la app
+- Texto «Juego educativo… no sustituyen protocolos clínicos ni el criterio médico» en la portada (`IntroScreen`) y al final del manual (`TutorialModal`), 11 px.
+  Motivo: el contenido clínico lo valida un solo revisor, sin segunda validación independiente (ver §10).
+
+### 2026-12-12 · 2.6.2 · Aclaración sobre la revisión clínica (solo documentación)
+- No existe un segundo revisor médico: el dueño es el único revisor. Se corrige el pendiente de §10 y se deja constancia de que no hay validación independiente.
+
+### 2026-12-12 · 2.6.1 · Revisión clínica: confirmación de los 6 casos decididos por el asistente
+- El revisor confirma 88, TDAH inatento, tricotilomanía, duelo, postparto y 118 (ver `docs/REVISION_CLINICA.md`, bloque 5).
+- Notas: 88 aclara que convulsión o delirium tremens se refieren a otra institución; postparto añade «si hay ideación de daño: HOSPITAL o URGENCIAS».
+- Costocondritis se mantiene en CE. Quedan 129 casos clásicos sin revisar.
+
+### 2026-12-12 · 2.6.0 · Módulo B (etapa 3 del diseño v3.0)
+- Comodín «pedir ayuda» desde la guardia 2: pista que descarta destinos incorrectos + tiempo lento (50 % durante 8 s).
+  Recarga +1 cada 5 casos atendidos, máximo 2 guardados; empieza con 1. Acierto con ayuda: 75 %, sin bono de rapidez, sin romper racha.
+- Reglas puras en `rules.js` (`RULES.help*`, `chargesAfter`, `eliminateOptions`); 3 pruebas nuevas (22 en total).
+- UI: botón con usos y cuenta regresiva en `GameScreen`; la tarjeta tacha los destinos descartados y lo dice (`PatientCard`); manual actualizado.
+- Verificado en navegador (guardia 4): el reloj bajó 3 s en 6 s con tiempo lento y 4 s en 4 s sin él; la recarga llegó tras 5 casos.
+- El simulador (`npm run simulate`) **no** modela el Módulo B; sus resultados son un piso.
+
+### 2026-12-12 · 2.5.1 · Revisión clínica: solapamientos y casos pendientes
+- A **CE**: «TDAH inatento», «Duelo complicado», «Tricotilomanía» (antes ALTA) y «Depresión postparto moderada» (antes OBS); 90 puntos.
+  Así «TDAH inatento» y «TDAH del adulto» ya no se contradicen.
+- «Abstinencia moderada (CIWA 15)»: OBS → **URGENCIAS** (alucinaciones, riesgo de delirium; benzodiacepinas IV); con nota.
+- «Anorexia extrema (crítica)»: UCE → trampa con destino **REF_URG** (FC 35, TA 60/40, K 1.8); con nota.
+- «Rasgos TOC» (ALTA) y «TOC leve» (CE) se conservan: el primero es un rasgo sin diagnóstico, el segundo trae Y-BOCS 14 y pérdida de tiempo.
+- Inventario: ALTA 72, OBS 28, UCE 30, CE 12, HOSPITAL 8, REF_CE 6, trampa 30. 19 pruebas.
+
+### 2026-12-12 · 2.5.0 · 22 casos nuevos, notas didácticas y simulador
+- 22 casos aprobados por el revisor: CE 8, HOSPITAL 8, REF_CE 6 (`CASES_CE`, `CASES_HOSPITAL`, `CASES_REF_CE`); ya no hay botones sin casos.
+  Dataset: 186 casos. El generador reparte por categorías nuevas (`NEW_SHARE`).
+- Puntos: HOSPITAL 190 (antes 220 en el diseño): debe valer menos que URGENCIAS (200) para no enseñar que ingresar es más grave.
+- Campo `nota` en 11 casos (3 con condición del revisor + 145, 162, 163, 164 y otros); se muestra al fallar, con aviso de 6 s.
+- `npm run simulate`: ver §2. Resultado: con tiempo de reacción de 2-3 s las metas son triviales; con 6-8 s las guardias 6-8 son
+  casi imposibles. **No se tocaron las metas**: falta medir cuánto tarda un jugador real en decidir.
+- Señalado y resuelto en 2.5.1: solapamientos TDAH y TOC.
+
+### 2026-12-12 · 2.4.0 · Destinos v3.0, etapa 2 (casos y progresión) · activos
+- Destinos desbloqueados por guardia (`levels.js`); `generatePatient` solo produce casos de destinos ya desbloqueados.
+  Aviso «Nuevo destino» al iniciar la guardia. Manual con CE, REFERIR a urgencias y HOSPITAL.
+- Revisión clínica aplicada: 145, 144, 149, 150 → CE; 159, 137, 139, 140, 141, 147, 148, 152, 153-158, 160, 161, 164
+  → REF_URG (21 casos). Trampas: ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 17. 15 pruebas.
+- Observado: en la guardia 4 el 6 % de los pacientes son REF_URG, en la 8 el 18 %; CE solo 1-2 % (pocos casos).
+- Pendiente: etapa 3 (Módulo B).
+
+### 2026-12-12 · 2.3.2 · Capacidad del servicio y bloque 3 propuesto (solo documentación)
+- Dato del dueño: el servicio solo trata cuadros psiquiátricos y agitaciones. Regla de referencia: todo caso
+  orgánico se refiere a urgencias. Confirma 147 y 152 como REFERIR; bloque 3 (153–164) propuesto, sin confirmar.
+
+### 2026-12-12 · 2.3.1 · Revisión clínica, bloque 2 (solo documentación)
+- `docs/REVISION_CLINICA.md`: decisiones de los casos 136–152 y del 145 (ALTA a CE). Siete casos pasan a REFERIR a
+  urgencias (137, 139, 140, 141, 147, 148, 152) en la etapa 2; los demás conservan su destino. Sin cambios en datos.
+
+### 2026-12-12 · 2.3.0 · Destinos v3.0, etapa 1 (motor y botones)
+- `rules.js`: destinos CE, HOSPITAL, REF_URG y REF_CE; `FAMILY`, `LABELS`, `BED_AREAS`; casi acierto (50 %),
+  REFERIR equivocado (−15) y error crítico ampliado (ALTA/CE ← UCE/HOSPITAL/REF_URG). 6 pruebas nuevas (13 en total).
+- `PatientCard`: cuatro botones (ALTA · OBS · URGENCIAS · REFERIR); ALTA, URGENCIAS y REFERIR abren una segunda
+  fila de dos opciones. `GameScreen` entiende el casi acierto y que solo OBS/UCE ocupan cama.
+- «UCE» se muestra como «URGENCIAS» (botón, camas, manual, portada).
+- `levels.js`: campo `destinations` por guardia. **Apagado** (solo ALTA/OBS/UCE): el juego no cambia para el jugador
+  salvo el nombre. Desviación del diseño: mandar a OBS un caso de urgencias sigue siendo error normal (−10), no crítico.
+- Pendiente: etapa 2 (reasignar casos 144/149/150/159 y generar solo casos de destinos desbloqueados) y etapa 3 (Módulo B).
+
+### 2026-12-12 · 2.2.3 · Revisión clínica, bloque 1
+- Caso 142 (CNEP): destino real ALTA → **OBS** por decisión del revisor. Trampas: ALTA 6, OBS 10, UCE 13.
+- Nuevo `docs/REVISION_CLINICA.md`: registro de decisiones por bloques. Las que requieren CE o REFERIR
+  (144, 149, 150, 159) quedan pendientes de la v3.0. El pendiente de revisión clínica de §10 sigue abierto (1 de 8 bloques).
+
+### 2026-12-12 · 2.2.2 · Diseño v3.0 de destinos y Módulo B (solo documentación)
+- Nuevo `docs/DISENO_V3_DESTINOS.md`: servicios (qué ofrece y qué no cada destino), nuevos destinos (CE, HOSPITAL,
+  REFERIR a urgencias / a CE), Módulo B como comodín (pista que descarta un destino + tiempo al 50 % durante 8 s,
+  +1 uso cada 5 casos), puntuación, progresión por guardia e interfaz. **Propuesta, no implementada.**
+
+### 2026-12-12 · 2.2.1 · Revisión clínica: primeros ajustes
+- Caso 142: «Pseudocrisis psicógena» → «Crisis no epilépticas psicógenas (CNEP)» (término vigente; destino sin cambio: ALTA).
+- Revisión clínica en curso por el dueño, por bloques; hoja de trabajo `revision_clinica_triage.xlsx` (no versionada). El pendiente de §10 sigue abierto.
+- En evaluación (sin implementar): nuevos destinos «ALTA a consulta externa» y «Referencia a otra institución» (urgencias / consulta externa). Cambia la mecánica, no solo la etiqueta.
 
 ### 2026-10-18 · 2.2.0 · Animaciones, sonido y despliegue en Cloudflare
 **Despliegue**

@@ -1,7 +1,7 @@
 {
   "name": "triage-tycoon",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.12.2",
   "type": "module",
   "homepage": "https://triagemoviljuego.pages.dev/",
   "scripts": {
@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "test": "node --test",
     "check:roadmap": "node scripts/check-roadmap.mjs",
+    "simulate": "node scripts/simulate.mjs",
     "generate-icons": "pwa-assets-generator --config pwa-assets.config.js"
   },
   "dependencies": {

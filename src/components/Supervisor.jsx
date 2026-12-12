@@ -22,7 +22,8 @@ const TONE = { START: 'border-l-sky-400', GOOD: 'border-l-alta', COMBO: 'border-
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-/** El padre lo monta con `key` distinta en cada evento, así cada reacción reinicia el componente. */
+/** Se muestra en la cabecera (entre pausa y reloj): nunca sobre la tarjeta del paciente ni sobre sus botones.
+ * El padre lo monta con `key` distinta en cada evento, así cada reacción reinicia el componente. */
 export default function Supervisor({ mood }) {
   const [quote] = useState(() => pick(QUOTES[mood] ?? QUOTES.START));
   const [visible, setVisible] = useState(true);
@@ -36,14 +37,16 @@ export default function Supervisor({ mood }) {
 
   return (
     <div
-      className={`absolute right-3 top-28 z-30 flex items-start gap-2 max-w-[240px] ${mood === 'BAD' ? 'anim-shake' : 'anim-rise'}`}
+      className={`pointer-events-none absolute top-1.5 left-[4.25rem] right-[5.5rem] z-30 ${mood === 'BAD' ? 'anim-shake' : 'anim-rise'}`}
       role="status"
     >
-      <p className={`panel bg-slate-950/95 border-l-4 ${TONE[mood]} rounded-2xl rounded-tr-sm px-3 py-2 text-[13px] leading-snug text-slate-200`}>
-        <span className="block text-[11px] font-black uppercase tracking-wider text-slate-400">Dr. Jaspers</span>
-        {quote}
+      <p className={`panel !bg-slate-950 border-l-4 ${TONE[mood]} rounded-xl px-2.5 py-1.5 text-xs leading-snug text-slate-200 flex items-center gap-2`}>
+        <span className="text-xl leading-none" aria-hidden="true">{FACES[mood]}</span>
+        <span>
+          <span className="font-black uppercase tracking-wider text-slate-400">Dr. Jaspers · </span>
+          {quote}
+        </span>
       </p>
-      <span className="text-3xl leading-none" aria-hidden="true">{FACES[mood]}</span>
     </div>
   );
 }

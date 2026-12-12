@@ -4,7 +4,8 @@ import Supervisor from './Supervisor';
 import SoundToggle from './SoundToggle';
 import Ward from './Ward';
 import { generatePatient, resetPatientHistory } from '../data/patients';
-import { RULES, admitToBed, evaluateDecision, tickBeds } from '../game/rules';
+import { LEVELS } from '../data/levels';
+import { BED_AREAS, RULES, admitToBed, chargesAfter, evaluateDecision, label, tickBeds } from '../game/rules';
 import {
   playArrival,
   playBlocked,
@@ -37,10 +38,23 @@ export default function GameScreen({ level, onFinish }) {
   const [combo, setCombo] = useState(0);
   const [errorStreak, setErrorStreak] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [toast, setToast] = useState(null); // { id, msg, tone }
+  // Al iniciar la guardia se avisa de los destinos que se desbloquean (comparando con la guardia anterior).
+  const [toast, setToast] = useState(() => {
+    const prev = LEVELS.find((l) => l.id === level.id - 1)?.destinations ?? [];
+    const fresh = level.destinations.filter((d) => !prev.includes(d));
+    return prev.length && fresh.length ? { id: 0, msg: `Nuevo destino: ${fresh.map(label).join(' · ')}`, tone: 'ok' } : null;
+  }); // { id, msg, tone }
   const [reaction, setReaction] = useState({ id: 0, mood: 'START' });
   const [delta, setDelta] = useState(null); // { id, value } puntos flotantes
   const [goalReached, setGoalReached] = useState(false);
+  // Módulo B: usos disponibles, casos atendidos y segundos de tiempo lento que quedan.
+  const hasHelp = level.id >= RULES.helpFromLevel;
+  const [decided, setDecided] = useState(0);
+  const [charges, setCharges] = useState(hasHelp ? 1 : 0);
+  const [slowLeft, setSlowLeft] = useState(0);
+  const slowRef = useRef(false);
+  const skipTick = useRef(false);
+  const skipArrival = useRef(false);
 
   const over = timeLeft <= 0;
   const running = !paused && !over;
@@ -56,6 +70,10 @@ export default function GameScreen({ level, onFinish }) {
   useEffect(() => {
     if (!running) return;
     const id = setInterval(() => {
+      if (slowRef.current) { // tiempo lento: solo la mitad de los ticks avanzan reloj y camas
+        skipTick.current = !skipTick.current;
+        if (skipTick.current) return;
+      }
       setTimeLeft((t) => Math.max(0, t - 1));
       setBeds((b) => ({ OBS: tickBeds(b.OBS), UCE: tickBeds(b.UCE) }));
     }, 1000);
@@ -73,6 +91,10 @@ export default function GameScreen({ level, onFinish }) {
   useEffect(() => {
     if (!running) return;
     const id = setInterval(() => {
+      if (slowRef.current) { // tiempo lento: llega la mitad de los pacientes
+        skipArrival.current = !skipArrival.current;
+        if (skipArrival.current) return;
+      }
       if (queueSize.current >= MAX_WAITING) return;
       const patient = generatePatient(level.id);
       queueSize.current += 1;
@@ -81,6 +103,17 @@ export default function GameScreen({ level, onFinish }) {
     }, level.spawnRate);
     return () => clearInterval(id);
   }, [running, level.id, level.spawnRate]);
+
+  // Tiempo lento del Módulo B: la bandera para los intervalos y la cuenta atrás de sus segundos.
+  const slowing = slowLeft > 0;
+  useEffect(() => {
+    slowRef.current = slowing;
+  }, [slowing]);
+  useEffect(() => {
+    if (!running || !slowing) return;
+    const id = setInterval(() => setSlowLeft((n) => Math.max(0, n - 1)), 1000);
+    return () => clearInterval(id);
+  }, [running, slowing]);
 
   // Fin de la guardia: silbato y aviso al padre una sola vez (con una pausa breve para el efecto).
   const finished = useRef(false);
@@ -99,7 +132,7 @@ export default function GameScreen({ level, onFinish }) {
     return () => document.removeEventListener('visibilitychange', onHide);
   }, []);
 
-  const notify = (msg, tone) => setToast({ id: Date.now(), msg, tone });
+  const notify = (msg, tone, secs = 2.6) => setToast({ id: Date.now(), msg, tone, secs });
 
   const handleAssign = (patient, decision) => {
     if (!running || patient.exiting) return;
@@ -113,7 +146,13 @@ export default function GameScreen({ level, onFinish }) {
     let nextCombo = 0;
     const messages = [];
 
-    if (r.correct) {
+    if (r.partial) {
+      // Casi acierto: puntos parciales, la racha y el contador de errores se quedan como están.
+      nextCombo = combo;
+      vibratePop();
+      messages.push(`Casi: era ${label(r.expected)} (+${r.points})`);
+      setReaction((s) => ({ id: s.id + 1, mood: 'GOOD' }));
+    } else if (r.correct) {
       nextCombo = combo + 1;
       playCorrect(nextCombo);
       vibratePop();
@@ -123,7 +162,7 @@ export default function GameScreen({ level, onFinish }) {
     } else {
       (r.undertriage ? playCritical : playError)();
       vibrateError();
-      messages.push(`${r.undertriage ? '¡Error crítico! ' : ''}Era ${r.expected}: ${patient.diag} (${r.points})`);
+      messages.push(`${r.undertriage ? '¡Error crítico! ' : ''}Era ${label(r.expected)}: ${patient.diag} (${r.points})`);
       setReaction((s) => ({ id: s.id + 1, mood: 'BAD' }));
       const streak = errorStreak + 1;
       if (streak >= RULES.pityErrors) {
@@ -136,7 +175,7 @@ export default function GameScreen({ level, onFinish }) {
       }
     }
 
-    if (decision !== 'ALTA') {
+    if (BED_AREAS.includes(decision)) {
       const next = admitToBed(beds[decision], patient, decision);
       if (next) {
         setBeds((b) => ({ ...b, [decision]: next }));
@@ -145,9 +184,16 @@ export default function GameScreen({ level, onFinish }) {
         points -= penalty;
         nextCombo = 0;
         setTimeout(playBlocked, 120);
-        messages.push(`${decision} llena (−${penalty})`);
+        messages.push(`${label(decision)} llena (−${penalty})`);
       }
     }
+
+    if (!r.correct && patient.nota) messages.push(patient.nota);
+
+    const nd = decided + 1;
+    setDecided(nd);
+    if (hasHelp && chargesAfter(nd, charges) > charges) messages.push('Módulo B +1 🆘');
+    if (hasHelp) setCharges((c) => chargesAfter(nd, c));
 
     const newScore = score + points;
     if (!goalReached && newScore >= level.goal) {
@@ -160,8 +206,19 @@ export default function GameScreen({ level, onFinish }) {
     setScore(newScore);
     setDelta({ id: Date.now(), value: points });
     setCombo(nextCombo);
-    notify(messages.join(' · '), r.correct ? 'ok' : 'bad');
+    notify(messages.join(' · '), r.correct || r.partial ? 'ok' : 'bad', patient.nota && !r.correct ? 6 : 2.6);
   };
+
+  // Módulo B: solo enlentece el tiempo (reloj, llegadas y camas); no toca al paciente ni da pistas.
+  const canHelp = running && charges > 0 && !slowing;
+  const askHelp = () => {
+    if (!canHelp) return;
+    setCharges((c) => c - 1);
+    setSlowLeft(RULES.helpSlowSeconds);
+    playBreath();
+    notify(`Módulo B: tiempo lento ${RULES.helpSlowSeconds} s`, 'ok', 4);
+  };
+  const untilNext = RULES.helpEvery - (decided % RULES.helpEvery);
 
   const togglePause = () => {
     playPop();
@@ -172,7 +229,7 @@ export default function GameScreen({ level, onFinish }) {
   const [levelTag, levelTitle] = level.name.split(': ');
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 relative">
+    <div className={`flex-1 flex flex-col min-h-0 relative ${slowing ? 'ring-2 ring-inset ring-sky-400/40' : ''}`}>
       {/* La cabecera tiembla en cada error (se remonta con otra key; no tiene estado propio). */}
       <header
         key={reaction.mood === 'BAD' ? `hdr-${reaction.id}` : 'hdr'}
@@ -203,7 +260,7 @@ export default function GameScreen({ level, onFinish }) {
           </div>
           <span className="relative mono text-sm font-bold tabular-nums">
             <span key={`score-${score}`} className={score ? 'anim-bump' : ''}>${score}</span>
-            <span className="text-slate-500">/{level.goal}</span>
+            <span className="text-slate-400">/{level.goal}</span>
             {delta && (
               <span key={`delta-${delta.id}`} className={`float-points text-sm ${delta.value >= 0 ? 'text-alta' : 'text-uce'}`}>
                 {delta.value >= 0 ? `+${delta.value}` : delta.value}
@@ -218,7 +275,7 @@ export default function GameScreen({ level, onFinish }) {
 
       <Supervisor key={`sup-${reaction.id}`} mood={reaction.mood} />
       {toast && (
-        <div key={`toast-${toast.id}`} className={`toast bottom-32 ${toast.tone === 'ok' ? 'text-alta' : 'text-uce'}`} role="status">
+        <div key={`toast-${toast.id}`} style={toast.secs ? { animationDuration: `${toast.secs}s` } : undefined} className={`toast bottom-32 ${toast.tone === 'ok' ? 'text-alta' : 'text-uce'}`} role="status">
           {toast.msg}
         </div>
       )}
@@ -230,12 +287,28 @@ export default function GameScreen({ level, onFinish }) {
       <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar px-4 pt-3">
         <p className="eyebrow mb-2">Sala de espera · {queue.length}</p>
         {waiting.map((p) => (
-          <PatientCard key={p.id} patient={p} onAssign={handleAssign} disabled={!running} />
+          <PatientCard key={p.id} patient={p} onAssign={handleAssign} disabled={!running} destinations={level.destinations} />
         ))}
         {waiting.length === 0 && (
           <p className="text-center text-slate-500 py-16 anim-rise">Sala vacía. Disfruta el silencio… dura poco.</p>
         )}
       </main>
+
+      {hasHelp && (
+        <div className="px-3 pt-2 bg-slate-950/80">
+          <button
+            onClick={askHelp}
+            disabled={!canHelp}
+            className="btn btn-ghost w-full min-h-[44px] text-sm disabled:opacity-40"
+            aria-label={`Módulo B: ${charges} ${charges === 1 ? 'uso' : 'usos'}`}
+          >
+            🆘 Módulo B ×{charges}
+            <span className="text-slate-400 font-medium">
+              {slowing ? ` · tiempo lento ${slowLeft} s` : charges >= RULES.helpMax ? ' · lleno' : ` · +1 en ${untilNext} ${untilNext === 1 ? 'caso' : 'casos'}`}
+            </span>
+          </button>
+        </div>
+      )}
 
       <footer className="grid grid-cols-2 gap-2 p-3 border-t border-white/5 bg-slate-950/80 backdrop-blur-md">
         <Ward area="OBS" beds={beds.OBS} />

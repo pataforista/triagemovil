@@ -1,3 +1,5 @@
+import { label } from '../game/rules';
+
 const THEME = {
   OBS: { text: 'text-obs', bar: 'bg-obs', fill: 'border-obs/60 bg-obs/10' },
   UCE: { text: 'text-uce', bar: 'bg-uce', fill: 'border-uce/60 bg-uce/10' },
@@ -9,13 +11,13 @@ export default function Ward({ area, beds }) {
   const used = beds.filter(Boolean).length;
 
   return (
-    <section className="panel bg-slate-950/80 p-2.5" aria-label={`Camas ${area}`}>
+    <section className="panel bg-slate-950/80 p-2.5" aria-label={`Camas ${label(area)}`}>
       <div className="flex justify-between items-center px-1 mb-2">
-        <span className={`text-xs font-black tracking-widest ${t.text}`}>{area}</span>
+        <span className={`text-xs font-black tracking-widest ${t.text}`}>{label(area)}</span>
         <span className="mono text-xs text-slate-400">{beds.length ? `${used}/${beds.length}` : 'cerrada'}</span>
       </div>
       <div className="flex flex-wrap gap-1.5 justify-center min-h-[44px]">
-        {beds.length === 0 && <span className="text-xs text-slate-500 self-center">Sin camas esta guardia</span>}
+        {beds.length === 0 && <span className="text-xs text-slate-400 self-center">Sin camas esta guardia</span>}
         {beds.map((b, i) => (
           <div
             key={i}
@@ -32,7 +34,7 @@ export default function Ward({ area, beds }) {
                 />
               </>
             ) : (
-              <span className="mono text-[11px] text-slate-600">{i + 1}</span>
+              <span className="mono text-xs text-slate-400">{i + 1}</span>
             )}
           </div>
         ))}
