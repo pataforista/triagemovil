@@ -158,7 +158,7 @@ export const CASES_UCE = [
     { type: "UCE", score: 200, sprite: "🍺⚡", diag: "Delirium tremens (convulsión)", txt: ["(Temblor generalizado, alucinaciones severas)"], vitals: ["FC 150 | Temp 39 | CIWA 30"] },
     { type: "UCE", score: 200, sprite: "🤰💔", diag: "Psicosis puerperal con infanticidio", txt: ["Ya intenté ahogar a mi bebé una vez."], vitals: ["Post-parto día 5 | Riesgo alto"] },
     { type: "UCE", score: 200, sprite: "🌡️💀", diag: "Golpe de calor", txt: ["(Aturdido, confuso, piel caliente)"], vitals: ["Temp 41.5°C | FC 160 | TA 80/50"] },
-    { type: "UCE", score: 200, sprite: "🍺", diag: "Abstinencia Moderada (CIWA 15)", txt: ["24h sin beber, tiemblo y veo cosas."], vitals: ["CIWA 15 | FC 115"], nota: "CIWA 15 con alucinaciones: benzodiacepinas IV y vigilancia. Si hay convulsión o delirium tremens franco, se refiere a urgencias." },
+    { type: "UCE", score: 200, sprite: "🍺", diag: "Abstinencia Moderada (CIWA 15)", txt: ["24h sin beber, tiemblo y veo cosas."], vitals: ["CIWA 15 | FC 115"], nota: "CIWA 15 con alucinaciones: benzodiacepinas IV y vigilancia. Si hay convulsión o delirium tremens franco, requiere cuidados médicos que este servicio no tiene: referir a urgencias de otra institución." },
 ];
 
 // ======================== CASOS TRAMPA (type "TRAP"; el destino correcto está en `real`) ========================
@@ -212,7 +212,7 @@ export const CASES_CE = [
     { type: "CE", score: 90, sprite: "📖", diag: "TDAH inatento", txt: ["Siempre perdido, olvido citas."], vitals: ["FC 72 | TA 110/70"] },
     { type: "CE", score: 90, sprite: "🧵", diag: "Tricotilomanía", txt: ["Me arranco el cabello cuando estoy ansiosa."], vitals: ["Áreas de alopecia | FC 82"] },
     { type: "CE", score: 90, sprite: "🫂", diag: "Duelo complicado (6 meses)", txt: ["Mi hijo murió hace medio año y no salgo adelante."], vitals: ["FC 85 | Sin ideación suicida"] },
-    { type: "CE", score: 90, sprite: "🤱", diag: "Depresión Postparto Moderada", txt: ["Mi bebé tiene 2 meses, no siento amor."], vitals: ["EPDS 15 | Sin ideación de daño"] },
+    { type: "CE", score: 90, sprite: "🤱", diag: "Depresión Postparto Moderada", txt: ["Mi bebé tiene 2 meses, no siento amor."], vitals: ["EPDS 15 | Sin ideación de daño"], nota: "Si hay ideación de daño al bebé o a sí misma: HOSPITAL o URGENCIAS." },
 ];
 
 // ======================== CASOS HOSPITAL ========================

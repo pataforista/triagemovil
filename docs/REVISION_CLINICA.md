@@ -56,7 +56,7 @@ Resto del dataset (135 casos: 75 ALTA, 30 OBS, 30 UCE): sin revisar. Las 29 tram
 
 Puntos: HOSPITAL 190, REF_CE 100, CE 90.
 
-## Bloque 5 · Casos pendientes y solapamientos · aplicado (v2.5.1, decisión delegada al asistente)
+## Bloque 5 · Casos pendientes y solapamientos · aplicado (v2.5.1) y CONFIRMADO por el revisor (v2.6.1)
 
 | # | Caso | Decisión | Razón |
 | --- | --- | --- | --- |
@@ -68,4 +68,9 @@ Puntos: HOSPITAL 190, REF_CE 100, CE 90.
 | — | TDAH inatento (ALTA) vs TDAH del adulto (CE) | «TDAH inatento» → **CE** | Misma condición, mismo destino |
 | — | Rasgos TOC (ALTA) vs TOC leve (CE) | Se conservan | Rasgo sin diagnóstico frente a TOC con Y-BOCS 14 |
 
-Estas decisiones las tomó el asistente por delegación del revisor y **están pendientes de su confirmación clínica**.
+Decididas por el asistente por delegación; **confirmadas por el revisor** (88, TDAH inatento, tricotilomanía, duelo, postparto, 118).
+Ajustes de nota al confirmar: en el 88 se aclaró que, si hay convulsión o delirium tremens franco, se refiere a urgencias de otra
+institución (antes decía «se refiere a urgencias», que contradecía el destino URGENCIAS); en el postparto se agregó «si hay ideación
+de daño al bebé o a sí misma: HOSPITAL o URGENCIAS». «Costocondritis» se mantiene en CE por decisión del revisor.
+
+Con esto **ya no queda ningún caso en «falta confirmar»**. Siguen sin revisar los 129 casos clásicos de ALTA, OBS y UCE.

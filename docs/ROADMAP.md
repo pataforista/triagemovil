@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.6.0`
+Última actualización: **2026-12-12** · versión `2.6.1`
 
 ---
 
@@ -292,6 +292,11 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.6.1 · Revisión clínica: confirmación de los 6 casos decididos por el asistente
+- El revisor confirma 88, TDAH inatento, tricotilomanía, duelo, postparto y 118 (ver `docs/REVISION_CLINICA.md`, bloque 5).
+- Notas: 88 aclara que convulsión o delirium tremens se refieren a otra institución; postparto añade «si hay ideación de daño: HOSPITAL o URGENCIAS».
+- Costocondritis se mantiene en CE. Quedan 129 casos clásicos sin revisar.
 
 ### 2026-12-12 · 2.6.0 · Módulo B (etapa 3 del diseño v3.0)
 - Comodín «pedir ayuda» desde la guardia 2: pista que descarta destinos incorrectos + tiempo lento (50 % durante 8 s).
