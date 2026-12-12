@@ -128,7 +128,7 @@ test('revisión clínica: destinos decididos por el revisor', () => {
   assert.equal(real('Hipoglucemia severa'), 'UCE');
   assert.equal(real('Encefalopatía de Wernicke'), 'UCE');
   assert.equal(CASES_TRAMPA.length, 38);
-  for (const [d, r] of [['Experiencia de presencia', 'ALTA'], ['Palpitaciones por energizantes', 'ALTA'], ['Pensamientos intrusivos perinatales', 'CE'], ['Pseudodemencia', 'CE'], ['Acatisia', 'OBS'], ['Síndrome serotoninérgico', 'UCE'], ['Abstinencia de benzodiacepinas', 'UCE'], ['Calma súbita', 'HOSPITAL']]) assert.equal(real(d), r, d);
+  for (const [d, r] of [['Experiencia de presencia', 'ALTA'], ['Palpitaciones por energizantes', 'ALTA'], ['Pensamientos intrusivos perinatales', 'CE'], ['Pseudodemencia', 'CE'], ['Acatisia', 'OBS'], ['Síndrome serotoninérgico', 'REF_URG'], ['Abstinencia de benzodiacepinas', 'OBS'], ['Calma súbita', 'HOSPITAL']]) assert.equal(real(d), r, d);
   assert.equal(real('Anorexia Extrema'), 'REF_URG');
 });
 

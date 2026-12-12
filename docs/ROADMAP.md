@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.10.1`
+Última actualización: **2026-12-12** · versión `2.10.2`
 
 ---
 
@@ -19,7 +19,12 @@ Juego móvil (PWA) de triage en urgencias para residentes de primer año. El jug
 queja principal y signos vitales y decide su destino entre siete opciones (cuatro botones; ALTA, URGENCIAS y REFERIR abren una segunda fila):
 **ALTA**, **ALTA a CE** (consulta externa), **OBS** (observación), **URGENCIAS** (id `UCE`; camas y medicación IV), **HOSPITAL**
 (tratamiento largo con sujeción y TEC), **REFERIR a urgencias** y **REFERIR a CE** (ver §3 y `docs/DISENO_V3_DESTINOS.md`).
-Los destinos se desbloquean por guardia y el Módulo B ofrece una ayuda limitada. Ocho guardias de dificultad creciente; si llega a la meta de
+Los destinos se desbloquean por guardia y el Módulo B ofrece una ayuda limitada.
+
+**Regla de decisión (del revisor).** El servicio solo trata lo psiquiátrico y la agitación, y sus camas son limitadas (OBS libera en 6 s y URGENCIAS en 12 s; llenarlas
+penaliza). Por eso: lo **médico no psiquiátrico**, aunque sea urgente, se **refiere a urgencias de otra institución** (salvo maniobras básicas de estabilización:
+glucosa, tiamina, naloxona, benzodiacepinas IV); lo **psiquiátrico sin riesgo** va a **CE**; lo **psiquiátrico con riesgo** pasa a **observación**; el que necesita
+medicación IV o contención activa va a **URGENCIAS** y el de tratamiento largo (sujeción, TEC) a **HOSPITAL**. El Módulo B da más tiempo (reloj, llegadas y camas al 50 % durante 8 s) y descarta un destino incorrecto. Ocho guardias de dificultad creciente; si llega a la meta de
 puntos, "cena".
 
 Uso educativo y lúdico. Los umbrales y casos son didácticos; **no** son un protocolo clínico.
@@ -149,7 +154,7 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos (195): ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 6, OBS 6, UCE 4, HOSPITAL 1, REF_URG 18).
+Inventario actual de casos (195): ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 6, OBS 7, UCE 2, HOSPITAL 1, REF_URG 19).
 El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
@@ -296,6 +301,14 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.10.2 · Trampas nuevas ajustadas a la regla de decisión del revisor
+- Se documenta en §1 la regla: médico no psiquiátrico → REFERIR a urgencias; psiquiátrico sin riesgo → CE; con riesgo → observación; IV o contención activa → URGENCIAS; tratamiento largo → HOSPITAL.
+- **Síndrome serotoninérgico: URGENCIAS → REFERIR a urgencias** (es toxicidad médica, no psiquiátrica; la nota indica estabilizar mientras se traslada).
+- **Abstinencia de benzodiacepinas: URGENCIAS → OBS** (psiquiátrico con riesgo de crisis; reinstaurar la benzodiacepina y vigilar; la literatura sitúa la mayoría en manejo no hospitalario). Libera camas de URGENCIAS.
+- Calma súbita tras plan suicida se queda en HOSPITAL: mantiene el gradiente ya aprobado (ideación pasiva → OBS; plan estructurado → HOSPITAL; plan letal inminente → URGENCIAS).
+- Trampas por destino real: ALTA 3 · CE 6 · OBS 7 · UCE 2 · HOSPITAL 1 · REF_URG 19. REF_URG en la guardia 8: 13.9 % (peso 0.65 sin cambio).
+- Pendiente de decisión del revisor (aprobados antes, chocan con la regla): epilepsia de lóbulo temporal, globo vesical y costocondritis (médicos no psiquiátricos que hoy son OBS, OBS y CE).
 
 ### 2026-12-12 · 2.10.1 · Notas de las trampas contrastadas con la literatura (Consensus)
 - Síndrome serotoninérgico y abstinencia de benzodiacepinas **se quedan en URGENCIAS** (id `UCE`; es el mismo destino que el delirium tremens). Objeción resuelta: la ciproheptadina no es indispensable (evidencia limitada; el pilar es suspender el agente y dar benzodiacepinas; se refiere si hay hipertermia con rigidez). La abstinencia de benzodiacepinas no se suspende de golpe; se refiere si hay convulsión refractaria, delirium o antecedente de abstinencia complicada.

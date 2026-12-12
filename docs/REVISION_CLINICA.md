@@ -160,3 +160,5 @@ Se añaden para diluir la repetición de las trampas tras bajar el peso de REF_U
 | HOSPITAL | Calma súbita tras plan suicida | Parece mejoría; es señal de alarma (desde la guardia 5) |
 
 **Resolución (v2.10.1):** 6 aprobadas sin cambios; síndrome serotoninérgico y abstinencia de benzodiacepinas se quedan en URGENCIAS (ver bitácora del ROADMAP); notas de la calma súbita y de los pensamientos intrusivos precisadas con la literatura.
+
+**Ajuste (v2.10.2), según la regla del revisor:** síndrome serotoninérgico → REFERIR a urgencias; abstinencia de benzodiacepinas → OBS; calma súbita se queda en HOSPITAL. Pendientes de decisión: epilepsia de lóbulo temporal, globo vesical y costocondritis.
