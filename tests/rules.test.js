@@ -213,3 +213,11 @@ test('frontera psiquiátrico/médico: DT, catatonia y NMDA', () => {
   for (const d of ['Delirium Tremens', 'Delirium tremens (convulsión)', 'Catatonia Maligna']) assert.ok(uce.includes(d), d);
   for (const d of ['Delirium Tremens Arritmia', 'SNM (Síndrome Neuroléptico Maligno)', 'Catatonía Maligna (Fiebre)', 'Encefalitis anti-NMDA']) assert.ok(ref.includes(d), d);
 });
+
+test('UCE cerrado: los dos casos tóxicos llevan nota de escalamiento', () => {
+  for (const d of ['Intox. Cocaína/Met', 'Psicotoxicosis (Hongos)']) {
+    const c = CASES_UCE.find((x) => x.diag === d);
+    assert.ok(c && c.nota.includes('referir'), d);
+  }
+  assert.equal(CASES_UCE.filter((c) => c.nota).length, 7);
+});

@@ -129,14 +129,14 @@ export const CASES_OBS = [
 // ======================== CASOS UCE ========================
 export const CASES_UCE = [
     { type: "UCE", score: 200, sprite: "🤬", diag: "Agitación Violenta", txt: ["¡Los voy a matar a todos!"], vitals: ["FC 140 | Requiere sujeción"] },
-    { type: "UCE", score: 200, sprite: "⚡", diag: "Intox. Cocaína/Met", txt: ["¡Soy Dios! ¡Nada me lastima!"], vitals: ["FC 160 | TA 180/110 | Midriasis"] },
+    { type: "UCE", score: 200, sprite: "⚡", diag: "Intox. Cocaína/Met", txt: ["¡Soy Dios! ¡Nada me lastima!"], vitals: ["FC 160 | TA 180/110 | Midriasis"], nota: "Benzodiacepinas IV; si hay dolor torácico, TA refractaria o hipertermia: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "🪑", diag: "Plan Suicida Letal", txt: ["Tengo la pistola en mi mochila."], vitals: ["FC 100 | Frialdad afectiva"] },
     { type: "UCE", score: 200, sprite: "👺", diag: "Delirium Tremens", txt: ["¡Las arañas me comen!"], vitals: ["FC 140 | Temp 40°C | Temblor"], nota: "Benzodiacepinas IV. Si aparece arritmia, convulsión refractaria o inestabilidad: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "🗿", diag: "Catatonia Maligna", txt: ["(Postura extraña, no come)"], vitals: ["Fiebre central | Deshidratación"], nota: "Lorazepam IV e hidratación. Si aparece hipotensión o rabdomiólisis: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "🤱🔪", diag: "Psicosis Puerperal", txt: ["Mi bebé es el diablo, debo ahogarlo."], vitals: ["Post-parto día 3 | Desorganización"] },
     { type: "UCE", score: 200, sprite: "⚔️", diag: "Agitación Homicida", txt: ["¡Mataré a todos, tengo un arma!"], vitals: ["FC 160 | Requiere seguridad"] },
     { type: "UCE", score: 200, sprite: "🚗", diag: "Fuga psicomotriz extrema", txt: ["(Corre hacia el tráfico gritando)"], vitals: ["FC 150 | Hipertermia | Riesgo atropello"] },
-    { type: "UCE", score: 200, sprite: "🍄💀", diag: "Psicotoxicosis (Hongos)", txt: ["Habla con árboles, intenta volar."], vitals: ["FC 140 | Midriasis | Conducta de alto riesgo"] },
+    { type: "UCE", score: 200, sprite: "🍄💀", diag: "Psicotoxicosis (Hongos)", txt: ["Habla con árboles, intenta volar."], vitals: ["FC 140 | Midriasis | Conducta de alto riesgo"], nota: "Benzodiacepinas IV; si hay dolor torácico, TA refractaria o hipertermia: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "🤱🔪💀", diag: "Infanticidio Inminente", txt: ["La voz me dice que ahogue al bebé."], vitals: ["FC 120 | Post-parto | Riesgo letal"] },
     // NUEVOS UCE
     { type: "UCE", score: 200, sprite: "💉", diag: "Intoxicación por opioides (coma)", txt: ["(No responde, pinchazos de naloxona)"], vitals: ["FR 6 | Miosis puntiforme | Sat 70%"], nota: "Naloxona IV. Si no responde, recae la depresión respiratoria o requiere infusión continua: referir a urgencias." },

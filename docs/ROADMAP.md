@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.7.1`
+Última actualización: **2026-12-12** · versión `2.7.2`
 
 ---
 
@@ -275,8 +275,10 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
+- [ ] Escribir un caso de psicosis puerperal estable (sin ideación de daño) con destino HOSPITAL.
+- [ ] Decidir el peso de REF_URG en guardias altas (~20 % en la 8); opción recomendada: bajar las trampas REF_URG allí.
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
-- [ ] Revisión clínica de los casos clásicos sin revisar (112: ALTA 72, OBS 28, UCE 12; exactitud de destinos y signos vitales). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
+- [ ] Revisión clínica de los casos clásicos sin revisar (100: ALTA 72, OBS 28; exactitud de destinos y signos vitales). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
@@ -292,6 +294,14 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.7.2 · Revisión de UCE cerrada
+- Los 10 UCE psiquiátricos y de agitación quedan confirmados en URGENCIAS sin cambios (101, 102, 105, 109, 110, 114, 115, 119, 123, 128).
+  102 y 115 (intoxicaciones) llevan nota: «Benzodiacepinas IV; si hay dolor torácico, TA refractaria o hipertermia: referir a urgencias».
+- Los 30 casos UCE originales quedan así: 16 en URGENCIAS y 14 en REFERIR a urgencias. **Revisión de UCE completa.**
+- Corrección de conteo: los UCE sin revisar eran 10 (no 12); sin revisar quedan 100 (ALTA 72, OBS 28).
+- Nuevo pendiente de contenido: escribir una psicosis puerperal estable, sin ideación de daño, con destino HOSPITAL (109, 119 y 128 son
+  variantes del mismo cuadro, las tres con riesgo para el bebé, y van a URGENCIAS).
 
 ### 2026-12-12 · 2.7.1 · Revisión de UCE, bloque 2: casos de frontera psiquiátrico/médico
 - Se quedan en URGENCIAS (con nota de escalamiento): delirium tremens (106), delirium tremens con convulsión (127) y catatonia maligna (108).

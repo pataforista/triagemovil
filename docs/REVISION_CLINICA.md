@@ -100,3 +100,11 @@ El revisor reenvió la tabla sin cambios, lo que se tomó como aprobación.
 | 107 | Síndrome neuroléptico maligno | REFERIR a urgencias | — |
 | 118 | Catatonía maligna con hipotensión | REFERIR a urgencias | — |
 | 113 | Encefalitis anti-NMDA | REFERIR a urgencias | — |
+
+## Bloque 8 · UCE psiquiátricos y de agitación (10) · CONFIRMADO (v2.7.2)
+
+101, 102, 105, 109, 110, 114, 115, 119, 123 y 128: todos **URGENCIAS**, sin cambios. 102 y 115 con nota («Benzodiacepinas IV; si dolor
+torácico, TA refractaria o hipertermia: referir a urgencias»). No se reasigna ninguno de 109, 119, 128 a HOSPITAL: los tres tienen riesgo
+activo para el bebé. Falta escribir un caso de psicosis puerperal estable para HOSPITAL.
+
+**Revisión de UCE completa:** 30 casos originales = 16 URGENCIAS + 14 REFERIR a urgencias. Sin revisar: 100 (ALTA 72, OBS 28).
