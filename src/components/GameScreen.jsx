@@ -105,7 +105,7 @@ export default function GameScreen({ level, onFinish }) {
     return () => document.removeEventListener('visibilitychange', onHide);
   }, []);
 
-  const notify = (msg, tone) => setToast({ id: Date.now(), msg, tone });
+  const notify = (msg, tone, secs = 2.6) => setToast({ id: Date.now(), msg, tone, secs });
 
   const handleAssign = (patient, decision) => {
     if (!running || patient.exiting) return;
@@ -161,6 +161,8 @@ export default function GameScreen({ level, onFinish }) {
       }
     }
 
+    if (!r.correct && patient.nota) messages.push(patient.nota);
+
     const newScore = score + points;
     if (!goalReached && newScore >= level.goal) {
       setGoalReached(true);
@@ -172,7 +174,7 @@ export default function GameScreen({ level, onFinish }) {
     setScore(newScore);
     setDelta({ id: Date.now(), value: points });
     setCombo(nextCombo);
-    notify(messages.join(' · '), r.correct || r.partial ? 'ok' : 'bad');
+    notify(messages.join(' · '), r.correct || r.partial ? 'ok' : 'bad', patient.nota && !r.correct ? 6 : 2.6);
   };
 
   const togglePause = () => {
@@ -230,7 +232,7 @@ export default function GameScreen({ level, onFinish }) {
 
       <Supervisor key={`sup-${reaction.id}`} mood={reaction.mood} />
       {toast && (
-        <div key={`toast-${toast.id}`} className={`toast bottom-32 ${toast.tone === 'ok' ? 'text-alta' : 'text-uce'}`} role="status">
+        <div key={`toast-${toast.id}`} style={toast.secs ? { animationDuration: `${toast.secs}s` } : undefined} className={`toast bottom-32 ${toast.tone === 'ok' ? 'text-alta' : 'text-uce'}`} role="status">
           {toast.msg}
         </div>
       )}

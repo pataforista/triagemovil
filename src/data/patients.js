@@ -177,7 +177,7 @@ export const CASES_TRAMPA = [
     { type: "TRAP", real: "OBS", score: 150, sprite: "🎭", diag: "Crisis no epilépticas psicógenas (CNEP)", txt: ["(Convulsiona con ojos cerrados, resiste apertura)"], vitals: ["Resistencia a apertura ocular | Sat 99%"] },
     { type: "TRAP", real: "ALTA", score: 150, sprite: "🤥", diag: "Simulación", txt: ["¡Denme opioides o demando!"], vitals: ["Normal | Se ríe con celular cuando cree que no lo ven"] },
     { type: "TRAP", real: "CE", score: 150, sprite: "⚡", diag: "Costocondritis", txt: ["¡Dolor pecho! ¡Infarto!"], vitals: ["Palpación dolorosa en costillas | EKG Normal"] },
-    { type: "TRAP", real: "CE", score: 150, sprite: "🎬", diag: "Síndrome de Munchausen", txt: ["He ido a 5 hospitales hoy, tengo dolor abdominal atípico."], vitals: ["Historia inconsistente | Vitals OK"] },
+    { type: "TRAP", real: "CE", score: 150, sprite: "🎬", diag: "Síndrome de Munchausen", txt: ["He ido a 5 hospitales hoy, tengo dolor abdominal atípico."], vitals: ["Historia inconsistente | Vitals OK"], nota: "Alta a consulta externa para seguimiento: no es una emergencia, pero tampoco un alta simple." },
     { type: "TRAP", real: "OBS", score: 150, sprite: "🚽", diag: "Globo vesical", txt: ["(Anciano gritando agitado, no orina)"], vitals: ["Masa suprapúbica palpable | FC 110"] },
     { type: "TRAP", real: "REF_URG", score: 150, sprite: "🫀🔄", diag: "TVNS (Taquicardia ventricular no sostenida)", txt: ["Palpitaciones y mareo, se desvanece por segundos."], vitals: ["FC 190 | EKG: TVNS 6 latidos"] },
     { type: "TRAP", real: "REF_URG", score: 150, sprite: "🦋", diag: "Tirotoxicosis", txt: ["Calor, taquicardia, psicosis leve."], vitals: ["TSH indetectable | FC 120 | Temblor distal"] },
@@ -195,13 +195,50 @@ export const CASES_TRAMPA = [
     { type: "TRAP", real: "REF_URG", score: 150, sprite: "🫀💓", diag: "Taquicardia sinusal inapropiada", txt: ["Palpitaciones todo el día, ansiedad."], vitals: ["FC 110 en reposo | EKG sinusal"] },
     { type: "TRAP", real: "REF_URG", score: 150, sprite: "🩸🌡️", diag: "Sepsis de foco urinario", txt: ["Anciano confuso, fiebre, orina turbia."], vitals: ["Temp 38.8 | FC 115 | TA 100/60"] },
     { type: "TRAP", real: "REF_URG", score: 150, sprite: "🍄🌡️", diag: "Meningoencefalitis por criptococo", txt: ["Inmunosuprimido, cefalea, rigidez nuca."], vitals: ["Temp 38.5 | Glasgow 13"] },
-    { type: "TRAP", real: "OBS", score: 150, sprite: "💉🎭", diag: "Trastorno facticio (autoinyección insulina)", txt: ["Hipoglucemias recurrentes sin causa."], vitals: ["Glu 55 mg/dL | Insulina alta | Péptido C bajo"] },
-    { type: "TRAP", real: "OBS", score: 150, sprite: "👴💊", diag: "Parkinson inducido por neurolépticos", txt: ["Rigidez y bradicinesia tras haloperidol."], vitals: ["Temblor de reposo | FC 80 | Afebril | CPK normal | Exposición reciente a haloperidol"] },
+    { type: "TRAP", real: "OBS", score: 150, sprite: "💉🎭", diag: "Trastorno facticio (autoinyección insulina)", txt: ["Hipoglucemias recurrentes sin causa."], vitals: ["Glu 55 mg/dL | Insulina alta | Péptido C bajo"], nota: "Corregir la glucosa y vigilar. Si hay hipoglucemia sintomática o severa: urgencias primero." },
+    { type: "TRAP", real: "OBS", score: 150, sprite: "👴💊", diag: "Parkinson inducido por neurolépticos", txt: ["Rigidez y bradicinesia tras haloperidol."], vitals: ["Temblor de reposo | FC 80 | Afebril | CPK normal | Exposición reciente a haloperidol"], nota: "Si aparece fiebre, rigidez o CPK alta, sospeche síndrome neuroléptico maligno: urgencias." },
     // CLINICAL REVISION: Anorexia Alarma moved from OBS to TRAP (real: UCE) because it represents UCE criteria
-    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🍽️❌", diag: "Anorexia (Alarma)", txt: ["No como hace días, corazón raro."], vitals: ["FC 45 | IMC 15 | TA 90/60 | Criterios de ingreso UCE"] }
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🍽️❌", diag: "Anorexia (Alarma)", txt: ["No como hace días, corazón raro."], vitals: ["FC 45 | IMC 15 | TA 90/60 | Criterios de ingreso UCE"], nota: "Referir a urgencias para monitorización cardíaca; después, ingreso médico-psiquiátrico." }
 ];
 
 // ======================== GENERACIÓN DE PACIENTES ========================
+// ======================== CASOS CE (consulta externa interna) ========================
+// Psiquiátricos estables con cita de seguimiento en este servicio.
+export const CASES_CE = [
+    { type: "CE", score: 90, sprite: "🎯", diag: "TDAH del adulto", txt: ["Siempre pierdo todo y nunca termino nada."], vitals: ["FC 76 | TA 118/74 | Distraibilidad desde la infancia | Sin riesgo | Funcional"] },
+    { type: "CE", score: 90, sprite: "☁️", diag: "Depresión leve a moderada", txt: ["Hace dos meses que todo me cuesta."], vitals: ["FC 72 | PHQ-9: 12 | Sin ideación suicida | Funcional"] },
+    { type: "CE", score: 90, sprite: "💨", diag: "Trastorno de pánico (crisis cedida)", txt: ["Me dio una crisis y ya se me pasó; es la tercera este mes."], vitals: ["FC 78 | Sat 99% | EKG normal | Asintomático ahora"] },
+    { type: "CE", score: 90, sprite: "🔁", diag: "TOC leve", txt: ["Reviso la estufa muchas veces y pierdo tiempo."], vitals: ["FC 74 | Y-BOCS 14 | Insight conservado | Funcional"] },
+    { type: "CE", score: 90, sprite: "🌙", diag: "Insomnio crónico", txt: ["Llevo meses durmiendo mal, ya no sé qué hacer."], vitals: ["FC 70 | TA 116/72 | Sin consumo de sustancias | Sin ánimo depresivo"] },
+    { type: "CE", score: 90, sprite: "🍺", diag: "Trastorno por consumo de alcohol (sin abstinencia)", txt: ["Quiero dejar de beber."], vitals: ["FC 82 | TA 126/82 | CIWA 2 | Sin temblor ni sudoración | Motivado"] },
+    { type: "CE", score: 90, sprite: "🔋", diag: "Trastorno bipolar estable", txt: ["Se me acabó el litio y quiero retomar mi cita."], vitals: ["FC 72 | TA 120/78 | Eutímico | Sin temblor | Litio sérico 0.8"] },
+    { type: "CE", score: 90, sprite: "🌀", diag: "Ansiedad generalizada", txt: ["Me preocupo por todo desde hace meses."], vitals: ["FC 80 | GAD-7: 14 | Sin ideación suicida | Funcional"] },
+];
+
+// ======================== CASOS HOSPITAL ========================
+// Psiquiátricos que necesitan ingreso y tratamiento largo (sujeción, TEC); sin urgencia médica inmediata.
+export const CASES_HOSPITAL = [
+    { type: "HOSPITAL", score: 190, sprite: "🗿", diag: "Catatonia", txt: ["No habla ni come desde hace 3 días; la familia lo trajo cargando."], vitals: ["FC 98 | TA 120/80 | Temp 37.2°C | Mutismo y negativismo | Mirada fija | Sin focalidad neurológica"], nota: "Ingreso para hidratación, estudio y valoración de TEC. Si aparece fiebre, inestabilidad autonómica o rigidez: urgencias (catatonía maligna)." },
+    { type: "HOSPITAL", score: 190, sprite: "🌑", diag: "Depresión mayor psicótica", txt: ["Dice que su cuerpo se está pudriendo y que no merece comer."], vitals: ["FC 88 | TA 118/76 | Delirio nihilista | Rechaza alimentos | Sin plan suicida activo"] },
+    { type: "HOSPITAL", score: 190, sprite: "👂", diag: "Primer brote psicótico", txt: ["Escucho voces que comentan todo lo que hago."], vitals: ["FC 82 | TA 118/74 | Alucinaciones auditivas | Discurso desorganizado | Tranquilo, colabora"] },
+    { type: "HOSPITAL", score: 190, sprite: "⚡", diag: "Manía con síntomas psicóticos", txt: ["Soy un enviado de Dios, no necesito dormir."], vitals: ["FC 100 | TA 128/82 | Sin dormir 4 días | Delirio de grandeza | Colabora con la entrevista"] },
+    { type: "HOSPITAL", score: 190, sprite: "🕯️", diag: "Depresión grave con plan suicida", txt: ["Tengo todo planeado para el fin de semana."], vitals: ["FC 76 | TA 110/70 | Plan estructurado | Sin intento hoy | Acepta quedarse"], nota: "Ingreso con observación continua. Si el plan es inminente o hay acceso a medios: urgencias." },
+    { type: "HOSPITAL", score: 190, sprite: "🎢", diag: "Trastorno bipolar, episodio mixto", txt: ["Lloro y al mismo tiempo me siento imparable."], vitals: ["FC 96 | TA 124/80 | Insomnio 5 días | Ideas de muerte | Irritable pero controlable"] },
+    { type: "HOSPITAL", score: 190, sprite: "🥄", diag: "Anorexia nerviosa restrictiva (estable)", txt: ["Mi familia me obliga a venir, yo estoy bien."], vitals: ["FC 58 | TA 100/65 | Temp 36.4°C | IMC 14.2 | Potasio 3.6 | Rechaza tratamiento ambulatorio"], nota: "Ingreso en programa de realimentación con monitorización. Si FC <50, K <3 o cae la TA: inestable, urgencias." },
+    { type: "HOSPITAL", score: 190, sprite: "🧼", diag: "TOC grave", txt: ["Llevo 8 horas lavándome las manos, no he comido ni dormido."], vitals: ["FC 90 | Dermatitis por lavado | Incapacidad funcional total | Falló 2 tratamientos ambulatorios"] },
+];
+
+// ======================== CASOS REFERIR A CE ========================
+// Estables, no psiquiátricos: necesitan una especialidad ambulatoria que este servicio no tiene.
+export const CASES_REF_CE = [
+    { type: "REF_CE", score: 100, sprite: "🦋", diag: "Hipotiroidismo leve", txt: ["Estoy cansada y con el ánimo bajo desde hace meses."], vitals: ["FC 62 | TA 112/72 | Temp 36.3°C | TSH 9.5 | T4 libre normal | Sin ideación suicida"] },
+    { type: "REF_CE", score: 100, sprite: "😴", diag: "Apnea obstructiva del sueño (sospecha)", txt: ["Duermo 9 horas y me quedo dormido en el trabajo."], vitals: ["FC 78 | TA 138/88 | Sat 96% | IMC 38 | Ronquido nocturno | Apneas presenciadas por la pareja"] },
+    { type: "REF_CE", score: 100, sprite: "🧠", diag: "Primera crisis convulsiva (resuelta)", txt: ["Hace dos semanas me convulsioné, hoy me siento bien."], vitals: ["FC 74 | TA 116/74 | Glu 92 mg/dL | Neuro normal | Sin crisis desde entonces | EEG pendiente"] },
+    { type: "REF_CE", score: 100, sprite: "🩺", diag: "Hipertensión arterial (hallazgo)", txt: ["Vine por nervios y me tomaron la presión."], vitals: ["TA 144/92 | FC 80 | Asintomático | Sin daño a órgano blanco"] },
+    { type: "REF_CE", score: 100, sprite: "🫃", diag: "Síndrome de intestino irritable", txt: ["Dolor abdominal y diarrea cuando me estreso."], vitals: ["FC 76 | TA 118/76 | Abdomen blando | Sin signos de alarma | Criterios de Roma IV"] },
+    { type: "REF_CE", score: 100, sprite: "🔵", diag: "Alopecia areata", txt: ["Mi pelo se cae en parches; creo que es por estrés."], vitals: ["FC 74 | Placas redondas sin pelo | Piel sana | Sin signos de arrancamiento"] },
+];
+
 import { LEVELS } from './levels.js';
 
 // Primero se elige la categoría (con pesos por nivel) y después un caso dentro de ella.
@@ -210,15 +247,24 @@ import { LEVELS } from './levels.js';
 const random = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const randint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
-const POOLS = { ALTA: CASES_ALTA, OBS: CASES_OBS, UCE: CASES_UCE, TRAP: CASES_TRAMPA };
+const POOLS = { ALTA: CASES_ALTA, OBS: CASES_OBS, UCE: CASES_UCE, TRAP: CASES_TRAMPA, CE: CASES_CE, HOSPITAL: CASES_HOSPITAL, REF_CE: CASES_REF_CE };
+
+/** Parte del reparto que se llevan los destinos nuevos desde la guardia que los desbloquea. */
+const NEW_SHARE = { CE: [3, 0.1], REF_CE: [4, 0.07], HOSPITAL: [5, 0.1] };
 
 /** Probabilidad de cada categoría según el nivel (suman 1). */
 export function categoryWeights(levelId) {
-  if (levelId <= 1) return { ALTA: 0.6, OBS: 0.4, UCE: 0, TRAP: 0 };
+  if (levelId <= 1) return { ALTA: 0.6, OBS: 0.4, UCE: 0, TRAP: 0, CE: 0, REF_CE: 0, HOSPITAL: 0 };
   // Trampas desde la guardia 3: 5 % y suben 5 % por nivel (máx. 30 %).
   const trap = levelId >= 3 ? Math.min(0.05 * (levelId - 2), 0.3) : 0;
   const rest = 1 - trap;
-  return { ALTA: rest * 0.4, OBS: rest * 0.3, UCE: rest * 0.3, TRAP: trap };
+  const share = (cat) => (levelId >= NEW_SHARE[cat][0] ? NEW_SHARE[cat][1] : 0);
+  const [ce, refCe, hosp] = [share('CE'), share('REF_CE'), share('HOSPITAL')];
+  const classic = rest * (1 - ce - refCe - hosp);
+  return {
+    ALTA: classic * 0.4, OBS: classic * 0.3, UCE: classic * 0.3, TRAP: trap,
+    CE: rest * ce, REF_CE: rest * refCe, HOSPITAL: rest * hosp,
+  };
 }
 
 function pickCategory(levelId) {
@@ -267,5 +313,6 @@ export function generatePatient(levelId) {
     sprite: base.sprite,
     complaint: random(base.txt),
     vitals: random(base.vitals),
+    nota: base.nota ?? null,
   };
 }

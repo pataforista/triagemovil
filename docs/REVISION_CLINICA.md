@@ -46,3 +46,16 @@ Regla: lo orgánico se refiere; se queda lo psiquiátrico y la agitación.
 | 164 | Anorexia (alarma) | **REFERIR a urgencias** (FC 45, TA 90/60); después HOSPITAL médico-psiquiátrico | Confirmado por el revisor |
 
 Resto del dataset (135 casos: 75 ALTA, 30 OBS, 30 UCE): sin revisar. Las 29 trampas están revisadas. 136 y 151 confirmados en URGENCIAS (glucosa y tiamina IV disponibles). 162 y 163 en OBS.
+
+## Bloque 4 · Casos nuevos (22) · CONFIRMADO y aplicado (v2.5.0)
+
+19 aprobados tal cual; 3 con condición, que quedaron como `nota` visible al fallar:
+- **Catatonia (HOSPITAL):** ingreso para hidratación, estudio y TEC; fiebre, inestabilidad autonómica o rigidez → urgencias.
+- **Depresión grave con plan suicida (HOSPITAL):** ingreso con observación continua; plan inminente o acceso a medios → urgencias.
+- **Anorexia restrictiva estable (HOSPITAL):** programa de realimentación; FC <50, K <3 o caída de TA → urgencias.
+
+Puntos: HOSPITAL 190, REF_CE 100, CE 90.
+
+**Sin resolver:** 88 (abstinencia CIWA 15), 93 (depresión postparto), 75 y 68 (duelo, tricotilomanía → CE) y 118 (anorexia crítica →
+REFERIR a urgencias) siguen como estaban. **Solapamientos a decidir:** «TDAH inatento» (ALTA) frente a «TDAH del adulto» (CE);
+«Rasgos TOC» (ALTA) frente a «TOC leve» (CE).

@@ -50,7 +50,7 @@ Se mantienen: bono de rapidez +10 (< 3 s), error −10, racha desde 3, piedad (3
 | CE | 90 | Ligeramente más que ALTA: exige distinguir seguimiento. |
 | OBS | 120 | Sin cambio. |
 | URGENCIAS | 200 | Sin cambio. |
-| HOSPITAL | 220 | El destino más fino de reconocer. |
+| HOSPITAL | 190 | Por debajo de URGENCIAS (200): ingresar no es más grave que reanimar. |
 | REFERIR a CE | 100 | Sin cama. |
 | REFERIR a urgencias | 180 | Sin cama. |
 | Trampa | 150 | Sin cambio. |

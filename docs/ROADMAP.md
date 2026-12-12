@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.4.0`
+Última actualización: **2026-12-12** · versión `2.5.0`
 
 ---
 
@@ -33,6 +33,7 @@ Uso educativo y lúdico. Los umbrales y casos son didácticos; **no** son un pro
 | `npm run lint` | ESLint (incluye reglas de hooks de React) |
 | `npm test` | Pruebas de la lógica pura (`node --test`, sin dependencias extra) |
 | `npm run check:roadmap` | Falla si cambió la app y este archivo no |
+| `npm run simulate` | Simula las 8 guardias con jugadores artificiales (precisión y tiempo de reacción fijos) para revisar las metas |
 | `npm run generate-icons` | Regenera los íconos PWA desde `public/logo.jpg` |
 
 Node 20+ (`.node-version` = 20; la CI usa 22).
@@ -67,6 +68,7 @@ src/
     └── haptics.js           Vibración (navigator.vibrate)
 tests/rules.test.js          Pruebas de rules.js, vitals.js y el generador
 scripts/check-roadmap.mjs    Verificador de este documento (CI + hook)
+scripts/simulate.mjs         Simulador de guardias (balance de metas)
 docs/DISENO_V3_DESTINOS.md   Propuesta v3.0 (no implementada): destinos nuevos y Módulo B
 docs/REVISION_CLINICA.md     Registro de decisiones del revisor, por bloques
 ```
@@ -144,12 +146,13 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos: ALTA 75 · OBS 30 · UCE 30 · Trampa 29 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 17).
-**Sin casos todavía:** HOSPITAL y REF_CE (sus botones existen pero ningún caso los tiene como respuesta correcta).
+Inventario actual de casos (186): ALTA 75 · OBS 30 · UCE 30 · CE 8 · HOSPITAL 8 · REF_CE 6 · Trampa 29 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 17).
+El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG solo sale como trampa.
 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
 
 ### Agregar un caso
+Campo opcional `nota`: texto que se muestra al fallar o acertar a medias (criterio de escalamiento); úsalo cuando el destino depende de un dato que cambia la decisión.
 En `src/data/patients.js`, dentro del arreglo de su categoría:
 ```js
 { type: "OBS", score: 100, sprite: "🤢", diag: "Nombre único", txt: ["Queja 1", "Queja 2"], vitals: ["FC 110 | TA 100/60"] }
@@ -271,7 +274,9 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
-- [ ] Etapa 3 de `docs/DISENO_V3_DESTINOS.md` (Módulo B) y casos con destino HOSPITAL y REF_CE.
+- [ ] Etapa 3 de `docs/DISENO_V3_DESTINOS.md` (Módulo B).
+- [ ] Resolver el solapamiento ALTA/CE: «TDAH inatento» vs «TDAH del adulto», «Rasgos TOC» vs «TOC leve».
+- [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
 - [ ] Revisión clínica de los 164 casos por un médico (exactitud de destinos y signos vitales).
 
 Prioridad media
@@ -289,13 +294,22 @@ Prioridad baja
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
 
+### 2026-12-12 · 2.5.0 · 22 casos nuevos, notas didácticas y simulador
+- 22 casos aprobados por el revisor: CE 8, HOSPITAL 8, REF_CE 6 (`CASES_CE`, `CASES_HOSPITAL`, `CASES_REF_CE`); ya no hay botones sin casos.
+  Dataset: 186 casos. El generador reparte por categorías nuevas (`NEW_SHARE`).
+- Puntos: HOSPITAL 190 (antes 220 en el diseño): debe valer menos que URGENCIAS (200) para no enseñar que ingresar es más grave.
+- Campo `nota` en 11 casos (3 con condición del revisor + 145, 162, 163, 164 y otros); se muestra al fallar, con aviso de 6 s.
+- `npm run simulate`: ver §2. Resultado: con tiempo de reacción de 2-3 s las metas son triviales; con 6-8 s las guardias 6-8 son
+  casi imposibles. **No se tocaron las metas**: falta medir cuánto tarda un jugador real en decidir.
+- Señalado, sin resolver: «TDAH del adulto» (CE) convive con «TDAH inatento» (ALTA) y «TOC leve» (CE) con «Rasgos TOC» (ALTA).
+
 ### 2026-12-12 · 2.4.0 · Destinos v3.0, etapa 2 (casos y progresión) · activos
 - Destinos desbloqueados por guardia (`levels.js`); `generatePatient` solo produce casos de destinos ya desbloqueados.
   Aviso «Nuevo destino» al iniciar la guardia. Manual con CE, REFERIR a urgencias y HOSPITAL.
 - Revisión clínica aplicada: 145, 144, 149, 150 → CE; 159, 137, 139, 140, 141, 147, 148, 152, 153-158, 160, 161, 164
   → REF_URG (21 casos). Trampas: ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 17. 15 pruebas.
 - Observado: en la guardia 4 el 6 % de los pacientes son REF_URG, en la 8 el 18 %; CE solo 1-2 % (pocos casos).
-- Pendiente: etapa 3 (Módulo B); casos para HOSPITAL y REF_CE; reasignar casos no trampa (ALTA/OBS/UCE) a CE/HOSPITAL.
+- Pendiente: etapa 3 (Módulo B).
 
 ### 2026-12-12 · 2.3.2 · Capacidad del servicio y bloque 3 propuesto (solo documentación)
 - Dato del dueño: el servicio solo trata cuadros psiquiátricos y agitaciones. Regla de referencia: todo caso

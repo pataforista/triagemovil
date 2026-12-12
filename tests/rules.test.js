@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
-import { categoryWeights, generatePatient, CASES_TRAMPA } from '../src/data/patients.js';
+import { categoryWeights, generatePatient, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
 
@@ -128,4 +128,27 @@ test('revisión clínica: destinos decididos por el revisor', () => {
   assert.equal(real('Hipoglucemia severa'), 'UCE');
   assert.equal(real('Encefalopatía de Wernicke'), 'UCE');
   assert.equal(CASES_TRAMPA.length, 29);
+});
+
+test('los destinos nuevos tienen casos y su destino coincide con su categoría', () => {
+  assert.equal(CASES_HOSPITAL.length, 8);
+  assert.equal(CASES_REF_CE.length, 6);
+  assert.equal(CASES_CE.length, 8);
+  for (const [dest, pool] of [['HOSPITAL', CASES_HOSPITAL], ['REF_CE', CASES_REF_CE], ['CE', CASES_CE]]) {
+    for (const c of pool) assert.equal(c.type, dest, `${c.diag} no es ${dest}`);
+  }
+  assert.ok(CASES_HOSPITAL.every((c) => c.score < 200), 'HOSPITAL no debe valer más que URGENCIAS');
+});
+
+test('los diagnósticos de todos los casos son únicos', () => {
+  const all = [...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_TRAMPA];
+  const names = all.map((c) => c.diag);
+  assert.equal(new Set(names).size, names.length);
+});
+
+test('los pesos activan cada destino nuevo en su guardia', () => {
+  assert.equal(categoryWeights(2).CE, 0);
+  assert.ok(categoryWeights(3).CE > 0 && categoryWeights(3).REF_CE === 0);
+  assert.ok(categoryWeights(4).REF_CE > 0 && categoryWeights(4).HOSPITAL === 0);
+  assert.ok(categoryWeights(5).HOSPITAL > 0);
 });
