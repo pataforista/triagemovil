@@ -138,7 +138,7 @@ test('los destinos nuevos tienen casos y su destino coincide con su categoría',
   assert.equal(CASES_HOSPITAL.length, 13);
   assert.equal(CASES_REF_CE.length, 11);
   assert.equal(CASES_ALTA.length, 47);
-  assert.equal(CASES_CE.length, 43);
+  assert.equal(CASES_CE.length, 42);
   assert.equal(CASES_REF_URG.length, 17);
   assert.ok(CASES_REF_URG.every((c) => c.type === 'REF_URG' && c.score === 180));
   for (const [dest, pool] of [['HOSPITAL', CASES_HOSPITAL], ['REF_CE', CASES_REF_CE], ['CE', CASES_CE]]) {
@@ -210,9 +210,9 @@ test('UCE cerrado: los dos casos tóxicos llevan nota de escalamiento', () => {
 });
 
 test('revisión de OBS: 28 casos repartidos', () => {
-  assert.equal(CASES_OBS.length, 10);
-  // Regla del revisor: psiquiátrico sin riesgo → CE
-  for (const d of ['TOC (Limpieza severo)', 'Fuga Disociativa', 'Hipomanía creativa', 'Psicosis paranoide (estable)', 'TOC de cotejo', 'Crisis de ira contenida']) assert.ok(CASES_CE.some((c) => c.diag === d), d);
+  assert.equal(CASES_OBS.length, 11);
+  // Regla del revisor: psiquiátrico sin riesgo → CE (la psicosis paranoide estable se queda en OBS)
+  for (const d of ['TOC (Limpieza severo)', 'Fuga Disociativa', 'Hipomanía creativa', 'TOC de cotejo', 'Crisis de ira contenida']) assert.ok(CASES_CE.some((c) => c.diag === d), d);
   const has = (pool, d) => pool.some((c) => c.diag === d);
   for (const d of ['Hipomanía', 'Depresión agitada', 'Hipomanía sexual', 'Psicosis Breve']) assert.ok(has(CASES_HOSPITAL, d), d);
   for (const d of ['Amnesia global transitoria', 'Síndrome de Capgras', 'Intoxicación por benzodiazepinas']) assert.ok(has(CASES_REF_URG, d), d);
