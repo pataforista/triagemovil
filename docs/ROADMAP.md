@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.3.0`
+Última actualización: **2026-12-12** · versión `2.3.1`
 
 ---
 
@@ -288,6 +288,10 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.3.1 · Revisión clínica, bloque 2 (solo documentación)
+- `docs/REVISION_CLINICA.md`: decisiones de los casos 136–152 y del 145 (ALTA a CE). Siete casos pasan a REFERIR a
+  urgencias (137, 139, 140, 141, 147, 148, 152) en la etapa 2; los demás conservan su destino. Sin cambios en datos.
 
 ### 2026-12-12 · 2.3.0 · Destinos v3.0, etapa 1 (motor y botones)
 - `rules.js`: destinos CE, HOSPITAL, REF_URG y REF_CE; `FAMILY`, `LABELS`, `BED_AREAS`; casi acierto (50 %),
