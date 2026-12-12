@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.6.1`
+Última actualización: **2026-12-12** · versión `2.6.2`
 
 ---
 
@@ -276,7 +276,7 @@ plantilla de PR siguen siendo necesarias.
 
 Prioridad alta
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
-- [ ] Revisión clínica de los 164 casos por un médico (exactitud de destinos y signos vitales).
+- [ ] Revisión clínica de los casos clásicos sin revisar (129: ALTA 72, OBS 28, UCE 29; exactitud de destinos y signos vitales). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
@@ -292,6 +292,9 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.6.2 · Aclaración sobre la revisión clínica (solo documentación)
+- No existe un segundo revisor médico: el dueño es el único revisor. Se corrige el pendiente de §10 y se deja constancia de que no hay validación independiente.
 
 ### 2026-12-12 · 2.6.1 · Revisión clínica: confirmación de los 6 casos decididos por el asistente
 - El revisor confirma 88, TDAH inatento, tricotilomanía, duelo, postparto y 118 (ver `docs/REVISION_CLINICA.md`, bloque 5).
