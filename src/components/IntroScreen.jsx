@@ -72,6 +72,10 @@ export default function IntroScreen({ level, hasProgress, onStart, onReset }) {
         )}
       </div>
 
+      <p className="text-[11px] leading-snug text-slate-400 text-center px-2">
+        Juego educativo. Los casos y umbrales son didácticos y no sustituyen protocolos clínicos ni el criterio médico.
+      </p>
+
       {showTutorial && <TutorialModal onClose={() => setShowTutorial(false)} />}
     </main>
   );

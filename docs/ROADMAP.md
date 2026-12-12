@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.6.2`
+Última actualización: **2026-12-12** · versión `2.6.3`
 
 ---
 
@@ -292,6 +292,10 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.6.3 · Aviso educativo en la app
+- Texto «Juego educativo… no sustituyen protocolos clínicos ni el criterio médico» en la portada (`IntroScreen`) y al final del manual (`TutorialModal`), 11 px.
+  Motivo: el contenido clínico lo valida un solo revisor, sin segunda validación independiente (ver §10).
 
 ### 2026-12-12 · 2.6.2 · Aclaración sobre la revisión clínica (solo documentación)
 - No existe un segundo revisor médico: el dueño es el único revisor. Se corrige el pendiente de §10 y se deja constancia de que no hay validación independiente.

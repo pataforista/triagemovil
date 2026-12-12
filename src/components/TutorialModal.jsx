@@ -70,6 +70,10 @@ export default function TutorialModal({ onClose }) {
           </ul>
         </section>
 
+        <p className="text-[11px] leading-snug text-slate-400 mb-4">
+          Juego educativo. Los casos, destinos y umbrales son didácticos y no sustituyen protocolos clínicos ni el criterio médico.
+        </p>
+
         <button onClick={onClose} className="btn btn-primary w-full">¡Entendido, doc!</button>
       </div>
     </div>
