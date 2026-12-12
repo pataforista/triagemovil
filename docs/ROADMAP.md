@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.9.1`
+Última actualización: **2026-12-12** · versión `2.9.2`
 
 ---
 
@@ -293,6 +293,9 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.9.2 · Ajuste de la nota de psicosis puerperal estable
+- TEC solo «si no responde a antipsicóticos» (no es primera línea) y el bebé queda «con la familia, con contacto supervisado» mientras el delirio no ceda. Sin cambios en el destino ni en los números.
 
 ### 2026-12-12 · 2.9.1 · Caso nuevo: psicosis puerperal estable → HOSPITAL
 - Caso 187: puérpera día 12, delirio de sustitución del bebé, orientada, afebril, sin ideación de daño y acompañada. Contrasta con los dos casos puerperales de URGENCIAS (ideación de daño al bebé) y con la depresión posparto moderada (CE).
