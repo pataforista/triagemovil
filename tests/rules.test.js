@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
-import { categoryWeights, generatePatient, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE } from '../src/data/patients.js';
+import { categoryWeights, generatePatient, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_UCE } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
 
@@ -127,13 +127,14 @@ test('revisión clínica: destinos decididos por el revisor', () => {
   for (const d of ['Meningitis bacteriana', 'EVC isquémico', 'Hemorragia subaracnoidea', 'TVNS', 'Tirotoxicosis', 'TEP masivo', 'Hematoma subdural', 'Anorexia']) assert.equal(real(d), 'REF_URG', d);
   assert.equal(real('Hipoglucemia severa'), 'UCE');
   assert.equal(real('Encefalopatía de Wernicke'), 'UCE');
-  assert.equal(CASES_TRAMPA.length, 29);
+  assert.equal(CASES_TRAMPA.length, 30);
+  assert.equal(real('Anorexia Extrema'), 'REF_URG');
 });
 
 test('los destinos nuevos tienen casos y su destino coincide con su categoría', () => {
   assert.equal(CASES_HOSPITAL.length, 8);
   assert.equal(CASES_REF_CE.length, 6);
-  assert.equal(CASES_CE.length, 8);
+  assert.equal(CASES_CE.length, 12);
   for (const [dest, pool] of [['HOSPITAL', CASES_HOSPITAL], ['REF_CE', CASES_REF_CE], ['CE', CASES_CE]]) {
     for (const c of pool) assert.equal(c.type, dest, `${c.diag} no es ${dest}`);
   }
@@ -151,4 +152,11 @@ test('los pesos activan cada destino nuevo en su guardia', () => {
   assert.ok(categoryWeights(3).CE > 0 && categoryWeights(3).REF_CE === 0);
   assert.ok(categoryWeights(4).REF_CE > 0 && categoryWeights(4).HOSPITAL === 0);
   assert.ok(categoryWeights(5).HOSPITAL > 0);
+});
+
+test('casos reubicados por la revisión: TDAH, duelo, tricotilomanía y postparto → CE; CIWA 15 → URGENCIAS', () => {
+  const ce = CASES_CE.map((c) => c.diag);
+  for (const d of ['TDAH inatento', 'Duelo complicado (6 meses)', 'Tricotilomanía', 'Depresión Postparto Moderada']) assert.ok(ce.includes(d), d);
+  assert.ok(CASES_UCE.some((c) => c.diag.startsWith('Abstinencia Moderada') && c.type === 'UCE' && c.score === 200));
+  assert.ok(CASES_CE.every((c) => c.score === 90));
 });

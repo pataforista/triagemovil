@@ -62,7 +62,6 @@ export const CASES_ALTA = [
     { type: "ALTA", score: 80, sprite: "🛣️", diag: "Amnesia disociativa (leve)", txt: ["No recuerdo lo que pasó ayer."], vitals: ["FC 70 | RM normal | Sin factores de riesgo vascular | Episodio único"] },
     { type: "ALTA", score: 80, sprite: "💬", diag: "Problema conyugal", txt: ["Solo discutimos, no hablamos."], vitals: ["FC 85 | Sin violencia"] },
     { type: "ALTA", score: 80, sprite: "🐾", diag: "Duelo mascota", txt: ["Mi perro murió y no paro de llorar."], vitals: ["FC 74 | Afecto reactivo"] },
-    { type: "ALTA", score: 80, sprite: "📖", diag: "TDAH inatento", txt: ["Siempre perdido, olvido citas."], vitals: ["FC 72 | TA 110/70"] },
     { type: "ALTA", score: 80, sprite: "🤢", diag: "Náusea psicógena", txt: ["Siento náuseas al ir a clase."], vitals: ["FC 80 | Abdomen normal"] },
     // NUEVOS CASOS ALTA (hasta 70)
     { type: "ALTA", score: 80, sprite: "📵", diag: "Nomofobia", txt: ["Olvidé mi celular y siento pánico."], vitals: ["FC 95 | TA 135/85"] },
@@ -86,14 +85,12 @@ export const CASES_ALTA = [
     { type: "ALTA", score: 80, sprite: "🐈", diag: "Ailurofobia (gatos)", txt: ["Si veo un gato callejero me da taquicardia."], vitals: ["FC 98"] },
     { type: "ALTA", score: 80, sprite: "🧪", diag: "Trastorno de despersonalización", txt: ["Siento que vivo en una película, nada es real."], vitals: ["FC 85 | Neuro normal"] },
     { type: "ALTA", score: 80, sprite: "🕒", diag: "Jet lag crónico", txt: ["Viajo seguido y no logro adaptar mi sueño."], vitals: ["FC 78"] },
-    { type: "ALTA", score: 80, sprite: "🧵", diag: "Tricotilomanía", txt: ["Me arranco el cabello cuando estoy ansiosa."], vitals: ["Áreas de alopecia | FC 82"] },
     { type: "ALTA", score: 80, sprite: "✋", diag: "Masturbación compulsiva", txt: ["Me masturbo varias veces al día, no puedo parar."], vitals: ["FC 90 | Sin lesiones"] },
     { type: "ALTA", score: 80, sprite: "🛍️", diag: "Compras compulsivas", txt: ["Gasté mi quincena en ropa que no necesito."], vitals: ["FC 85"] },
     { type: "ALTA", score: 80, sprite: "🏠", diag: "Trastorno de acumulación", txt: ["Mi casa está llena de cosas, no puedo tirar nada."], vitals: ["FC 80"] },
     { type: "ALTA", score: 80, sprite: "🚬", diag: "Abstinencia nicotina (síntomas leves)", txt: ["No puedo concentrarme, 2 días sin fumar."], vitals: ["FC 95 | Irritabilidad"] },
     { type: "ALTA", score: 80, sprite: "💔", diag: "Cardiofobia", txt: ["Cada vez que siento una palpitación creo que es un infarto."], vitals: ["Holter normal | FC 95 por ansiedad"] },
     { type: "ALTA", score: 80, sprite: "🌙", diag: "Trastorno de pesadillas", txt: ["Todas las noches sueño que me persiguen, grito."], vitals: ["FC 90 | Resto normal"] },
-    { type: "ALTA", score: 80, sprite: "🫂", diag: "Duelo complicado (6 meses)", txt: ["Mi hijo murió hace medio año y no salgo adelante."], vitals: ["FC 85 | Sin ideación suicida"] }
 ];
 
 // ======================== CASOS OBS ========================
@@ -110,12 +107,10 @@ export const CASES_OBS = [
     { type: "OBS", score: 120, sprite: "🔪", diag: "Auto-lesiones superficiales", txt: ["Me corté el brazo para aliviar el dolor."], vitals: ["Heridas superficiales | FC 90"] },
     { type: "OBS", score: 120, sprite: "🎭", diag: "Crisis Disociativa", txt: ["No siento mi cuerpo."], vitals: ["FC 88 | Mirada perpleja"] },
     { type: "OBS", score: 120, sprite: "💥", diag: "TEPT Agudo", txt: ["Vi un accidente y lo revivo todo el tiempo."], vitals: ["FC 110 | Hipervigilancia"] },
-    { type: "OBS", score: 120, sprite: "🍺", diag: "Abstinencia Moderada (CIWA 15)", txt: ["24h sin beber, tiemblo y veo cosas."], vitals: ["CIWA 15 | FC 115"] },
     { type: "OBS", score: 120, sprite: "🎧", diag: "Alucinaciones Auditivas No Imperativas", txt: ["Voces que me critican."], vitals: ["FC 88 | Sin comando imperativo"] },
     { type: "OBS", score: 120, sprite: "🧽", diag: "TOC (Limpieza severo)", txt: ["Me lavo las manos hasta sangrar."], vitals: ["Piel irritada | FC 85"] },
     { type: "OBS", score: 120, sprite: "🆔", diag: "Fuga Disociativa", txt: ["Desperté en otra ciudad sin saber por qué."], vitals: ["FC 80 | Orientado en persona"] },
     { type: "OBS", score: 120, sprite: "🌪️", diag: "Depresión agitada", txt: ["Estoy triste pero no paro de moverme."], vitals: ["FC 105 | TA 130/85"] },
-    { type: "OBS", score: 120, sprite: "🤱", diag: "Depresión Postparto Moderada", txt: ["Mi bebé tiene 2 meses, no siento amor."], vitals: ["EPDS 15 | Sin ideación de daño"] },
     { type: "OBS", score: 120, sprite: "🎨", diag: "Hipomanía creativa", txt: ["3 días sin dormir, pinté 20 cuadros."], vitals: ["FC 100 | Verborrea | Conducta expansiva | Sin síntomas psicóticos"] },
     { type: "OBS", score: 120, sprite: "💘", diag: "Hipomanía sexual", txt: ["5 desconocidos esta semana, nada me para."], vitals: ["FC 98 | Conductas de riesgo"] },
     { type: "OBS", score: 120, sprite: "📺", diag: "Psicosis paranoide (estable)", txt: ["La tele me habla."], vitals: ["FC 88 | Sin agresividad"] },
@@ -145,7 +140,6 @@ export const CASES_UCE = [
     { type: "UCE", score: 200, sprite: "⚔️", diag: "Agitación Homicida", txt: ["¡Mataré a todos, tengo un arma!"], vitals: ["FC 160 | Requiere seguridad"] },
     { type: "UCE", score: 200, sprite: "💊💊💊", diag: "Sobredosis Tricíclicos", txt: ["Se tomó 50 pastillas."], vitals: ["QRS ancho | Arritmia | Convulsión"] },
     { type: "UCE", score: 200, sprite: "🪢", diag: "Ahorcamiento Frustrado", txt: ["(Marca en cuello, cianosis)"], vitals: ["Sat 85% | Hematoma cervical"] },
-    { type: "UCE", score: 200, sprite: "🦴", diag: "Anorexia Extrema (Crítica)", txt: ["Peso 30 kg, no puedo pararme."], vitals: ["FC 35 | TA 60/40 | Potasio 1.8 | Riesgo de arritmia fatal | Refeeding precautorio"] },
     { type: "UCE", score: 200, sprite: "🧠💥", diag: "Encefalitis anti-NMDA", txt: ["(Conducta bizarra, convulsiones)"], vitals: ["FC 140 | Temp 38.8 | Mov. orofaciales"] },
     { type: "UCE", score: 200, sprite: "🚗", diag: "Fuga psicomotriz extrema", txt: ["(Corre hacia el tráfico gritando)"], vitals: ["FC 150 | Hipertermia | Riesgo atropello"] },
     { type: "UCE", score: 200, sprite: "🍄💀", diag: "Psicotoxicosis (Hongos)", txt: ["Habla con árboles, intenta volar."], vitals: ["FC 140 | Midriasis | Conducta de alto riesgo"] },
@@ -163,7 +157,8 @@ export const CASES_UCE = [
     { type: "UCE", score: 200, sprite: "🧂", diag: "Hiponatremia sintomática", txt: ["Convulsión, confusión, náusea."], vitals: ["Na 115 | Glasgow 10"] },
     { type: "UCE", score: 200, sprite: "🍺⚡", diag: "Delirium tremens (convulsión)", txt: ["(Temblor generalizado, alucinaciones severas)"], vitals: ["FC 150 | Temp 39 | CIWA 30"] },
     { type: "UCE", score: 200, sprite: "🤰💔", diag: "Psicosis puerperal con infanticidio", txt: ["Ya intenté ahogar a mi bebé una vez."], vitals: ["Post-parto día 5 | Riesgo alto"] },
-    { type: "UCE", score: 200, sprite: "🌡️💀", diag: "Golpe de calor", txt: ["(Aturdido, confuso, piel caliente)"], vitals: ["Temp 41.5°C | FC 160 | TA 80/50"] }
+    { type: "UCE", score: 200, sprite: "🌡️💀", diag: "Golpe de calor", txt: ["(Aturdido, confuso, piel caliente)"], vitals: ["Temp 41.5°C | FC 160 | TA 80/50"] },
+    { type: "UCE", score: 200, sprite: "🍺", diag: "Abstinencia Moderada (CIWA 15)", txt: ["24h sin beber, tiemblo y veo cosas."], vitals: ["CIWA 15 | FC 115"], nota: "CIWA 15 con alucinaciones: benzodiacepinas IV y vigilancia. Si hay convulsión o delirium tremens franco, se refiere a urgencias." },
 ];
 
 // ======================== CASOS TRAMPA (type "TRAP"; el destino correcto está en `real`) ========================
@@ -198,7 +193,8 @@ export const CASES_TRAMPA = [
     { type: "TRAP", real: "OBS", score: 150, sprite: "💉🎭", diag: "Trastorno facticio (autoinyección insulina)", txt: ["Hipoglucemias recurrentes sin causa."], vitals: ["Glu 55 mg/dL | Insulina alta | Péptido C bajo"], nota: "Corregir la glucosa y vigilar. Si hay hipoglucemia sintomática o severa: urgencias primero." },
     { type: "TRAP", real: "OBS", score: 150, sprite: "👴💊", diag: "Parkinson inducido por neurolépticos", txt: ["Rigidez y bradicinesia tras haloperidol."], vitals: ["Temblor de reposo | FC 80 | Afebril | CPK normal | Exposición reciente a haloperidol"], nota: "Si aparece fiebre, rigidez o CPK alta, sospeche síndrome neuroléptico maligno: urgencias." },
     // CLINICAL REVISION: Anorexia Alarma moved from OBS to TRAP (real: UCE) because it represents UCE criteria
-    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🍽️❌", diag: "Anorexia (Alarma)", txt: ["No como hace días, corazón raro."], vitals: ["FC 45 | IMC 15 | TA 90/60 | Criterios de ingreso UCE"], nota: "Referir a urgencias para monitorización cardíaca; después, ingreso médico-psiquiátrico." }
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🍽️❌", diag: "Anorexia (Alarma)", txt: ["No como hace días, corazón raro."], vitals: ["FC 45 | IMC 15 | TA 90/60 | Criterios de ingreso UCE"], nota: "Referir a urgencias para monitorización cardíaca; después, ingreso médico-psiquiátrico." },
+    { type: "TRAP", real: "REF_URG", score: 150, sprite: "🦴", diag: "Anorexia Extrema (Crítica)", txt: ["Peso 30 kg, no puedo pararme."], vitals: ["FC 35 | TA 60/40 | Potasio 1.8 | Riesgo de arritmia fatal | Refeeding precautorio"], nota: "FC 35, TA 60/40 y potasio 1.8: riesgo de arritmia fatal que este servicio no puede monitorizar. Referir a urgencias; el ingreso psiquiátrico viene después." },
 ];
 
 // ======================== GENERACIÓN DE PACIENTES ========================
@@ -213,6 +209,10 @@ export const CASES_CE = [
     { type: "CE", score: 90, sprite: "🍺", diag: "Trastorno por consumo de alcohol (sin abstinencia)", txt: ["Quiero dejar de beber."], vitals: ["FC 82 | TA 126/82 | CIWA 2 | Sin temblor ni sudoración | Motivado"] },
     { type: "CE", score: 90, sprite: "🔋", diag: "Trastorno bipolar estable", txt: ["Se me acabó el litio y quiero retomar mi cita."], vitals: ["FC 72 | TA 120/78 | Eutímico | Sin temblor | Litio sérico 0.8"] },
     { type: "CE", score: 90, sprite: "🌀", diag: "Ansiedad generalizada", txt: ["Me preocupo por todo desde hace meses."], vitals: ["FC 80 | GAD-7: 14 | Sin ideación suicida | Funcional"] },
+    { type: "CE", score: 90, sprite: "📖", diag: "TDAH inatento", txt: ["Siempre perdido, olvido citas."], vitals: ["FC 72 | TA 110/70"] },
+    { type: "CE", score: 90, sprite: "🧵", diag: "Tricotilomanía", txt: ["Me arranco el cabello cuando estoy ansiosa."], vitals: ["Áreas de alopecia | FC 82"] },
+    { type: "CE", score: 90, sprite: "🫂", diag: "Duelo complicado (6 meses)", txt: ["Mi hijo murió hace medio año y no salgo adelante."], vitals: ["FC 85 | Sin ideación suicida"] },
+    { type: "CE", score: 90, sprite: "🤱", diag: "Depresión Postparto Moderada", txt: ["Mi bebé tiene 2 meses, no siento amor."], vitals: ["EPDS 15 | Sin ideación de daño"] },
 ];
 
 // ======================== CASOS HOSPITAL ========================

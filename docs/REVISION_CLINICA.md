@@ -56,6 +56,16 @@ Resto del dataset (135 casos: 75 ALTA, 30 OBS, 30 UCE): sin revisar. Las 29 tram
 
 Puntos: HOSPITAL 190, REF_CE 100, CE 90.
 
-**Sin resolver:** 88 (abstinencia CIWA 15), 93 (depresión postparto), 75 y 68 (duelo, tricotilomanía → CE) y 118 (anorexia crítica →
-REFERIR a urgencias) siguen como estaban. **Solapamientos a decidir:** «TDAH inatento» (ALTA) frente a «TDAH del adulto» (CE);
-«Rasgos TOC» (ALTA) frente a «TOC leve» (CE).
+## Bloque 5 · Casos pendientes y solapamientos · aplicado (v2.5.1, decisión delegada al asistente)
+
+| # | Caso | Decisión | Razón |
+| --- | --- | --- | --- |
+| 88 | Abstinencia moderada CIWA 15 | **URGENCIAS** | «Veo cosas» = alucinaciones; riesgo de delirium; benzodiacepinas IV disponibles |
+| 93 | Depresión postparto moderada | **CE** | EPDS 15, sin ideación de daño: manejo ambulatorio |
+| 75 | Duelo complicado | **CE** | Psiquiátrico estable con seguimiento |
+| 68 | Tricotilomanía | **CE** | Psiquiátrico estable con seguimiento |
+| 118 | Anorexia extrema crítica | **REFERIR a urgencias** | FC 35, TA 60/40, K 1.8: no se puede monitorizar aquí (igual que 164) |
+| — | TDAH inatento (ALTA) vs TDAH del adulto (CE) | «TDAH inatento» → **CE** | Misma condición, mismo destino |
+| — | Rasgos TOC (ALTA) vs TOC leve (CE) | Se conservan | Rasgo sin diagnóstico frente a TOC con Y-BOCS 14 |
+
+Estas decisiones las tomó el asistente por delegación del revisor y **están pendientes de su confirmación clínica**.
