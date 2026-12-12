@@ -219,5 +219,5 @@ test('UCE cerrado: los dos casos tóxicos llevan nota de escalamiento', () => {
     const c = CASES_UCE.find((x) => x.diag === d);
     assert.ok(c && c.nota.includes('referir'), d);
   }
-  assert.equal(CASES_UCE.filter((c) => c.nota).length, 7);
+  assert.equal(CASES_UCE.filter((c) => c.nota).length, 8);
 });
