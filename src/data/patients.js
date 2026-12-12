@@ -131,22 +131,18 @@ export const CASES_UCE = [
     { type: "UCE", score: 200, sprite: "🤬", diag: "Agitación Violenta", txt: ["¡Los voy a matar a todos!"], vitals: ["FC 140 | Requiere sujeción"] },
     { type: "UCE", score: 200, sprite: "⚡", diag: "Intox. Cocaína/Met", txt: ["¡Soy Dios! ¡Nada me lastima!"], vitals: ["FC 160 | TA 180/110 | Midriasis"] },
     { type: "UCE", score: 200, sprite: "🪑", diag: "Plan Suicida Letal", txt: ["Tengo la pistola en mi mochila."], vitals: ["FC 100 | Frialdad afectiva"] },
-    { type: "UCE", score: 200, sprite: "👺", diag: "Delirium Tremens", txt: ["¡Las arañas me comen!"], vitals: ["FC 140 | Temp 40°C | Temblor"] },
-    { type: "UCE", score: 200, sprite: "🌡️", diag: "SNM (Síndrome Neuroléptico Maligno)", txt: ["(Rigidez extrema, no responde)"], vitals: ["Temp 40.5°C | CPK muy alta"] },
-    { type: "UCE", score: 200, sprite: "🗿", diag: "Catatonia Maligna", txt: ["(Postura extraña, no come)"], vitals: ["Fiebre central | Deshidratación"] },
+    { type: "UCE", score: 200, sprite: "👺", diag: "Delirium Tremens", txt: ["¡Las arañas me comen!"], vitals: ["FC 140 | Temp 40°C | Temblor"], nota: "Benzodiacepinas IV. Si aparece arritmia, convulsión refractaria o inestabilidad: referir a urgencias." },
+    { type: "UCE", score: 200, sprite: "🗿", diag: "Catatonia Maligna", txt: ["(Postura extraña, no come)"], vitals: ["Fiebre central | Deshidratación"], nota: "Lorazepam IV e hidratación. Si aparece hipotensión o rabdomiólisis: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "🤱🔪", diag: "Psicosis Puerperal", txt: ["Mi bebé es el diablo, debo ahogarlo."], vitals: ["Post-parto día 3 | Desorganización"] },
     { type: "UCE", score: 200, sprite: "⚔️", diag: "Agitación Homicida", txt: ["¡Mataré a todos, tengo un arma!"], vitals: ["FC 160 | Requiere seguridad"] },
-    { type: "UCE", score: 200, sprite: "🧠💥", diag: "Encefalitis anti-NMDA", txt: ["(Conducta bizarra, convulsiones)"], vitals: ["FC 140 | Temp 38.8 | Mov. orofaciales"] },
     { type: "UCE", score: 200, sprite: "🚗", diag: "Fuga psicomotriz extrema", txt: ["(Corre hacia el tráfico gritando)"], vitals: ["FC 150 | Hipertermia | Riesgo atropello"] },
     { type: "UCE", score: 200, sprite: "🍄💀", diag: "Psicotoxicosis (Hongos)", txt: ["Habla con árboles, intenta volar."], vitals: ["FC 140 | Midriasis | Conducta de alto riesgo"] },
-    { type: "UCE", score: 200, sprite: "🫀💥", diag: "Delirium Tremens Arritmia", txt: ["(Temp 40, pulso irregular)"], vitals: ["FA con RVR | FC 170 | Inestable"] },
-    { type: "UCE", score: 200, sprite: "🪨🔥", diag: "Catatonía Maligna (Fiebre)", txt: ["(Rigidez, fiebre 39.5)"], vitals: ["FC 150 | CPK 8000 | TA 80/50"] },
     { type: "UCE", score: 200, sprite: "🤱🔪💀", diag: "Infanticidio Inminente", txt: ["La voz me dice que ahogue al bebé."], vitals: ["FC 120 | Post-parto | Riesgo letal"] },
     // NUEVOS UCE
     { type: "UCE", score: 200, sprite: "💉", diag: "Intoxicación por opioides (coma)", txt: ["(No responde, pinchazos de naloxona)"], vitals: ["FR 6 | Miosis puntiforme | Sat 70%"], nota: "Naloxona IV. Si no responde, recae la depresión respiratoria o requiere infusión continua: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "🧠💢", diag: "Status epiléptico", txt: ["(Convulsiona sin parar)"], vitals: ["Convulsiones tónico-clónicas | FC 160"], nota: "Benzodiacepina IV. Si no cede en 5-10 min o es refractario: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "💢", diag: "Psicosis aguda con autoagresión", txt: ["¡Me voy a sacar los ojos!"], vitals: ["FC 140 | Riesgo inminente"] },
-    { type: "UCE", score: 200, sprite: "🍺⚡", diag: "Delirium tremens (convulsión)", txt: ["(Temblor generalizado, alucinaciones severas)"], vitals: ["FC 150 | Temp 39 | CIWA 30"] },
+    { type: "UCE", score: 200, sprite: "🍺⚡", diag: "Delirium tremens (convulsión)", txt: ["(Temblor generalizado, alucinaciones severas)"], vitals: ["FC 150 | Temp 39 | CIWA 30"], nota: "Benzodiacepina IV. Si la convulsión no cede o hay inestabilidad: referir a urgencias." },
     { type: "UCE", score: 200, sprite: "🤰💔", diag: "Psicosis puerperal con infanticidio", txt: ["Ya intenté ahogar a mi bebé una vez."], vitals: ["Post-parto día 5 | Riesgo alto"] },
     { type: "UCE", score: 200, sprite: "🍺", diag: "Abstinencia Moderada (CIWA 15)", txt: ["24h sin beber, tiemblo y veo cosas."], vitals: ["CIWA 15 | FC 115"], nota: "CIWA 15 con alucinaciones: benzodiacepinas IV y vigilancia. Si hay convulsión o delirium tremens franco, requiere cuidados médicos que este servicio no tiene: referir a urgencias de otra institución." },
 ];
@@ -242,6 +238,10 @@ export const CASES_REF_URG = [
     { type: "REF_URG", score: 180, sprite: "🫁🪫", diag: "Insuficiencia respiratoria (hipoxia)", txt: ["(Confuso, agitado, cianótico)"], vitals: ["Sat 75% | PaO2 50 | Taquipnea"] },
     { type: "REF_URG", score: 180, sprite: "🧂", diag: "Hiponatremia sintomática", txt: ["Convulsión, confusión, náusea."], vitals: ["Na 115 | Glasgow 10"] },
     { type: "REF_URG", score: 180, sprite: "🌡️💀", diag: "Golpe de calor", txt: ["(Aturdido, confuso, piel caliente)"], vitals: ["Temp 41.5°C | FC 160 | TA 80/50"] },
+    { type: "REF_URG", score: 180, sprite: "🫀💥", diag: "Delirium Tremens Arritmia", txt: ["(Temp 40, pulso irregular)"], vitals: ["FA con RVR | FC 170 | Inestable"] },
+    { type: "REF_URG", score: 180, sprite: "🌡️", diag: "SNM (Síndrome Neuroléptico Maligno)", txt: ["(Rigidez extrema, no responde)"], vitals: ["Temp 40.5°C | CPK muy alta"] },
+    { type: "REF_URG", score: 180, sprite: "🪨🔥", diag: "Catatonía Maligna (Fiebre)", txt: ["(Rigidez, fiebre 39.5)"], vitals: ["FC 150 | CPK 8000 | TA 80/50"] },
+    { type: "REF_URG", score: 180, sprite: "🧠💥", diag: "Encefalitis anti-NMDA", txt: ["(Conducta bizarra, convulsiones)"], vitals: ["FC 140 | Temp 38.8 | Mov. orofaciales"] },
 ];
 
 import { LEVELS } from './levels.js';

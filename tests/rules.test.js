@@ -135,7 +135,7 @@ test('los destinos nuevos tienen casos y su destino coincide con su categoría',
   assert.equal(CASES_HOSPITAL.length, 8);
   assert.equal(CASES_REF_CE.length, 6);
   assert.equal(CASES_CE.length, 12);
-  assert.equal(CASES_REF_URG.length, 10);
+  assert.equal(CASES_REF_URG.length, 14);
   assert.ok(CASES_REF_URG.every((c) => c.type === 'REF_URG' && c.score === 180));
   for (const [dest, pool] of [['HOSPITAL', CASES_HOSPITAL], ['REF_CE', CASES_REF_CE], ['CE', CASES_CE]]) {
     for (const c of pool) assert.equal(c.type, dest, `${c.diag} no es ${dest}`);
@@ -204,5 +204,12 @@ test('revisión de UCE: 121 y 122 se quedan (maniobras básicas); los médicos s
   const ref = CASES_REF_URG.map((c) => c.diag);
   for (const d of ['Sobredosis', 'Golpe de calor', 'Hemorragia digestiva masiva', 'Hiponatremia sintomática']) assert.ok(ref.includes(d), d);
   assert.ok(!CASES_UCE.some((c) => ref.includes(c.diag)));
-  assert.equal(CASES_UCE.length, 20);
+  assert.equal(CASES_UCE.length, 16);
+});
+
+test('frontera psiquiátrico/médico: DT, catatonia y NMDA', () => {
+  const uce = CASES_UCE.map((c) => c.diag);
+  const ref = CASES_REF_URG.map((c) => c.diag);
+  for (const d of ['Delirium Tremens', 'Delirium tremens (convulsión)', 'Catatonia Maligna']) assert.ok(uce.includes(d), d);
+  for (const d of ['Delirium Tremens Arritmia', 'SNM (Síndrome Neuroléptico Maligno)', 'Catatonía Maligna (Fiebre)', 'Encefalitis anti-NMDA']) assert.ok(ref.includes(d), d);
 });

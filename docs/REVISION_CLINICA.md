@@ -84,4 +84,19 @@ Regla: se queda lo psiquiátrico y la agitación; lo orgánico se refiere, salvo
 - **URGENCIAS con nota (2):** intoxicación por opioides (naloxona IV) y status epiléptico (benzodiacepina IV); ambos se refieren si no responden.
 - **URGENCIAS, psiquiátricos y agitación (10, sin cambio):** agitación violenta, intoxicación cocaína/metanfetamina, plan suicida letal, psicosis puerperal,
   agitación homicida, fuga psicomotriz, psicotoxicosis, infanticidio inminente, psicosis con autoagresión, psicosis puerperal con infanticidio.
-- **Frontera pendiente (7):** delirium tremens (106, 116, 127), SNM (107), catatonia maligna (108, 118), encefalitis anti-NMDA (113).
+- **Frontera:** resuelta en el bloque 7.
+
+## Bloque 7 · Frontera psiquiátrico/médico (7) · CONFIRMADO y aplicado (v2.7.1)
+
+Criterio: se queda si lo que manda se trata con maniobras básicas IV; se refiere si hay inestabilidad hemodinámica o falta un recurso.
+El revisor reenvió la tabla sin cambios, lo que se tomó como aprobación.
+
+| # | Caso | Decisión | Nota que ve el jugador |
+| --- | --- | --- | --- |
+| 106 | Delirium tremens | URGENCIAS | Benzodiacepinas IV; si hay arritmia, convulsión refractaria o inestabilidad: referir |
+| 127 | Delirium tremens con convulsión | URGENCIAS | Benzodiacepina IV; si no cede o hay inestabilidad: referir |
+| 108 | Catatonia maligna | URGENCIAS | Lorazepam IV e hidratación; si hay hipotensión o rabdomiólisis: referir |
+| 116 | Delirium tremens con arritmia | REFERIR a urgencias | — |
+| 107 | Síndrome neuroléptico maligno | REFERIR a urgencias | — |
+| 118 | Catatonía maligna con hipotensión | REFERIR a urgencias | — |
+| 113 | Encefalitis anti-NMDA | REFERIR a urgencias | — |

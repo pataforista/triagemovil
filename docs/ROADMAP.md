@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.7.0`
+Última actualización: **2026-12-12** · versión `2.7.1`
 
 ---
 
@@ -147,7 +147,7 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos (186): ALTA 72 · OBS 28 · UCE 20 · CE 12 · HOSPITAL 8 · REF_CE 6 · REF_URG 10 · Trampa 30 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 18).
+Inventario actual de casos (186): ALTA 72 · OBS 28 · UCE 16 · CE 12 · HOSPITAL 8 · REF_CE 6 · REF_URG 14 · Trampa 30 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 18).
 El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
@@ -276,7 +276,7 @@ plantilla de PR siguen siendo necesarias.
 
 Prioridad alta
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
-- [ ] Revisión clínica de los casos clásicos sin revisar (119: ALTA 72, OBS 28, UCE 19; exactitud de destinos y signos vitales). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
+- [ ] Revisión clínica de los casos clásicos sin revisar (112: ALTA 72, OBS 28, UCE 12; exactitud de destinos y signos vitales). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
@@ -292,6 +292,13 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.7.1 · Revisión de UCE, bloque 2: casos de frontera psiquiátrico/médico
+- Se quedan en URGENCIAS (con nota de escalamiento): delirium tremens (106), delirium tremens con convulsión (127) y catatonia maligna (108).
+- Pasan a REFERIR a urgencias: delirium tremens con arritmia (116), síndrome neuroléptico maligno (107), catatonía maligna con hipotensión (118)
+  y encefalitis anti-NMDA (113). Criterio: inestabilidad hemodinámica o falta de recurso. Frontera 108/118: la hipotensión (TA 80/50).
+- UCE 16 casos, REF_URG 14 propios. Aprobado por el revisor reenviando la tabla sin cambios.
+- Pendiente: 112 casos clásicos sin revisar (ALTA 72, OBS 28, UCE 12). Sigue pendiente decidir el peso de REF_URG en la guardia 8 (~21 %).
 
 ### 2026-12-12 · 2.7.0 · Revisión de UCE, bloque 1: 10 casos médicos pasan a REFERIR a urgencias
 - Nuevo grupo `CASES_REF_URG` (180 puntos): sobredosis, intento suicida violento, tricíclicos, ahorcamiento frustrado, suicidio frustrado (arma),
