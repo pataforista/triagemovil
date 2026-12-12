@@ -2,11 +2,12 @@ import { useEffect } from 'react';
 import { RULES, label } from '../game/rules';
 
 const AREAS = [
-  { key: 'ALTA', color: 'text-alta', desc: 'Leves o "quejosos". Se van a casa.', ex: 'Resfriado, ansiedad situacional, receta.' },
-  { key: 'OBS', color: 'text-obs', desc: 'Urgencia real pero estable. Ocupa cama.', ex: 'Dolor abdominal, asma leve, intoxicación estable.' },
-  { key: 'CE', color: 'text-alta', desc: 'Se va a casa estable, pero con cita de seguimiento. (Desde la guardia 3.)', ex: 'Costocondritis, parálisis del sueño, Munchausen.' },
-  { key: 'UCE', color: 'text-uce', desc: 'Riesgo vital o agresividad. Ocupa cama.', ex: 'Infarto, sepsis, Glasgow bajo, psicosis agresiva.' },
-  { key: 'REF_URG', color: 'text-sky-300', desc: 'Lo que el servicio no puede tratar (solo hay psiquiatría y agitación). Se refiere. (Desde la guardia 4.)', ex: 'Ictus, hemorragia subaracnoidea, meningitis, TEP.' },
+  { key: 'ALTA', color: 'text-alta', desc: 'Leve o situacional, sin riesgo. Se va a casa.', ex: 'Ansiedad situacional, duelo no complicado, fobia específica.' },
+  { key: 'CE', color: 'text-alta', desc: 'Psiquiátrico sin riesgo que necesita seguimiento. Cita en consulta externa. (Desde la guardia 3.)', ex: 'Depresión leve, TDAH, insomnio crónico, TOC leve.' },
+  { key: 'OBS', color: 'text-obs', desc: 'Psiquiátrico con riesgo, o crisis aguda que espera valoración. Ocupa cama.', ex: 'Ideación suicida pasiva, autolesiones, intoxicación estable.' },
+  { key: 'UCE', color: 'text-uce', desc: 'Agitación o riesgo inminente: contención o medicación IV. Ocupa cama.', ex: 'Agitación violenta, plan suicida letal, delirium tremens.' },
+  { key: 'REF_URG', color: 'text-sky-300', desc: 'Problema médico no psiquiátrico y urgente: el servicio solo trata psiquiatría y agitación. (Desde la guardia 4.)', ex: 'Ictus, TEP, meningitis, sepsis, hemorragia subaracnoidea.' },
+  { key: 'REF_CE', color: 'text-sky-300', desc: 'Problema médico no psiquiátrico y no urgente: va a la consulta de otra especialidad. (Desde la guardia 4.)', ex: 'Hipotiroidismo leve, intestino irritable, vértigo postural.' },
   { key: 'HOSPITAL', color: 'text-uce', desc: 'Tratamiento largo, con sujeción o TEC. No ocupa cama. (Desde la guardia 5.)', ex: 'Psicosis resistente, depresión grave.' },
 ];
 
@@ -33,6 +34,11 @@ export default function TutorialModal({ onClose }) {
 
         <section className="space-y-2 mb-5">
           <h3 className="eyebrow">1 · Destinos</h3>
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Regla de oro: lo médico no psiquiátrico se <strong>refiere</strong>, aunque sea urgente. Lo psiquiátrico sin riesgo
+            va a <strong>consulta externa</strong>; con riesgo, a <strong>observación</strong>. Excepción: si basta una maniobra
+            básica (glucosa, tiamina, naloxona, benzodiacepinas IV), se estabiliza en URGENCIAS.
+          </p>
           {AREAS.map((a) => (
             <div key={a.key} className="rounded-xl border border-white/10 p-3">
               <p><strong className={a.color}>{label(a.key)}</strong> <span className="text-slate-300">{a.desc}</span></p>

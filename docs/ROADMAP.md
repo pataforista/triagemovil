@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.11.0`
+Última actualización: **2026-12-12** · versión `2.11.1`
 
 ---
 
@@ -284,6 +284,7 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
+- [ ] Decisión del revisor sobre casos que no encajan limpio en la regla de decisión (auditoría 2.11.1): **OBS sin riesgo explícito** (TOC de cotejo, TOC de limpieza, Fuga disociativa, Hipomanía creativa, Psicosis paranoide estable; por la regla irían a CE); **URGENCIAS médicos** (Status epiléptico, Intoxicación por opioides, Psicotoxicosis por hongos; hoy se aceptan como estabilización básica); **ALTA con síntoma médico menor** (Cefalea tensional, Disfonía funcional, Fatiga visual); **REF_URG psiquiátricos** aprobados por inestabilidad médica (Sobredosis, Intento suicida, Capgras, Catatonía maligna).
 - [ ] Hacer que el espacio de camas presione de verdad (hoy casi no se llenan con juego perfecto); decidirlo con el tiempo real de decisión.
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
@@ -304,6 +305,12 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.11.1 · La regla de decisión entra al manual del juego
+
+- Auditoría completa de los 195 casos contra la regla del revisor. Hasta ahora solo se habían verificado los casos nuevos y tres trampas.
+- Manual (`TutorialModal`): nueva «Regla de oro» (médico no psiquiátrico → referir; psiquiátrico sin riesgo → CE; con riesgo → OBS; excepción: maniobra básica en URGENCIAS). Se corrigen ejemplos viejos (costocondritis en CE, infarto y sepsis en URGENCIAS, dolor abdominal y asma en OBS, resfriado en ALTA) y se añade REF_CE.
+- **Sin cambios en los casos**: los conflictos detectados quedan pendientes de decisión del revisor (§10).
 
 ### 2026-12-12 · 2.11.0 · Tres trampas médicas a referir y correcciones de interfaz
 - **Epilepsia de lóbulo temporal** (OBS → REFERIR a urgencias), **globo vesical** (OBS → REFERIR a urgencias) y **costocondritis** (CE → REFERIR a CE), por la regla «médico no psiquiátrico se refiere». Cada una con nota educativa.
