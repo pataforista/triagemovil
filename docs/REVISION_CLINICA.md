@@ -138,8 +138,23 @@ Criterio: ALTA = benigno, situacional y autolimitado; CE = psiquiátrico estable
 Notas del revisor: **Terrores nocturnos** → «Descartar causa orgánica del sueño (apnea, fármacos); si es primario y esporádico, ALTA con higiene del sueño». **Resurtido (10)** y **hipocondría (12)** a CE:
 un paciente crónico no se suelta sin seguimiento; 12 contrasta con 48 (COVID, crisis puntual → ALTA). **Posparto leve (EPDS 8)** → ALTA; el moderado (EPDS 15) ya es CE.
 
-Incidencia: mi lista inicial sumaba 71 porque omití el caso 33 (pánico situacional); con él, CE = 21. Se asignó a CE por criterio mío, sin que el revisor lo viera en la tabla.
+Incidencia: mi lista inicial sumaba 71 porque omití el caso 33 (pánico situacional); con él, CE = 21. Lo asigné a CE por criterio mío; el revisor lo confirmó después en CE («pánico situacional sin riesgo»).
 
 **Revisión completa:** los 186 casos tienen destino cerrado.
 
 **Adenda (v2.9.1):** caso nuevo «Psicosis puerperal estable» → HOSPITAL (puérpera día 12, delirio de sustitución, sin ideación de daño, orientada, afebril). Total: 187 casos.
+
+## Bloque 11 · Trampas nuevas (8) · PROPUESTAS, pendientes de visto bueno (v2.10.0)
+
+Se añaden para diluir la repetición de las trampas tras bajar el peso de REF_URG. Redactadas por Claude; el revisor debe aprobarlas, cambiarlas o quitarlas.
+
+| Destino real | Caso | Por qué engaña |
+| --- | --- | --- |
+| ALTA | Experiencia de presencia en el duelo | Parece psicosis; sabe que no es real y funciona |
+| ALTA | Palpitaciones por energizantes | FC 104 en rojo y «infarto», pero EKG sinusal |
+| CE | Pensamientos intrusivos perinatales | Parece riesgo de daño al bebé; son egodistónicos, sin intención |
+| CE | Pseudodemencia depresiva | Parece demencia; la queja supera al déficit (MMSE 27) |
+| OBS | Acatisia por antipsicótico | Parece agitación psicótica; es efecto del haloperidol |
+| UCE | Síndrome serotoninérgico | «Tomé dos pastillas»; clonus, hiperreflexia, Temp 38.1 |
+| UCE | Abstinencia de benzodiacepinas | Parece ansiedad; riesgo de crisis convulsiva |
+| HOSPITAL | Calma súbita tras plan suicida | Parece mejoría; es señal de alarma (desde la guardia 5) |

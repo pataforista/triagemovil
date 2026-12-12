@@ -127,7 +127,8 @@ test('revisión clínica: destinos decididos por el revisor', () => {
   for (const d of ['Meningitis bacteriana', 'EVC isquémico', 'Hemorragia subaracnoidea', 'TVNS', 'Tirotoxicosis', 'TEP masivo', 'Hematoma subdural', 'Anorexia']) assert.equal(real(d), 'REF_URG', d);
   assert.equal(real('Hipoglucemia severa'), 'UCE');
   assert.equal(real('Encefalopatía de Wernicke'), 'UCE');
-  assert.equal(CASES_TRAMPA.length, 30);
+  assert.equal(CASES_TRAMPA.length, 38);
+  for (const [d, r] of [['Experiencia de presencia', 'ALTA'], ['Palpitaciones por energizantes', 'ALTA'], ['Pensamientos intrusivos perinatales', 'CE'], ['Pseudodemencia', 'CE'], ['Acatisia', 'OBS'], ['Síndrome serotoninérgico', 'UCE'], ['Abstinencia de benzodiacepinas', 'UCE'], ['Calma súbita', 'HOSPITAL']]) assert.equal(real(d), r, d);
   assert.equal(real('Anorexia Extrema'), 'REF_URG');
 });
 

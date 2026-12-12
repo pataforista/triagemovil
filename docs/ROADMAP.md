@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.9.4`
+Última actualización: **2026-12-12** · versión `2.10.0`
 
 ---
 
@@ -149,7 +149,7 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos (187): ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 30 (ALTA 1, CE 4, OBS 5, UCE 2, REF_URG 18).
+Inventario actual de casos (195): ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 6, OBS 6, UCE 4, HOSPITAL 1, REF_URG 18).
 El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
@@ -282,6 +282,7 @@ Prioridad alta
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
+- [ ] Visto bueno clínico del revisor a las 8 trampas nuevas de la v2.10.0 (si alguna no convence, cambiarla o quitarla).
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
 - [ ] Récord por guardia en `localStorage` y pantalla de estadísticas (aciertos por categoría, trampas).
 - [ ] Revisión final de la guardia: lista de diagnósticos vistos con su destino correcto.
@@ -295,6 +296,17 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.10.0 · Ocho trampas nuevas y confirmación del pánico situacional
+- El revisor confirma el caso 33 «Pánico situacional (sin riesgo)» en **CE**.
+- 8 trampas nuevas (30 → 38), redactadas por Claude; **pendientes del visto bueno clínico del revisor**:
+  ALTA: experiencia de presencia en el duelo (ve al difunto, sabe que no es real) y palpitaciones por energizantes (EKG sinusal, FC 104);
+  CE: pensamientos intrusivos perinatales (egodistónicos, sin delirio ni intención) y pseudodemencia depresiva;
+  OBS: acatisia por antipsicótico;
+  UCE: síndrome serotoninérgico (tramadol + sertralina) y abstinencia de benzodiacepinas (riesgo de crisis);
+  HOSPITAL: calma súbita tras plan suicida (desde la guardia 5).
+- Con más trampas de otros destinos, el peso de las trampas REF_URG sube de 0.4 a **0.65** para conservar su proporción (≈ 37 % de las trampas): REF_URG en la guardia 8 queda en 13.2 % (con 0.4 habría bajado a 10 %). Cada trampa no-REF_URG aparece menos (la única trampa ALTA previa pasa de 5.2 % a ~3 % de las trampas con los dos casos ALTA nuevos).
+- Reparto por guardia 4 → 8, REF_URG: 6.5 / 8.1 / 9.8 / 11.5 / 13.2 %. Pruebas: 38 trampas y destino real de cada trampa nueva.
 
 ### 2026-12-12 · 2.9.4 · Auditoría final y limpieza de documentación
 - Partida automática de las 8 guardias en el navegador (390×844, reloj simulado, 506 pacientes, respuestas correctas): las 8 aprobadas, los 7 destinos ejercitados, 0 quejas sin destino conocido, 0 errores de consola. Ruta de fallo (REPROBADO, «Repetir esta guardia») verificada.
@@ -320,7 +332,7 @@ Formato: fecha · versión · resumen. La entrada más reciente va arriba.
 - Se quedan en ALTA (47): situacionales y autolimitados, fobias específicas, reaseguro tras datos normales y posparto leve (EPDS 8, con red de apoyo).
 - A CE (21): psiquiátricos persistentes que piden seguimiento (distimia, TAG ×3, ortorexia, trastorno de apego, desamor crónico, TOC de orden, despersonalización,
   conductas compulsivas, acumulación, pesadillas, hipocondría, duelo por divorcio, rumiación, cardiofobia, retraso de fase, síndrome de la cabaña, resurtido de
-  sertralina) y **pánico situacional**, que el revisor no vio en la tabla (se me había omitido) y que se asignó a CE por criterio propio: queda por confirmar.
+  sertralina) y **pánico situacional**, que el revisor no vio en la tabla (se me había omitido); confirmado por el revisor en CE en la v2.10.0.
 - A REFERIR a CE (4): piernas inquietas, tic de parpadeo, vértigo posicional benigno y terrores nocturnos (nota: «Descartar causa orgánica del sueño; si es primario y esporádico, ALTA con higiene del sueño»).
 - Inventario: ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 12 · REF_CE 11 · REF_URG 17 · Trampa 30 = 186. Pruebas actualizadas (CE 37, REF_CE 11, ALTA 47).
 - Efecto en el juego: el peso de cada categoría no cambia, pero ALTA tiene menos casos distintos (47) y CE más (37).
