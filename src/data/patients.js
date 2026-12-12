@@ -80,13 +80,7 @@ export const CASES_OBS = [
     { type: "OBS", score: 120, sprite: "🔪", diag: "Auto-lesiones superficiales", txt: ["Me corté el brazo para aliviar el dolor."], vitals: ["Heridas superficiales | FC 90"] },
     { type: "OBS", score: 120, sprite: "🎭", diag: "Crisis Disociativa", txt: ["No siento mi cuerpo."], vitals: ["FC 88 | Mirada perpleja"] },
     { type: "OBS", score: 120, sprite: "💥", diag: "TEPT Agudo", txt: ["Vi un accidente y lo revivo todo el tiempo."], vitals: ["FC 110 | Hipervigilancia"] },
-    { type: "OBS", score: 120, sprite: "🧽", diag: "TOC (Limpieza severo)", txt: ["Me lavo las manos hasta sangrar."], vitals: ["Piel irritada | FC 85"] },
-    { type: "OBS", score: 120, sprite: "🆔", diag: "Fuga Disociativa", txt: ["Desperté en otra ciudad sin saber por qué."], vitals: ["FC 80 | Orientado en persona"] },
-    { type: "OBS", score: 120, sprite: "🎨", diag: "Hipomanía creativa", txt: ["3 días sin dormir, pinté 20 cuadros."], vitals: ["FC 100 | Verborrea | Conducta expansiva | Sin síntomas psicóticos"] },
-    { type: "OBS", score: 120, sprite: "📺", diag: "Psicosis paranoide (estable)", txt: ["La tele me habla."], vitals: ["FC 88 | Sin agresividad"] },
-    { type: "OBS", score: 120, sprite: "🔢", diag: "TOC de cotejo", txt: ["Cuento hasta 8, todo el día."], vitals: ["FC 85 | Ansiedad 9/10"] },
     // NUEVOS CASOS OBS
-    { type: "OBS", score: 120, sprite: "🔥", diag: "Crisis de ira contenida", txt: ["Siento que voy a explotar en cualquier momento."], vitals: ["FC 120 | TA 150/90"] },
 ];
 
 // ======================== CASOS UCE ========================
@@ -196,6 +190,13 @@ export const CASES_CE = [
     { type: "CE", score: 90, sprite: "🏠", diag: "Trastorno de acumulación", txt: ["Mi casa está llena de cosas, no puedo tirar nada."], vitals: ["FC 80"] },
     { type: "CE", score: 90, sprite: "💔", diag: "Cardiofobia", txt: ["Cada vez que siento una palpitación creo que es un infarto."], vitals: ["Holter normal | FC 95 por ansiedad"] },
     { type: "CE", score: 90, sprite: "🌙", diag: "Trastorno de pesadillas", txt: ["Todas las noches sueño que me persiguen, grito."], vitals: ["FC 90 | Resto normal"] },
+    // Movidos desde OBS (psiquiátrico sin riesgo → CE)
+    { type: "CE", score: 90, sprite: "🧽", diag: "TOC (Limpieza severo)", txt: ["Me lavo las manos hasta sangrar."], vitals: ["Piel irritada | FC 85"] },
+    { type: "CE", score: 90, sprite: "🆔", diag: "Fuga Disociativa", txt: ["Desperté en otra ciudad sin saber por qué."], vitals: ["FC 80 | Orientado en persona"] },
+    { type: "CE", score: 90, sprite: "🎨", diag: "Hipomanía creativa", txt: ["3 días sin dormir, pinté 20 cuadros."], vitals: ["FC 100 | Verborrea | Conducta expansiva | Sin síntomas psicóticos"] },
+    { type: "CE", score: 90, sprite: "📺", diag: "Psicosis paranoide (estable)", txt: ["La tele me habla."], vitals: ["FC 88 | Sin agresividad"] },
+    { type: "CE", score: 90, sprite: "🔢", diag: "TOC de cotejo", txt: ["Cuento hasta 8, todo el día."], vitals: ["FC 85 | Ansiedad 9/10"] },
+    { type: "CE", score: 90, sprite: "🔥", diag: "Crisis de ira contenida", txt: ["Siento que voy a explotar en cualquier momento."], vitals: ["FC 90 | TA 125/80 | Sin ideas de agredir ni de hacerse daño"] },
 ];
 
 // ======================== CASOS HOSPITAL ========================

@@ -1,7 +1,7 @@
 {
   "name": "triage-tycoon",
   "private": true,
-  "version": "2.11.1",
+  "version": "2.11.2",
   "type": "module",
   "homepage": "https://triagemoviljuego.pages.dev/",
   "scripts": {
