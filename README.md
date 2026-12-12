@@ -1,7 +1,7 @@
 # Triage Tycoon: Resident Life
 
-Juego móvil (PWA) de triage en urgencias para residentes: clasifica a cada paciente en **ALTA**, **OBS** o
-**UCE** leyendo su queja y sus signos vitales, sobrevive 8 guardias y gánate la cena.
+Juego móvil (PWA) de triage en urgencias para residentes: decide el destino de cada paciente (**ALTA**,
+**ALTA a CE**, **OBS**, **URGENCIAS**, **HOSPITAL** o **REFERIR**) leyendo su queja y sus signos vitales, sobrevive 8 guardias y gánate la cena.
 
 React + Vite + Tailwind. Sin backend.
 

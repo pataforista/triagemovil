@@ -9,15 +9,17 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.9.3`
+Última actualización: **2026-12-12** · versión `2.9.4`
 
 ---
 
 ## 1. Qué es
 
 Juego móvil (PWA) de triage en urgencias para residentes de primer año. El jugador recibe pacientes con
-queja principal y signos vitales y decide su destino: **ALTA** (casa), **OBS** (observación) o **UCE**
-(unidad de cuidados especiales / choque). Ocho guardias de dificultad creciente; si llega a la meta de
+queja principal y signos vitales y decide su destino entre siete opciones (cuatro botones; ALTA, URGENCIAS y REFERIR abren una segunda fila):
+**ALTA**, **ALTA a CE** (consulta externa), **OBS** (observación), **URGENCIAS** (id `UCE`; camas y medicación IV), **HOSPITAL**
+(tratamiento largo con sujeción y TEC), **REFERIR a urgencias** y **REFERIR a CE** (ver §3 y `docs/DISENO_V3_DESTINOS.md`).
+Los destinos se desbloquean por guardia y el Módulo B ofrece una ayuda limitada. Ocho guardias de dificultad creciente; si llega a la meta de
 puntos, "cena".
 
 Uso educativo y lúdico. Los umbrales y casos son didácticos; **no** son un protocolo clínico.
@@ -131,7 +133,7 @@ servicio: solo trata cuadros psiquiátricos y agitaciones, por eso **todo caso o
 ## 6. Pacientes y dificultad
 
 `generatePatient(levelId)` elige **primero la categoría** con pesos por nivel y **después** un caso al azar
-dentro de ella, evitando repetir los últimos 40 diagnósticos. Así, tener 75 casos ALTA y 30 UCE no sesga la
+dentro de ella, evitando repetir los últimos 40 diagnósticos. Así, tener 47 casos ALTA y 16 UCE no sesga la
 mezcla.
 
 | Guardia | Duración | Llegada cada | Camas OBS | Camas UCE | Meta | ALTA / OBS / UCE / Trampa (%) |
@@ -156,12 +158,13 @@ Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 +
 Campo opcional `nota`: texto que se muestra al fallar o acertar a medias (criterio de escalamiento); úsalo cuando el destino depende de un dato que cambia la decisión.
 En `src/data/patients.js`, dentro del arreglo de su categoría:
 ```js
-{ type: "OBS", score: 100, sprite: "🤢", diag: "Nombre único", txt: ["Queja 1", "Queja 2"], vitals: ["FC 110 | TA 100/60"] }
+{ type: "OBS", score: 120, sprite: "🤢", diag: "Nombre único", txt: ["Queja 1", "Queja 2"], vitals: ["FC 110 | TA 100/60"] }
 ```
 - `diag` debe ser único (lo usa el filtro anti-repetición).
 - Signos vitales separados por `|`. `vitals.js` reconoce FC, Sat/SpO₂, TA, Temp, FR, Glu, Glasgow; lo demás
   se muestra como "Hallazgo".
-- Trampa: `type: "TRAP"` y `real: "ALTA" | "OBS" | "UCE"`.
+- Trampa: `type: "TRAP"` y `real` con cualquier destino (`ALTA`, `CE`, `OBS`, `UCE`, `REF_URG`…).
+- Puntos por tipo: ALTA 80 · CE 90 · REF_CE 100 · OBS 120 · REF_URG 180 · HOSPITAL 190 · UCE 200 · trampa 150.
 - `npm test` valida que todo caso tenga un destino válido.
 
 ### Agregar o ajustar una guardia
@@ -292,6 +295,12 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.9.4 · Auditoría final y limpieza de documentación
+- Partida automática de las 8 guardias en el navegador (390×844, reloj simulado, 506 pacientes, respuestas correctas): las 8 aprobadas, los 7 destinos ejercitados, 0 quejas sin destino conocido, 0 errores de consola. Ruta de fallo (REPROBADO, «Repetir esta guardia») verificada.
+- Auditoría de datos (187 casos): diagnósticos únicos, `type` y puntos coherentes con cada pool, trampas con `real`, sin destino ni diagnóstico escritos en la queja o los signos, cada destino desbloqueado con ≥ 5 casos. Sin hallazgos.
+- Documentación corregida: §1 (siete destinos y URGENCIAS), §6 (casos por categoría), guía de casos (puntos por tipo y `real` de las trampas) y README.
+- Sin cambios de código ni de reglas.
 
 ### 2026-12-12 · 2.9.3 · Balance de REF_URG en guardias altas
 - Las trampas con destino REF_URG (18 de 30) pesan 0.4 frente a 1 de las demás al elegir una trampa (`TRAP_REF_URG_WEIGHT` en `patients.js`). No se borra ninguna.
