@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.10.0`
+Última actualización: **2026-12-12** · versión `2.10.1`
 
 ---
 
@@ -282,7 +282,7 @@ Prioridad alta
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
-- [ ] Visto bueno clínico del revisor a las 8 trampas nuevas de la v2.10.0 (si alguna no convence, cambiarla o quitarla).
+- [x] Visto bueno clínico a las 8 trampas nuevas (v2.10.1; 6 sin cambios y 2 resueltas con literatura).
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
 - [ ] Récord por guardia en `localStorage` y pantalla de estadísticas (aciertos por categoría, trampas).
 - [ ] Revisión final de la guardia: lista de diagnósticos vistos con su destino correcto.
@@ -296,6 +296,13 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.10.1 · Notas de las trampas contrastadas con la literatura (Consensus)
+- Síndrome serotoninérgico y abstinencia de benzodiacepinas **se quedan en URGENCIAS** (id `UCE`; es el mismo destino que el delirium tremens). Objeción resuelta: la ciproheptadina no es indispensable (evidencia limitada; el pilar es suspender el agente y dar benzodiacepinas; se refiere si hay hipertermia con rigidez). La abstinencia de benzodiacepinas no se suspende de golpe; se refiere si hay convulsión refractaria, delirium o antecedente de abstinencia complicada.
+- Calma súbita: la nota se apoya en lo mejor documentado (preparar los asuntos y regalar pertenencias, en estudios controlados); la mejoría súbita sale de estudios cualitativos y se presenta como signo a no malinterpretar, no como predictor probado.
+- Pensamientos intrusivos perinatales: la nota añade el tratamiento (exposición y prevención de respuesta o ISRS, sin separar del bebé).
+- Coherencia: la nota de «Abstinencia moderada (CIWA 15)» decía referir ante cualquier convulsión o delirium tremens franco, lo que contradecía los casos de delirium tremens en URGENCIAS; ahora dice «si la convulsión no cede o hay inestabilidad».
+- Sin cambios de destinos ni de puntos.
 
 ### 2026-12-12 · 2.10.0 · Ocho trampas nuevas y confirmación del pánico situacional
 - El revisor confirma el caso 33 «Pánico situacional (sin riesgo)» en **CE**.

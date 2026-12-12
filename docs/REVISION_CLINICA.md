@@ -158,3 +158,5 @@ Se añaden para diluir la repetición de las trampas tras bajar el peso de REF_U
 | UCE | Síndrome serotoninérgico | «Tomé dos pastillas»; clonus, hiperreflexia, Temp 38.1 |
 | UCE | Abstinencia de benzodiacepinas | Parece ansiedad; riesgo de crisis convulsiva |
 | HOSPITAL | Calma súbita tras plan suicida | Parece mejoría; es señal de alarma (desde la guardia 5) |
+
+**Resolución (v2.10.1):** 6 aprobadas sin cambios; síndrome serotoninérgico y abstinencia de benzodiacepinas se quedan en URGENCIAS (ver bitácora del ROADMAP); notas de la calma súbita y de los pensamientos intrusivos precisadas con la literatura.
