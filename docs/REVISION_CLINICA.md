@@ -164,3 +164,5 @@ Se añaden para diluir la repetición de las trampas tras bajar el peso de REF_U
 **Ajuste (v2.10.2), según la regla del revisor:** síndrome serotoninérgico → REFERIR a urgencias; abstinencia de benzodiacepinas → OBS; calma súbita se queda en HOSPITAL. Pendientes de decisión: epilepsia de lóbulo temporal, globo vesical y costocondritis.
 
 **Revisión desde el juego (v2.10.3):** acatisia, abstinencia de benzodiacepinas, pensamientos intrusivos perinatales y psicosis puerperal estable reescritos para que sus pistas concuerden con la regla de decisión (ver bitácora).
+
+**Ajuste (v2.11.0):** epilepsia de lóbulo temporal y globo vesical → REFERIR a urgencias; costocondritis → REFERIR a CE (regla: médico no psiquiátrico se refiere).

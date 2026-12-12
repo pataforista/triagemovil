@@ -263,7 +263,7 @@ export default function GameScreen({ level, onFinish }) {
           </div>
           <span className="relative mono text-sm font-bold tabular-nums">
             <span key={`score-${score}`} className={score ? 'anim-bump' : ''}>${score}</span>
-            <span className="text-slate-500">/{level.goal}</span>
+            <span className="text-slate-400">/{level.goal}</span>
             {delta && (
               <span key={`delta-${delta.id}`} className={`float-points text-sm ${delta.value >= 0 ? 'text-alta' : 'text-uce'}`}>
                 {delta.value >= 0 ? `+${delta.value}` : delta.value}

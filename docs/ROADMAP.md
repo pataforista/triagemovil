@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.10.3`
+Última actualización: **2026-12-12** · versión `2.11.0`
 
 ---
 
@@ -66,7 +66,7 @@ src/
 │   ├── GameScreen.jsx       Bucle de juego: reloj, llegadas, decisiones, pausa
 │   ├── PatientCard.jsx      Tarjeta de paciente + 3 botones de decisión
 │   ├── Ward.jsx             Monitor de camas OBS / UCE
-│   ├── Supervisor.jsx       Dr. Jaspers: reacción sarcástica a cada decisión
+│   ├── Supervisor.jsx       Dr. Jaspers: reacción sarcástica, en la cabecera (nunca sobre la tarjeta)
 │   ├── SoundToggle.jsx      Botón 🔊/🔇 (portada y pausa); guarda la preferencia
 │   ├── ReportScreen.jsx     Resultado de la guardia, sello, repetir / siguiente
 │   └── EndScreen.jsx        Fin de la residencia
@@ -154,7 +154,7 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos (195): ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 6, OBS 7, UCE 2, HOSPITAL 1, REF_URG 19).
+Inventario actual de casos (195): ALTA 47 · OBS 16 · UCE 16 · CE 37 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 5, OBS 5, UCE 2, HOSPITAL 1, REF_CE 1, REF_URG 21).
 El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
@@ -166,6 +166,7 @@ En `src/data/patients.js`, dentro del arreglo de su categoría:
 { type: "OBS", score: 120, sprite: "🤢", diag: "Nombre único", txt: ["Queja 1", "Queja 2"], vitals: ["FC 110 | TA 100/60"] }
 ```
 - `diag` debe ser único (lo usa el filtro anti-repetición).
+- Opcionales: `sex: "F" | "M"` y `age: [mín, máx]` cuando el texto del caso lo exige (posparto, «anciano», adjetivos con género); sin ellos, nombre y edad (18–85) son al azar.
 - Signos vitales separados por `|`. `vitals.js` reconoce FC, Sat/SpO₂, TA, Temp, FR, Glu, Glasgow; lo demás
   se muestra como "Hallazgo".
 - Trampa: `type: "TRAP"` y `real` con cualquier destino (`ALTA`, `CE`, `OBS`, `UCE`, `REF_URG`…).
@@ -295,6 +296,7 @@ Prioridad media
 - [ ] Balancear metas con datos reales de partidas (hoy son estimaciones).
 
 Prioridad baja
+- [ ] Distinguir por icono o forma los destinos de la segunda fila (URGENCIAS/HOSPITAL y ALTA/ALTA a CE comparten color).
 - [ ] Autohospedar fuentes (eliminar dependencia de Google Fonts y mejorar offline en primera visita).
 - [ ] Pruebas de componentes (p. ej. Vitest + Testing Library) para el bucle de `GameScreen`.
 - [ ] Modo práctica sin reloj.
@@ -302,6 +304,16 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.11.0 · Tres trampas médicas a referir y correcciones de interfaz
+- **Epilepsia de lóbulo temporal** (OBS → REFERIR a urgencias), **globo vesical** (OBS → REFERIR a urgencias) y **costocondritis** (CE → REFERIR a CE), por la regla «médico no psiquiátrico se refiere». Cada una con nota educativa.
+- Trampas por destino: ALTA 3 · CE 5 · OBS 5 · UCE 2 · HOSPITAL 1 · REF_CE 1 · REF_URG 21. Con 21 trampas REF_URG el peso baja de 0.65 a **0.5**; REF_URG en la guardia 8: 13.6 %.
+- **Botones principales:** «URGENCIAS» se recortaba a 360 px (3 px) y 320 px (8 px). Ahora no hay recortes a 390, 360 y 320; bajo 340 px los cuatro botones pasan a 2×2 y el texto no lleva interletraje extra.
+- **Globo del supervisor:** tapaba el nombre del paciente (y, con tarjetas altas, sus botones). Pasa a la cabecera, entre pausa y reloj, sin capturar toques.
+- **Nombre, sexo y edad:** nuevos campos opcionales `sex` y `age` por caso. 22 casos fijados (posparto/puerperales y tres «ancianos» con 65–85 años; mujeres con nombre femenino; adjetivos masculinos con nombre masculino). `NAMES_F` y `NAMES_M`; prueba que lo verifica con 3000 pacientes.
+- **Legibilidad:** etiquetas de 11 px a 12 px (signos vitales, eyebrow, avisos), y contraste de «/meta», camas sin uso y «Sin camas esta guardia» sobre 4.5:1 (números de cama: 7:1).
+- Medido en navegador a 390×844, 360×640 y 320×568: 0 botones recortados, 0 solapes del globo, 0 textos < 12 px, 0 objetivos táctiles < 44 px.
+- Pendiente: la segunda fila de botones usa el mismo color para URGENCIAS/HOSPITAL y ALTA/ALTA a CE (coherente con «el color no delata», pero no se distinguen a golpe de vista).
 
 ### 2026-12-12 · 2.10.3 · Revisión desde el juego: pistas coherentes con la regla de decisión
 - Criterio nuevo: una tarjeta debe poder resolverse con las reglas del manual; una pista que contradice la regla (p. ej. «sin riesgo» en un caso de observación) es injusta aunque la clínica sea correcta.

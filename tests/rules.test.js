@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargesAfter, eliminateOptions, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
-import { categoryWeights, generatePatient, trapWeight, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
+import { categoryWeights, generatePatient, trapWeight, NAMES, NAMES_F, NAMES_M, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
 
@@ -123,13 +123,15 @@ test('progresión: cada guardia solo suma destinos y nunca quita', () => {
 test('revisión clínica: destinos decididos por el revisor', () => {
   const real = (d) => CASES_TRAMPA.find((t) => t.diag.startsWith(d)).real;
   assert.equal(real('Crisis no epilépticas'), 'OBS');
-  for (const d of ['Costocondritis', 'Síndrome de Munchausen', 'Parálisis del sueño', 'Debilidad funcional']) assert.equal(real(d), 'CE');
+  for (const d of ['Síndrome de Munchausen', 'Parálisis del sueño', 'Debilidad funcional']) assert.equal(real(d), 'CE');
   for (const d of ['Meningitis bacteriana', 'EVC isquémico', 'Hemorragia subaracnoidea', 'TVNS', 'Tirotoxicosis', 'TEP masivo', 'Hematoma subdural', 'Anorexia']) assert.equal(real(d), 'REF_URG', d);
   assert.equal(real('Hipoglucemia severa'), 'UCE');
   assert.equal(real('Encefalopatía de Wernicke'), 'UCE');
   assert.equal(CASES_TRAMPA.length, 38);
   for (const [d, r] of [['Experiencia de presencia', 'ALTA'], ['Palpitaciones por energizantes', 'ALTA'], ['Pensamientos intrusivos perinatales', 'CE'], ['Pseudodemencia', 'CE'], ['Acatisia', 'OBS'], ['Síndrome serotoninérgico', 'REF_URG'], ['Abstinencia de benzodiacepinas', 'OBS'], ['Calma súbita', 'HOSPITAL']]) assert.equal(real(d), r, d);
   assert.equal(real('Anorexia Extrema'), 'REF_URG');
+  for (const d of ['Epilepsia lóbulo temporal', 'Globo vesical']) assert.equal(real(d), 'REF_URG', d);
+  assert.equal(real('Costocondritis'), 'REF_CE');
 });
 
 test('los destinos nuevos tienen casos y su destino coincide con su categoría', () => {
@@ -244,4 +246,20 @@ test('las trampas REF_URG pesan menos y REF_URG no domina la guardia 8', () => {
   }
   // Esperado ~13 %; antes de ponderar era ~20 %.
   assert.ok(ref / n < 0.17, `REF_URG ${(100 * ref / n).toFixed(1)} %`);
+});
+
+test('nombre, sexo y edad concuerdan con el caso', () => {
+  assert.equal(NAMES_F.length + NAMES_M.length, NAMES.length);
+  assert.ok(NAMES_F.length > 30 && NAMES_M.length > 30);
+  const all = [...CASES_ALTA, ...CASES_OBS, ...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_REF_URG, ...CASES_TRAMPA, ...CASES_UCE];
+  const flagged = all.filter((c) => c.sex || c.age);
+  assert.ok(flagged.length >= 20, 'faltan casos con sexo o edad fijados');
+  assert.ok(all.filter((c) => /posparto|puerperal|perinatal/i.test(c.diag)).every((c) => c.sex === 'F' && c.age?.[1] <= 45), 'los casos perinatales deben ser mujeres en edad fértil');
+  for (let i = 0; i < 3000; i++) {
+    const p = generatePatient(8);
+    const c = all.find((x) => x.diag === p.diag);
+    if (c.sex === 'F') assert.ok(NAMES_F.includes(p.name), `${c.diag} con ${p.name}`);
+    if (c.sex === 'M') assert.ok(NAMES_M.includes(p.name), `${c.diag} con ${p.name}`);
+    if (c.age) assert.ok(p.age >= c.age[0] && p.age <= c.age[1], `${c.diag} edad ${p.age}`);
+  }
 });

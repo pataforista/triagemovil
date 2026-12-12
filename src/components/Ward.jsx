@@ -17,7 +17,7 @@ export default function Ward({ area, beds }) {
         <span className="mono text-xs text-slate-400">{beds.length ? `${used}/${beds.length}` : 'cerrada'}</span>
       </div>
       <div className="flex flex-wrap gap-1.5 justify-center min-h-[44px]">
-        {beds.length === 0 && <span className="text-xs text-slate-500 self-center">Sin camas esta guardia</span>}
+        {beds.length === 0 && <span className="text-xs text-slate-400 self-center">Sin camas esta guardia</span>}
         {beds.map((b, i) => (
           <div
             key={i}
@@ -34,7 +34,7 @@ export default function Ward({ area, beds }) {
                 />
               </>
             ) : (
-              <span className="mono text-[11px] text-slate-600">{i + 1}</span>
+              <span className="mono text-xs text-slate-400">{i + 1}</span>
             )}
           </div>
         ))}
