@@ -40,7 +40,7 @@ export default function Supervisor({ mood }) {
       className={`pointer-events-none absolute top-1.5 left-[4.25rem] right-[5.5rem] z-30 ${mood === 'BAD' ? 'anim-shake' : 'anim-rise'}`}
       role="status"
     >
-      <p className={`panel bg-slate-950/95 border-l-4 ${TONE[mood]} rounded-xl px-2.5 py-1.5 text-xs leading-snug text-slate-200 flex items-center gap-2`}>
+      <p className={`panel !bg-slate-950 border-l-4 ${TONE[mood]} rounded-xl px-2.5 py-1.5 text-xs leading-snug text-slate-200 flex items-center gap-2`}>
         <span className="text-xl leading-none" aria-hidden="true">{FACES[mood]}</span>
         <span>
           <span className="font-black uppercase tracking-wider text-slate-400">Dr. Jaspers · </span>

@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.12.0`
+Última actualización: **2026-12-12** · versión `2.12.1`
 
 ---
 
@@ -305,6 +305,13 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.12.1 · Revisión del flujo completo (animaciones, sonidos, pantallas)
+
+- Revisión en navegador (390×844): portada, manual, juego, decisión, pausa, Módulo B, reportes de las guardias 1 a 3 y recorrido completo de 8 guardias (506 pacientes, 0 errores de consola) acertando y fallando; también con `prefers-reduced-motion`.
+- Sonido: con un `AudioContext` instrumentado se confirma que suenan el manual, el inicio de guardia, las decisiones, la pausa y las vibraciones de acierto y error. El botón de silencio sigue funcionando.
+- Corrección: el globo del supervisor dejaba ver el título de la guardia a través del fondo semitransparente; ahora el fondo es opaco (`Supervisor.jsx`).
+- Sin otros hallazgos. Limitación: el reloj falso de Playwright congela las animaciones CSS, así que las capturas de movimiento se hicieron con movimiento reducido o en tiempo real; el *ritmo* de las animaciones no se midió.
 
 ### 2026-12-12 · 2.12.0 · Módulo B: solo tiempo
 
