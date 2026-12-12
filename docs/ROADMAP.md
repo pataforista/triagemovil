@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.3.1`
+Última actualización: **2026-12-12** · versión `2.3.2`
 
 ---
 
@@ -288,6 +288,10 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.3.2 · Capacidad del servicio y bloque 3 propuesto (solo documentación)
+- Dato del dueño: el servicio solo trata cuadros psiquiátricos y agitaciones. Regla de referencia: todo caso
+  orgánico se refiere a urgencias. Confirma 147 y 152 como REFERIR; bloque 3 (153–164) propuesto, sin confirmar.
 
 ### 2026-12-12 · 2.3.1 · Revisión clínica, bloque 2 (solo documentación)
 - `docs/REVISION_CLINICA.md`: decisiones de los casos 136–152 y del 145 (ALTA a CE). Siete casos pasan a REFERIR a

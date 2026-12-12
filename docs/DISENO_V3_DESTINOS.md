@@ -8,6 +8,11 @@
 
 ## 1. Servicios: qué ofrecen y qué no
 
+**Capacidad real del servicio (dato del dueño):** solo puede tratar **cuadros psiquiátricos y agitaciones**; no
+tiene casi ningún otro recurso. **Regla de referencia:** se refiere lo que el servicio no puede tratar de ningún
+modo, es decir, **todo caso orgánico**, salvo maniobras básicas de estabilización (p. ej. glucosa o tiamina IV).
+El medicamento IV de URGENCIAS se entiende como el de sedación y manejo psiquiátrico.
+
 | Destino | Qué ofrece | Qué NO ofrece |
 | --- | --- | --- |
 | **ALTA** (a casa) | Regreso a casa con indicaciones y datos de alarma. | Vigilancia, tratamiento o cita. |

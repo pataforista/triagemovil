@@ -27,11 +27,22 @@ Uso educativo: no es protocolo clínico.
 | 140 | Hemorragia subaracnoidea | **REFERIR a urgencias** | Pendiente etapa 2 (hoy UCE) |
 | 141 | Intoxicación por CO | **REFERIR a urgencias** (O2 al 100 % en el traslado) | Pendiente etapa 2 (hoy UCE) |
 | 146 | Globo vesical | **OBS** (sondeo); URGENCIAS si no se puede sondar | Sin cambio |
-| 147 | TVNS | **REFERIR a urgencias** | Pendiente etapa 2 (hoy OBS) · supuesto: sin telemetría/cardiología [POR CONFIRMAR] |
+| 147 | TVNS | **REFERIR a urgencias** | Pendiente etapa 2 (hoy OBS) |
 | 148 | Tirotoxicosis | **REFERIR a urgencias** | Pendiente etapa 2 (hoy OBS) · el texto del revisor dice «ya acordado»; no consta en la conversación, se registra como decisión del revisor |
 | 151 | Encefalopatía de Wernicke | **URGENCIAS** (tiamina IV) | Sin cambio |
-| 152 | Endocarditis con delirio | **REFERIR a urgencias** | Pendiente etapa 2 (hoy UCE) · supuesto: sin ingreso ni cirugía cardíaca; sería HOSPITAL si los hubiera [POR CONFIRMAR] |
+| 152 | Endocarditis con delirio | **REFERIR a urgencias** | Pendiente etapa 2 (hoy UCE) |
 
-Pendiente del servicio: confirmar si tiene telemetría/cardiología, ingreso prolongado y cirugía cardíaca (decide 147 y 152).
+Capacidad del servicio (dato del revisor): solo trata cuadros psiquiátricos y agitaciones. Con eso 147 y 152 se confirman como REFERIR a urgencias.
+
+## Bloque 3 · Trampas OBS/UCE, últimos 11 (153–164) · PROPUESTA, falta confirmar
+
+Regla: lo orgánico se refiere; se queda lo psiquiátrico y la agitación.
+
+| # | Diagnóstico | Propuesta | Nota |
+| --- | --- | --- | --- |
+| 153, 154, 155, 156, 157, 158, 160, 161 | TEP, hiponatremia, mixedema, neumonía con delirium, toxicidad por litio, subdural, sepsis urinaria, criptococo | **REFERIR a urgencias** | Orgánicos, sin recurso aquí |
+| 162 | Trastorno facticio (insulina) | **OBS**, luego CE de psiquiatría | Psiquiátrico |
+| 163 | Parkinson por neurolépticos | **OBS** | Efecto de fármaco psiquiátrico |
+| 164 | Anorexia (alarma) | **REFERIR a urgencias** (FC 45, TA 90/60) o HOSPITAL | [POR CONFIRMAR] |
 
 Resto del dataset (146 casos): sin revisar. Quedan 11 casos del grupo «trampas OBS/UCE».
