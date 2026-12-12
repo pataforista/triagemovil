@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.10.2`
+Última actualización: **2026-12-12** · versión `2.10.3`
 
 ---
 
@@ -283,6 +283,7 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
+- [ ] Hacer que el espacio de camas presione de verdad (hoy casi no se llenan con juego perfecto); decidirlo con el tiempo real de decisión.
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
@@ -301,6 +302,13 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.10.3 · Revisión desde el juego: pistas coherentes con la regla de decisión
+- Criterio nuevo: una tarjeta debe poder resolverse con las reglas del manual; una pista que contradice la regla (p. ej. «sin riesgo» en un caso de observación) es injusta aunque la clínica sea correcta.
+- **Acatisia (OBS):** decía «Sin ideación suicida», lo que por la regla llevaba a CE. Ahora trae el dato de riesgo («preferiría estar muerto antes que seguir así»).
+- **Abstinencia de benzodiacepinas (OBS):** se quita «Sin crisis convulsiva aún» y «Hipersensible»; se añade la dosis y la suspensión brusca (clonazepam 3 mg/día), FC 104 y TA 140/90, para que quede por debajo de «Abstinencia moderada (CIWA 15)» y arriba de la leve.
+- **Pensamientos intrusivos perinatales (CE) y psicosis puerperal estable (HOSPITAL):** ahora se distinguen por el mismo dato de contraste: «Insight conservado» frente a «Sin juicio de realidad».
+- Hallazgo sin cambio de código: con juego perfecto las camas casi no se llenan (0 eventos de la guardia 4 en adelante; duplicar estancias y bajar a 3/3 camas deja < 1 penalización por guardia). El límite real es la velocidad del jugador, no el espacio. Se decide junto con la medición del tiempo real de decisión.
 
 ### 2026-12-12 · 2.10.2 · Trampas nuevas ajustadas a la regla de decisión del revisor
 - Se documenta en §1 la regla: médico no psiquiátrico → REFERIR a urgencias; psiquiátrico sin riesgo → CE; con riesgo → observación; IV o contención activa → URGENCIAS; tratamiento largo → HOSPITAL.
