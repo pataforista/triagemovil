@@ -108,3 +108,21 @@ torácico, TA refractaria o hipertermia: referir a urgencias»). No se reasigna 
 activo para el bebé. Falta escribir un caso de psicosis puerperal estable para HOSPITAL.
 
 **Revisión de UCE completa:** 30 casos originales = 16 URGENCIAS + 14 REFERIR a urgencias. Sin revisar: 100 (ALTA 72, OBS 28).
+
+## Bloque 9 · OBS completo (28 casos) · CONFIRMADO y aplicado (v2.8.0)
+
+Criterio: OBS = estable, sin tratamiento activo, esperando la valoración de la consulta.
+
+| Destino | Casos |
+| --- | --- |
+| OBS (16) | crisis de pánico, hiperventilación psicógena, intoxicación etílica, intoxicación por cannabis, mal viaje, abstinencia alcohólica leve, ideación suicida pasiva, autolesiones superficiales, crisis disociativa, TEPT agudo, TOC de limpieza severo, fuga disociativa, TOC de cotejo, crisis de ira contenida, psicosis paranoide estable, hipomanía creativa |
+| HOSPITAL (4) | hipomanía (debut maníaco), depresión agitada, hipomanía sexual, psicosis breve |
+| REFERIR a urgencias (3) | amnesia global transitoria, síndrome de Capgras, intoxicación por benzodiacepinas |
+| REFERIR a CE (1) | síndrome pseudobulbar (neurología ambulatoria; no es psiquiátrico) |
+| CE (4) | desmayo funcional, alucinaciones auditivas no imperativas, ataxia psicógena, mareo psicógeno |
+
+Notas del revisor: **Capgras** → «Primera presentación sin antecedente neurológico: requiere imagen para descartar causa orgánica» (no hay edad en el caso;
+si fuera joven con cuadro claro, HOSPITAL sería defendible). **Benzodiacepinas** → REFERIR porque Glasgow 13 con FR 12 exige monitorización de
+depresión respiratoria, que OBS («sin tratamiento activo») no da. **Pseudobulbar** → REF_CE, no CE: CE es la consulta interna de psiquiatría.
+
+**Sin revisar:** los 72 casos de ALTA.

@@ -101,29 +101,17 @@ export const CASES_OBS = [
     { type: "OBS", score: 120, sprite: "🌿", diag: "Intoxicación Cannabis", txt: ["Siento que el tiempo se detuvo."], vitals: ["FC 115 | Conjuntivas hiperémicas"] },
     { type: "OBS", score: 120, sprite: "🍄", diag: "Mal viaje (Alucinógenos)", txt: ["Las paredes respiran y me juzgan."], vitals: ["FC 110 | Pupilas dilatadas"] },
     { type: "OBS", score: 120, sprite: "🫳", diag: "Abstinencia Alcohólica Leve", txt: ["Dejé de beber ayer y tiemblo."], vitals: ["FC 100 | Temblor distal"] },
-    { type: "OBS", score: 120, sprite: "👁️", diag: "Psicosis Breve", txt: ["El vecino me espía."], vitals: ["FC 90 | Sin agresividad actual"] },
     { type: "OBS", score: 120, sprite: "🌑", diag: "Ideación Suicida Pasiva", txt: ["A veces pienso que sería mejor no despertar."], vitals: ["FC 75 | Sin plan activo"] },
-    { type: "OBS", score: 120, sprite: "🎢", diag: "Hipomanía", txt: ["¡Tengo mil ideas! ¡Voy a escribir 5 libros! No he dormido en 3 días y me siento mejor que nunca."], vitals: ["FC 105 | Verborrea | Debut de episodio maníaco en Bipolar"] },
     { type: "OBS", score: 120, sprite: "🔪", diag: "Auto-lesiones superficiales", txt: ["Me corté el brazo para aliviar el dolor."], vitals: ["Heridas superficiales | FC 90"] },
     { type: "OBS", score: 120, sprite: "🎭", diag: "Crisis Disociativa", txt: ["No siento mi cuerpo."], vitals: ["FC 88 | Mirada perpleja"] },
     { type: "OBS", score: 120, sprite: "💥", diag: "TEPT Agudo", txt: ["Vi un accidente y lo revivo todo el tiempo."], vitals: ["FC 110 | Hipervigilancia"] },
-    { type: "OBS", score: 120, sprite: "🎧", diag: "Alucinaciones Auditivas No Imperativas", txt: ["Voces que me critican."], vitals: ["FC 88 | Sin comando imperativo"] },
     { type: "OBS", score: 120, sprite: "🧽", diag: "TOC (Limpieza severo)", txt: ["Me lavo las manos hasta sangrar."], vitals: ["Piel irritada | FC 85"] },
     { type: "OBS", score: 120, sprite: "🆔", diag: "Fuga Disociativa", txt: ["Desperté en otra ciudad sin saber por qué."], vitals: ["FC 80 | Orientado en persona"] },
-    { type: "OBS", score: 120, sprite: "🌪️", diag: "Depresión agitada", txt: ["Estoy triste pero no paro de moverme."], vitals: ["FC 105 | TA 130/85"] },
     { type: "OBS", score: 120, sprite: "🎨", diag: "Hipomanía creativa", txt: ["3 días sin dormir, pinté 20 cuadros."], vitals: ["FC 100 | Verborrea | Conducta expansiva | Sin síntomas psicóticos"] },
-    { type: "OBS", score: 120, sprite: "💘", diag: "Hipomanía sexual", txt: ["5 desconocidos esta semana, nada me para."], vitals: ["FC 98 | Conductas de riesgo"] },
     { type: "OBS", score: 120, sprite: "📺", diag: "Psicosis paranoide (estable)", txt: ["La tele me habla."], vitals: ["FC 88 | Sin agresividad"] },
-    { type: "OBS", score: 120, sprite: "👤", diag: "Síndrome de Capgras", txt: ["Mi esposa es un impostor."], vitals: ["FC 85 | TA 125/80 | Sin antecedente neurológico conocido | Primera presentación"] },
     { type: "OBS", score: 120, sprite: "🔢", diag: "TOC de cotejo", txt: ["Cuento hasta 8, todo el día."], vitals: ["FC 85 | Ansiedad 9/10"] },
-    { type: "OBS", score: 120, sprite: "🚶", diag: "Ataxia psicógena", txt: ["Camino raro pero no me caigo."], vitals: ["Neuro normal | Marcha inconsistente"] },
     // NUEVOS CASOS OBS
     { type: "OBS", score: 120, sprite: "🔥", diag: "Crisis de ira contenida", txt: ["Siento que voy a explotar en cualquier momento."], vitals: ["FC 120 | TA 150/90"] },
-    { type: "OBS", score: 120, sprite: "💊", diag: "Intoxicación por benzodiazepinas", txt: ["Tomé varias pastillas para dormir y ahora no puedo mantenerme despierto."], vitals: ["Glasgow 13 | Pupilas normales | FR 12"] },
-    { type: "OBS", score: 120, sprite: "🧠", diag: "Amnesia global transitoria", txt: ["¿Dónde estoy? ¿Dónde estoy? ¿Dónde estoy? No sé cómo llegué."], vitals: ["FC 80 | TA 125/80 | Neuro focal normal | Repetición de preguntas"] },
-    { type: "OBS", score: 120, sprite: "🌊", diag: "Mareo psicógeno", txt: ["El piso se mueve, pero las pruebas son normales."], vitals: ["Prueba calórica normal | FC 88"] },
-    { type: "OBS", score: 120, sprite: "😵", diag: "Desmayo funcional", txt: ["Me desmayo cada vez que veo una jeringa."], vitals: ["FC 65 | TA 105/65"] },
-    { type: "OBS", score: 120, sprite: "🗣️", diag: "Síndrome de pseudobulbar", txt: ["Lloro o río sin control, me da vergüenza."], vitals: ["FC 80 | Neurológico estable"] }
 ];
 
 // ======================== CASOS UCE ========================
@@ -199,6 +187,10 @@ export const CASES_CE = [
     { type: "CE", score: 90, sprite: "🧵", diag: "Tricotilomanía", txt: ["Me arranco el cabello cuando estoy ansiosa."], vitals: ["Áreas de alopecia | FC 82"] },
     { type: "CE", score: 90, sprite: "🫂", diag: "Duelo complicado (6 meses)", txt: ["Mi hijo murió hace medio año y no salgo adelante."], vitals: ["FC 85 | Sin ideación suicida"] },
     { type: "CE", score: 90, sprite: "🤱", diag: "Depresión Postparto Moderada", txt: ["Mi bebé tiene 2 meses, no siento amor."], vitals: ["EPDS 15 | Sin ideación de daño"], nota: "Si hay ideación de daño al bebé o a sí misma: HOSPITAL o URGENCIAS." },
+    { type: "CE", score: 90, sprite: "😵", diag: "Desmayo funcional", txt: ["Me desmayo cada vez que veo una jeringa."], vitals: ["FC 65 | TA 105/65"] },
+    { type: "CE", score: 90, sprite: "🎧", diag: "Alucinaciones Auditivas No Imperativas", txt: ["Voces que me critican."], vitals: ["FC 88 | Sin comando imperativo"] },
+    { type: "CE", score: 90, sprite: "🚶", diag: "Ataxia psicógena", txt: ["Camino raro pero no me caigo."], vitals: ["Neuro normal | Marcha inconsistente"] },
+    { type: "CE", score: 90, sprite: "🌊", diag: "Mareo psicógeno", txt: ["El piso se mueve, pero las pruebas son normales."], vitals: ["Prueba calórica normal | FC 88"] },
 ];
 
 // ======================== CASOS HOSPITAL ========================
@@ -212,6 +204,10 @@ export const CASES_HOSPITAL = [
     { type: "HOSPITAL", score: 190, sprite: "🎢", diag: "Trastorno bipolar, episodio mixto", txt: ["Lloro y al mismo tiempo me siento imparable."], vitals: ["FC 96 | TA 124/80 | Insomnio 5 días | Ideas de muerte | Irritable pero controlable"] },
     { type: "HOSPITAL", score: 190, sprite: "🥄", diag: "Anorexia nerviosa restrictiva (estable)", txt: ["Mi familia me obliga a venir, yo estoy bien."], vitals: ["FC 58 | TA 100/65 | Temp 36.4°C | IMC 14.2 | Potasio 3.6 | Rechaza tratamiento ambulatorio"], nota: "Ingreso en programa de realimentación con monitorización. Si FC <50, K <3 o cae la TA: inestable, urgencias." },
     { type: "HOSPITAL", score: 190, sprite: "🧼", diag: "TOC grave", txt: ["Llevo 8 horas lavándome las manos, no he comido ni dormido."], vitals: ["FC 90 | Dermatitis por lavado | Incapacidad funcional total | Falló 2 tratamientos ambulatorios"] },
+    { type: "HOSPITAL", score: 190, sprite: "🎢", diag: "Hipomanía", txt: ["¡Tengo mil ideas! ¡Voy a escribir 5 libros! No he dormido en 3 días y me siento mejor que nunca."], vitals: ["FC 105 | Verborrea | Debut de episodio maníaco en Bipolar"] },
+    { type: "HOSPITAL", score: 190, sprite: "🌪️", diag: "Depresión agitada", txt: ["Estoy triste pero no paro de moverme."], vitals: ["FC 105 | TA 130/85"] },
+    { type: "HOSPITAL", score: 190, sprite: "💘", diag: "Hipomanía sexual", txt: ["5 desconocidos esta semana, nada me para."], vitals: ["FC 98 | Conductas de riesgo"] },
+    { type: "HOSPITAL", score: 190, sprite: "👁️", diag: "Psicosis Breve", txt: ["El vecino me espía."], vitals: ["FC 90 | Sin agresividad actual"] },
 ];
 
 // ======================== CASOS REFERIR A CE ========================
@@ -223,6 +219,7 @@ export const CASES_REF_CE = [
     { type: "REF_CE", score: 100, sprite: "🩺", diag: "Hipertensión arterial (hallazgo)", txt: ["Vine por nervios y me tomaron la presión."], vitals: ["TA 144/92 | FC 80 | Asintomático | Sin daño a órgano blanco"] },
     { type: "REF_CE", score: 100, sprite: "🫃", diag: "Síndrome de intestino irritable", txt: ["Dolor abdominal y diarrea cuando me estreso."], vitals: ["FC 76 | TA 118/76 | Abdomen blando | Sin signos de alarma | Criterios de Roma IV"] },
     { type: "REF_CE", score: 100, sprite: "🔵", diag: "Alopecia areata", txt: ["Mi pelo se cae en parches; creo que es por estrés."], vitals: ["FC 74 | Placas redondas sin pelo | Piel sana | Sin signos de arrancamiento"] },
+    { type: "REF_CE", score: 100, sprite: "🗣️", diag: "Síndrome de pseudobulbar", txt: ["Lloro o río sin control, me da vergüenza."], vitals: ["FC 80 | Neurológico estable"] },
 ];
 
 // ======================== CASOS REFERIR A URGENCIAS ========================
@@ -242,6 +239,9 @@ export const CASES_REF_URG = [
     { type: "REF_URG", score: 180, sprite: "🌡️", diag: "SNM (Síndrome Neuroléptico Maligno)", txt: ["(Rigidez extrema, no responde)"], vitals: ["Temp 40.5°C | CPK muy alta"] },
     { type: "REF_URG", score: 180, sprite: "🪨🔥", diag: "Catatonía Maligna (Fiebre)", txt: ["(Rigidez, fiebre 39.5)"], vitals: ["FC 150 | CPK 8000 | TA 80/50"] },
     { type: "REF_URG", score: 180, sprite: "🧠💥", diag: "Encefalitis anti-NMDA", txt: ["(Conducta bizarra, convulsiones)"], vitals: ["FC 140 | Temp 38.8 | Mov. orofaciales"] },
+    { type: "REF_URG", score: 180, sprite: "🧠", diag: "Amnesia global transitoria", txt: ["¿Dónde estoy? ¿Dónde estoy? ¿Dónde estoy? No sé cómo llegué."], vitals: ["FC 80 | TA 125/80 | Neuro focal normal | Repetición de preguntas"] },
+    { type: "REF_URG", score: 180, sprite: "👤", diag: "Síndrome de Capgras", txt: ["Mi esposa es un impostor."], vitals: ["FC 85 | TA 125/80 | Sin antecedente neurológico conocido | Primera presentación"], nota: "Primera presentación sin antecedente neurológico: requiere imagen para descartar causa orgánica." },
+    { type: "REF_URG", score: 180, sprite: "💊", diag: "Intoxicación por benzodiazepinas", txt: ["Tomé varias pastillas para dormir y ahora no puedo mantenerme despierto."], vitals: ["Glasgow 13 | Pupilas normales | FR 12"] },
 ];
 
 import { LEVELS } from './levels.js';

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargesAfter, eliminateOptions, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
-import { categoryWeights, generatePatient, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE } from '../src/data/patients.js';
+import { categoryWeights, generatePatient, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
 
@@ -132,10 +132,10 @@ test('revisión clínica: destinos decididos por el revisor', () => {
 });
 
 test('los destinos nuevos tienen casos y su destino coincide con su categoría', () => {
-  assert.equal(CASES_HOSPITAL.length, 8);
-  assert.equal(CASES_REF_CE.length, 6);
-  assert.equal(CASES_CE.length, 12);
-  assert.equal(CASES_REF_URG.length, 14);
+  assert.equal(CASES_HOSPITAL.length, 12);
+  assert.equal(CASES_REF_CE.length, 7);
+  assert.equal(CASES_CE.length, 16);
+  assert.equal(CASES_REF_URG.length, 17);
   assert.ok(CASES_REF_URG.every((c) => c.type === 'REF_URG' && c.score === 180));
   for (const [dest, pool] of [['HOSPITAL', CASES_HOSPITAL], ['REF_CE', CASES_REF_CE], ['CE', CASES_CE]]) {
     for (const c of pool) assert.equal(c.type, dest, `${c.diag} no es ${dest}`);
@@ -144,7 +144,7 @@ test('los destinos nuevos tienen casos y su destino coincide con su categoría',
 });
 
 test('los diagnósticos de todos los casos son únicos', () => {
-  const all = [...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_REF_URG, ...CASES_TRAMPA, ...CASES_UCE];
+  const all = [...CASES_ALTA, ...CASES_OBS, ...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_REF_URG, ...CASES_TRAMPA, ...CASES_UCE];
   const names = all.map((c) => c.diag);
   assert.equal(new Set(names).size, names.length);
 });
@@ -220,4 +220,14 @@ test('UCE cerrado: los dos casos tóxicos llevan nota de escalamiento', () => {
     assert.ok(c && c.nota.includes('referir'), d);
   }
   assert.equal(CASES_UCE.filter((c) => c.nota).length, 8);
+});
+
+test('revisión de OBS: 28 casos repartidos', () => {
+  assert.equal(CASES_OBS.length, 16);
+  const has = (pool, d) => pool.some((c) => c.diag === d);
+  for (const d of ['Hipomanía', 'Depresión agitada', 'Hipomanía sexual', 'Psicosis Breve']) assert.ok(has(CASES_HOSPITAL, d), d);
+  for (const d of ['Amnesia global transitoria', 'Síndrome de Capgras', 'Intoxicación por benzodiazepinas']) assert.ok(has(CASES_REF_URG, d), d);
+  assert.ok(has(CASES_REF_CE, 'Síndrome de pseudobulbar'));
+  for (const d of ['Desmayo funcional', 'Alucinaciones Auditivas No Imperativas', 'Ataxia psicógena', 'Mareo psicógeno']) assert.ok(has(CASES_CE, d), d);
+  assert.ok(CASES_REF_URG.find((c) => c.diag === 'Síndrome de Capgras').nota.includes('imagen'));
 });
