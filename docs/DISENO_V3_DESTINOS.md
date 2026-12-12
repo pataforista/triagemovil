@@ -1,6 +1,7 @@
 # Diseño v3.0 · Destinos, servicios y Módulo B
 
-> **Estado: propuesta, NO implementada.** El juego sigue con ALTA / OBS / UCE (ver `ROADMAP.md`).
+> **Estado: etapa 1 implementada pero apagada** (motor, botones, puntuación; ver `ROADMAP.md`, v2.3.0). Etapa 2 (casos y progresión) y etapa 3 (Módulo B): pendientes.
+> Desviación: mandar a OBS un caso de urgencias sigue siendo error normal (−10), no crítico.
 > Las reglas de gamificación de abajo las fijó Claude por delegación del dueño; el dueño puede vetarlas.
 > Lo marcado **[CLÍNICO]** lo decide la revisión médica de los 164 casos, no este documento.
 > Uso educativo: no es protocolo clínico.

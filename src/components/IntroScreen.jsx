@@ -54,7 +54,7 @@ export default function IntroScreen({ level, hasProgress, onStart, onReset }) {
         <div className="flex gap-2 text-xs font-bold">
           <span className="flex-1 rounded-lg py-2 text-center bg-alta/10 text-alta">ALTA · casa</span>
           <span className="flex-1 rounded-lg py-2 text-center bg-obs/10 text-obs">OBS · vigilar</span>
-          <span className="flex-1 rounded-lg py-2 text-center bg-uce/10 text-uce">UCE · choque</span>
+          <span className="flex-1 rounded-lg py-2 text-center bg-uce/10 text-uce">URGENCIAS · choque</span>
         </div>
       </section>
 

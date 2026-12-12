@@ -4,7 +4,7 @@ import Supervisor from './Supervisor';
 import SoundToggle from './SoundToggle';
 import Ward from './Ward';
 import { generatePatient, resetPatientHistory } from '../data/patients';
-import { RULES, admitToBed, evaluateDecision, tickBeds } from '../game/rules';
+import { BED_AREAS, RULES, admitToBed, evaluateDecision, label, tickBeds } from '../game/rules';
 import {
   playArrival,
   playBlocked,
@@ -113,7 +113,13 @@ export default function GameScreen({ level, onFinish }) {
     let nextCombo = 0;
     const messages = [];
 
-    if (r.correct) {
+    if (r.partial) {
+      // Casi acierto: puntos parciales, la racha y el contador de errores se quedan como están.
+      nextCombo = combo;
+      vibratePop();
+      messages.push(`Casi: era ${label(r.expected)} (+${r.points})`);
+      setReaction((s) => ({ id: s.id + 1, mood: 'GOOD' }));
+    } else if (r.correct) {
       nextCombo = combo + 1;
       playCorrect(nextCombo);
       vibratePop();
@@ -123,7 +129,7 @@ export default function GameScreen({ level, onFinish }) {
     } else {
       (r.undertriage ? playCritical : playError)();
       vibrateError();
-      messages.push(`${r.undertriage ? '¡Error crítico! ' : ''}Era ${r.expected}: ${patient.diag} (${r.points})`);
+      messages.push(`${r.undertriage ? '¡Error crítico! ' : ''}Era ${label(r.expected)}: ${patient.diag} (${r.points})`);
       setReaction((s) => ({ id: s.id + 1, mood: 'BAD' }));
       const streak = errorStreak + 1;
       if (streak >= RULES.pityErrors) {
@@ -136,7 +142,7 @@ export default function GameScreen({ level, onFinish }) {
       }
     }
 
-    if (decision !== 'ALTA') {
+    if (BED_AREAS.includes(decision)) {
       const next = admitToBed(beds[decision], patient, decision);
       if (next) {
         setBeds((b) => ({ ...b, [decision]: next }));
@@ -145,7 +151,7 @@ export default function GameScreen({ level, onFinish }) {
         points -= penalty;
         nextCombo = 0;
         setTimeout(playBlocked, 120);
-        messages.push(`${decision} llena (−${penalty})`);
+        messages.push(`${label(decision)} llena (−${penalty})`);
       }
     }
 
@@ -160,7 +166,7 @@ export default function GameScreen({ level, onFinish }) {
     setScore(newScore);
     setDelta({ id: Date.now(), value: points });
     setCombo(nextCombo);
-    notify(messages.join(' · '), r.correct ? 'ok' : 'bad');
+    notify(messages.join(' · '), r.correct || r.partial ? 'ok' : 'bad');
   };
 
   const togglePause = () => {
@@ -230,7 +236,7 @@ export default function GameScreen({ level, onFinish }) {
       <main className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden no-scrollbar px-4 pt-3">
         <p className="eyebrow mb-2">Sala de espera · {queue.length}</p>
         {waiting.map((p) => (
-          <PatientCard key={p.id} patient={p} onAssign={handleAssign} disabled={!running} />
+          <PatientCard key={p.id} patient={p} onAssign={handleAssign} disabled={!running} destinations={level.destinations} />
         ))}
         {waiting.length === 0 && (
           <p className="text-center text-slate-500 py-16 anim-rise">Sala vacía. Disfruta el silencio… dura poco.</p>

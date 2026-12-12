@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.2.3`
+Última actualización: **2026-12-12** · versión `2.3.0`
 
 ---
 
@@ -114,6 +114,14 @@ Todas en `src/game/rules.js` → objeto `RULES`.
 | Racha | desde 3 aciertos seguidos (cambia mensaje y reacción) |
 | Piedad | 3 errores seguidos → +15 s |
 | Estancia en cama | OBS 6 s, UCE 12 s |
+| Casi acierto (v3.0) | Misma familia, otra variante (ALTA↔CE, UCE↔HOSPITAL, REF_URG↔REF_CE): 50 % de los puntos del caso, sin castigo y sin romper la racha |
+| REFERIR equivocado (v3.0) | −15 |
+| Error crítico (v3.0) | Mandar a ALTA o CE un caso de UCE, HOSPITAL o REF_URG: −20 |
+
+**Destinos (v3.0, etapa 1).** `DECISIONS` = ALTA, CE, OBS, UCE, HOSPITAL, REF_URG, REF_CE; en pantalla `UCE` se llama
+**URGENCIAS** (`LABELS`, el id interno no cambia). Solo OBS y UCE ocupan cama (`BED_AREAS`). Los botones se
+muestran según `level.destinations`; **hoy todas las guardias tienen solo ALTA / OBS / UCE**: los nuevos están
+programados y probados pero apagados hasta la etapa 2 (casos y progresión). Ver `docs/DISENO_V3_DESTINOS.md`.
 
 - **Destino correcto** = `patient.real ?? patient.type`. Los casos trampa tienen `type: "TRAP"` y su
   destino verdadero en `real`.
@@ -280,6 +288,16 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.3.0 · Destinos v3.0, etapa 1 (motor y botones)
+- `rules.js`: destinos CE, HOSPITAL, REF_URG y REF_CE; `FAMILY`, `LABELS`, `BED_AREAS`; casi acierto (50 %),
+  REFERIR equivocado (−15) y error crítico ampliado (ALTA/CE ← UCE/HOSPITAL/REF_URG). 6 pruebas nuevas (13 en total).
+- `PatientCard`: cuatro botones (ALTA · OBS · URGENCIAS · REFERIR); ALTA, URGENCIAS y REFERIR abren una segunda
+  fila de dos opciones. `GameScreen` entiende el casi acierto y que solo OBS/UCE ocupan cama.
+- «UCE» se muestra como «URGENCIAS» (botón, camas, manual, portada).
+- `levels.js`: campo `destinations` por guardia. **Apagado** (solo ALTA/OBS/UCE): el juego no cambia para el jugador
+  salvo el nombre. Desviación del diseño: mandar a OBS un caso de urgencias sigue siendo error normal (−10), no crítico.
+- Pendiente: etapa 2 (reasignar casos 144/149/150/159 y generar solo casos de destinos desbloqueados) y etapa 3 (Módulo B).
 
 ### 2026-12-12 · 2.2.3 · Revisión clínica, bloque 1
 - Caso 142 (CNEP): destino real ALTA → **OBS** por decisión del revisor. Trampas: ALTA 6, OBS 10, UCE 13.

@@ -1,8 +1,10 @@
 // Guardias del juego. `duration` en segundos, `spawnRate` en ms entre pacientes,
+// `destinations` = botones disponibles (etapa 1: solo los clásicos; los nuevos se encienden en la etapa 2).
 // `beds` = camas de OBS, `uce` = camas de UCE, `goal` = puntaje para aprobar.
 export const LEVELS = [
   {
     id: 1,
+    destinations: ["ALTA", "OBS", "UCE"],
     name: "Guardia 1: El Taco de Tripa y la NOC",
     duration: 75,
     spawnRate: 4200,
@@ -14,6 +16,7 @@ export const LEVELS = [
   },
   {
     id: 2,
+    destinations: ["ALTA", "OBS", "UCE"],
     name: "Guardia 2: El Pico de Influenza",
     duration: 95,
     spawnRate: 3800,
@@ -25,6 +28,7 @@ export const LEVELS = [
   },
   {
     id: 3,
+    destinations: ["ALTA", "OBS", "UCE"],
     name: "Guardia 3: Suturas en Vela (y sin café)",
     duration: 115,
     spawnRate: 3400,
@@ -36,6 +40,7 @@ export const LEVELS = [
   },
   {
     id: 4,
+    destinations: ["ALTA", "OBS", "UCE"],
     name: "Guardia 4: El Dr. Simi y la Receta Mágica",
     duration: 130,
     spawnRate: 3000,
@@ -47,6 +52,7 @@ export const LEVELS = [
   },
   {
     id: 5,
+    destinations: ["ALTA", "OBS", "UCE"],
     name: "Guardia 5: Código Infarto (área de choque cerrada)",
     duration: 145,
     spawnRate: 2500,
@@ -58,6 +64,7 @@ export const LEVELS = [
   },
   {
     id: 6,
+    destinations: ["ALTA", "OBS", "UCE"],
     name: "Guardia 6: La Noche de las Episiotomías",
     duration: 160,
     spawnRate: 2000,
@@ -69,6 +76,7 @@ export const LEVELS = [
   },
   {
     id: 7,
+    destinations: ["ALTA", "OBS", "UCE"],
     name: "Guardia 7: La Auditoría",
     duration: 180,
     spawnRate: 1800,
@@ -80,6 +88,7 @@ export const LEVELS = [
   },
   {
     id: 8,
+    destinations: ["ALTA", "OBS", "UCE"],
     name: "Final: El Director General y su Caja de Seguros",
     duration: 220,
     spawnRate: 1500,

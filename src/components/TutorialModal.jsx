@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { RULES } from '../game/rules';
+import { RULES, label } from '../game/rules';
 
 const AREAS = [
   { key: 'ALTA', color: 'text-alta', desc: 'Leves o "quejosos". Se van a casa.', ex: 'Resfriado, ansiedad situacional, receta.' },
@@ -32,7 +32,7 @@ export default function TutorialModal({ onClose }) {
           <h3 className="eyebrow">1 · Destinos</h3>
           {AREAS.map((a) => (
             <div key={a.key} className="rounded-xl border border-white/10 p-3">
-              <p><strong className={a.color}>{a.key}</strong> <span className="text-slate-300">{a.desc}</span></p>
+              <p><strong className={a.color}>{label(a.key)}</strong> <span className="text-slate-300">{a.desc}</span></p>
               <p className="text-xs text-slate-400 mt-1">Ej.: {a.ex}</p>
             </div>
           ))}
@@ -50,8 +50,8 @@ export default function TutorialModal({ onClose }) {
           <h3 className="eyebrow mb-2">3 · Puntuación</h3>
           <ul className="text-sm text-slate-300 space-y-1 list-disc list-inside">
             <li>Acierto: puntos del caso; +{RULES.speedBonus} si decides en menos de {RULES.speedBonusMs / 1000} s.</li>
-            <li>Error: −{RULES.wrongPenalty}. Mandar a casa a un paciente de UCE: −{RULES.undertriagePenalty}.</li>
-            <li>Sin cama libre: −{RULES.fullObsPenalty} (OBS) o −{RULES.fullUcePenalty} (UCE).</li>
+            <li>Error: −{RULES.wrongPenalty}. Mandar a casa a un paciente de URGENCIAS: −{RULES.undertriagePenalty}.</li>
+            <li>Sin cama libre: −{RULES.fullObsPenalty} (OBS) o −{RULES.fullUcePenalty} (URGENCIAS).</li>
             <li>{RULES.pityErrors} errores seguidos te regalan +{RULES.pitySeconds} s para respirar.</li>
             <li>Si no llegas a la meta, cenas galletas saladas.</li>
           </ul>

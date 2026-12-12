@@ -1,7 +1,7 @@
 // Pruebas de la lógica pura del juego. Ejecutar: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
+import { BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
 import { categoryWeights, generatePatient, CASES_TRAMPA } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
@@ -61,4 +61,50 @@ test('signos vitales: rangos de alarma', () => {
   const v = parseVitals('FC 130 | Sat 88% | TA 120/80 | Glasgow 14 | Pulmones limpios');
   assert.deepEqual(v.map((x) => x.status), ['danger', 'danger', 'normal', 'warning', 'normal']);
   assert.equal(v[4].label, 'Hallazgo');
+});
+
+// ---- Destinos v3.0 (docs/DISENO_V3_DESTINOS.md) ----
+test('todo destino tiene familia y texto; solo OBS y UCE ocupan cama', () => {
+  for (const d of DECISIONS) assert.ok(FAMILY[d] && LABELS[d], `${d} sin familia o texto`);
+  assert.deepEqual(BED_AREAS, ['OBS', 'UCE']);
+  assert.equal(LABELS.UCE, 'URGENCIAS');
+});
+
+test('casi acierto: misma familia, otra variante → mitad de puntos, sin castigo', () => {
+  const ce = patient({ type: 'CE', score: 90 });
+  const r = evaluateDecision(ce, 'ALTA', 10_000);
+  assert.equal(r.correct, false);
+  assert.equal(r.partial, true);
+  assert.equal(r.points, 45);
+  assert.equal(evaluateDecision(patient({ type: 'REF_URG', score: 180 }), 'REF_CE', 10_000).points, 90);
+  assert.equal(evaluateDecision(patient({ type: 'UCE', score: 200 }), 'HOSPITAL', 10_000).partial, true);
+});
+
+test('acierto de los destinos nuevos y bono de rapidez', () => {
+  for (const d of ['CE', 'HOSPITAL', 'REF_URG', 'REF_CE']) {
+    const r = evaluateDecision(patient({ type: d, score: 100 }), d, 1000);
+    assert.equal(r.correct, true);
+    assert.equal(r.points, 100 + RULES.speedBonus);
+  }
+});
+
+test('error crítico: mandar a casa (ALTA o CE) un caso de URGENCIAS, HOSPITAL o REFERIR a urgencias', () => {
+  for (const exp of ['UCE', 'HOSPITAL', 'REF_URG']) {
+    for (const dec of ['ALTA', 'CE']) {
+      const r = evaluateDecision(patient({ type: exp }), dec, 10_000);
+      if (FAMILY[dec] === FAMILY[exp]) continue;
+      assert.equal(r.undertriage, true, `${exp} → ${dec}`);
+      assert.equal(r.points, -RULES.undertriagePenalty);
+    }
+  }
+});
+
+test('REFERIR equivocado cuesta más que un error normal', () => {
+  const r = evaluateDecision(patient({ type: 'ALTA', score: 80 }), 'REF_CE', 10_000);
+  assert.equal(r.points, -RULES.wrongReferralPenalty);
+  assert.ok(RULES.wrongReferralPenalty > RULES.wrongPenalty);
+});
+
+test('los niveles solo ofrecen destinos conocidos', () => {
+  for (const l of LEVELS) for (const d of l.destinations) assert.ok(DECISIONS.includes(d), `nivel ${l.id}: ${d}`);
 });
