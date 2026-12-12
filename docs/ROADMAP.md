@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.11.2`
+Última actualización: **2026-12-12** · versión `2.12.0`
 
 ---
 
@@ -24,7 +24,7 @@ Los destinos se desbloquean por guardia y el Módulo B ofrece una ayuda limitada
 **Regla de decisión (del revisor).** El servicio solo trata lo psiquiátrico y la agitación, y sus camas son limitadas (OBS libera en 6 s y URGENCIAS en 12 s; llenarlas
 penaliza). Por eso: lo **médico no psiquiátrico**, aunque sea urgente, se **refiere a urgencias de otra institución** (salvo maniobras básicas de estabilización:
 glucosa, tiamina, naloxona, benzodiacepinas IV); lo **psiquiátrico sin riesgo** va a **CE**; lo **psiquiátrico con riesgo** pasa a **observación**; el que necesita
-medicación IV o contención activa va a **URGENCIAS** y el de tratamiento largo (sujeción, TEC) a **HOSPITAL**. El Módulo B da más tiempo (reloj, llegadas y camas al 50 % durante 8 s) y descarta un destino incorrecto. Ocho guardias de dificultad creciente; si llega a la meta de
+medicación IV o contención activa va a **URGENCIAS** y el de tratamiento largo (sujeción, TEC) a **HOSPITAL**. El Módulo B solo da más tiempo (reloj, llegadas y camas al 50 % durante 8 s); no da pistas. Ocho guardias de dificultad creciente; si llega a la meta de
 puntos, "cena".
 
 Uso educativo y lúdico. Los umbrales y casos son didácticos; **no** son un protocolo clínico.
@@ -123,7 +123,7 @@ Todas en `src/game/rules.js` → objeto `RULES`.
 | Racha | desde 3 aciertos seguidos (cambia mensaje y reacción) |
 | Piedad | 3 errores seguidos → +15 s |
 | Estancia en cama | OBS 6 s, UCE 12 s |
-| Módulo B (guardia 2+) | Botón «pedir ayuda»: descarta destinos incorrectos del primer paciente (1 de cada 3 opciones, mín. 1; nunca el correcto) y pone reloj, llegadas y camas al 50 % durante 8 s. Empieza con 1 uso; +1 cada 5 casos atendidos (máx. 2). Acertar con ayuda vale 75 % y no da bono de rapidez; no rompe la racha |
+| Módulo B (guardia 2+) | Botón «pedir ayuda»: pone reloj, llegadas y camas al 50 % durante 8 s. No toca al paciente ni da pistas; la puntuación no cambia. No se puede reactivar mientras dura. Empieza con 1 uso; +1 cada 5 casos atendidos (máx. 2) |
 | Casi acierto (v3.0) | Misma familia, otra variante (ALTA↔CE, UCE↔HOSPITAL, REF_URG↔REF_CE): 50 % de los puntos del caso, sin castigo y sin romper la racha |
 | REFERIR equivocado (v3.0) | −15 |
 | Error crítico (v3.0) | Mandar a ALTA o CE un caso de UCE, HOSPITAL o REF_URG: −20 |
@@ -305,6 +305,12 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-12 · 2.12.0 · Módulo B: solo tiempo
+
+- Por decisión del revisor, el Módulo B ya no descarta destinos: solo enlentece el reloj, las llegadas y las camas al 50 % durante 8 s. No se puede usar de nuevo mientras dura el tiempo lento.
+- Se eliminan `eliminateOptions`, `helpScoreShare` y la marca `helped`/`eliminated` del paciente. Un acierto con Módulo B vale lo mismo que sin él (con bono de rapidez si aplica). Las pruebas de la pista y del 75 % se sustituyen por una de puntuación sin cambios.
+- Manual actualizado. Sustituye lo descrito en 2.6.0.
 
 ### 2026-12-12 · 2.11.2 · Seis casos de OBS pasan a CE (psiquiátrico sin riesgo)
 

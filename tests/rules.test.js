@@ -1,7 +1,7 @@
 // Pruebas de la lógica pura del juego. Ejecutar: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chargesAfter, eliminateOptions, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
+import { chargesAfter, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
 import { categoryWeights, generatePatient, trapWeight, NAMES, NAMES_F, NAMES_M, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
@@ -177,28 +177,11 @@ test('Módulo B: +1 uso cada 5 casos, con tope de 2', () => {
   assert.equal(chargesAfter(0, 0), 0);
 });
 
-test('Módulo B: la pista nunca descarta el destino correcto', () => {
-  const all = ['ALTA', 'CE', 'OBS', 'UCE', 'HOSPITAL', 'REF_URG', 'REF_CE'];
-  for (const correct of all) {
-    for (let i = 0; i < 100; i++) {
-      const out = eliminateOptions(all, correct);
-      assert.ok(!out.includes(correct), `descartó el correcto ${correct}`);
-      assert.equal(out.length, 2);
-      assert.equal(new Set(out).size, out.length);
-    }
-  }
-  assert.equal(eliminateOptions(['ALTA', 'OBS', 'UCE'], 'OBS').length, 1);
-  assert.equal(eliminateOptions(['ALTA', 'CE', 'OBS', 'UCE'], 'OBS').length, 1);
-});
-
-test('Módulo B: acierto con ayuda vale 75 %, sin bono de rapidez, y no cambia los errores', () => {
-  const helped = patient({ type: 'OBS', score: 120, helped: true });
-  const ok = evaluateDecision(helped, 'OBS', 1000); // < 3 s: sin ayuda daría bono
-  assert.equal(ok.correct, true);
-  assert.equal(ok.points, Math.round(120 * RULES.helpScoreShare));
-  assert.equal(ok.fast, false);
-  assert.equal(evaluateDecision(helped, 'ALTA', 1000).points, -RULES.wrongPenalty);
-  assert.equal(evaluateDecision(patient({ type: 'OBS', score: 120 }), 'OBS', 1000).points, 120 + RULES.speedBonus);
+test('Módulo B solo da tiempo: la puntuación de un acierto no cambia', () => {
+  assert.equal(RULES.helpScoreShare, undefined);
+  const p = patient({ type: 'OBS', score: 120 });
+  assert.equal(evaluateDecision(p, 'OBS', 1000).points, 120 + RULES.speedBonus);
+  assert.equal(evaluateDecision(p, 'ALTA', 1000).points, -RULES.wrongPenalty);
 });
 
 test('revisión de UCE: 121 y 122 se quedan (maniobras básicas); los médicos se refieren', () => {

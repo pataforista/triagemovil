@@ -25,10 +25,8 @@ const EXIT_CLASS = { ALTA: 'ALTA', CE: 'ALTA', REF_URG: 'ALTA', REF_CE: 'ALTA', 
 export default function PatientCard({ patient, onAssign, disabled, destinations = DEFAULT_DESTINATIONS }) {
   const vitals = parseVitals(patient.vitals);
   const [open, setOpen] = useState(null); // grupo con segunda fila abierta
-  const out = patient.eliminated ?? []; // destinos descartados por el Módulo B
   const groups = GROUPS.map((g) => ({ ...g, options: g.options.filter((o) => destinations.includes(o)) })).filter((g) => g.options.length);
   const blocked = disabled || Boolean(patient.exiting);
-  const groupOut = (g) => g.options.every((o) => out.includes(o));
   const pick = (g) => (g.options.length === 1 ? onAssign(patient, g.options[0]) : setOpen(open === g.key ? null : g.key));
   const openGroup = groups.find((g) => g.key === open);
 
@@ -55,20 +53,14 @@ export default function PatientCard({ patient, onAssign, disabled, destinations 
         ))}
       </dl>
 
-      {out.length > 0 && (
-        <p className="mt-3 text-xs font-bold text-sky-300" role="status">
-          🆘 Módulo B descartó: {out.map(label).join(' · ')}
-        </p>
-      )}
-
       <div className={`grid gap-2 mt-4 ${GRID_COLS[groups.length] ?? 'grid-cols-4'}`}>
         {groups.map((g) => (
           <button
             key={g.key}
-            disabled={blocked || groupOut(g)}
+            disabled={blocked}
             aria-expanded={g.options.length > 1 ? open === g.key : undefined}
             onClick={() => pick(g)}
-            className={`btn ${g.className} px-0 text-[12px] tracking-normal leading-tight flex-col gap-0.5 disabled:opacity-40 ${groupOut(g) ? 'line-through' : ''} ${open === g.key ? 'ring-2 ring-sky-300' : ''}`}
+            className={`btn ${g.className} px-0 text-[12px] tracking-normal leading-tight flex-col gap-0.5 disabled:opacity-40 ${open === g.key ? 'ring-2 ring-sky-300' : ''}`}
           >
             <span aria-hidden="true">{g.icon}</span>
             {g.title}
@@ -81,9 +73,9 @@ export default function PatientCard({ patient, onAssign, disabled, destinations 
           {openGroup.options.map((o) => (
             <button
               key={o}
-              disabled={blocked || out.includes(o)}
+              disabled={blocked}
               onClick={() => { setOpen(null); onAssign(patient, o); }}
-              className={`btn ${openGroup.className} px-1 text-[12px] leading-tight disabled:opacity-40 ${out.includes(o) ? 'line-through' : ''}`}
+              className={`btn ${openGroup.className} px-1 text-[12px] leading-tight disabled:opacity-40`}
             >
               {label(o)}
             </button>

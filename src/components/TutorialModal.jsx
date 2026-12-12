@@ -58,10 +58,9 @@ export default function TutorialModal({ onClose }) {
         <section className="mb-5">
           <h3 className="eyebrow mb-2">3 · Módulo B (pedir ayuda)</h3>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Desde la guardia {RULES.helpFromLevel}, cuando dudes, pide ayuda al Módulo B: descarta destinos incorrectos del
-            primer paciente y el tiempo corre al {RULES.helpSlowFactor * 100} % durante {RULES.helpSlowSeconds} s.
-            Ganas un uso cada {RULES.helpEvery} casos (máximo {RULES.helpMax}). Acertar con ayuda vale {RULES.helpScoreShare * 100} %
-            y no da bono de rapidez, pero no rompe tu racha.
+            Desde la guardia {RULES.helpFromLevel}, cuando dudes, pide ayuda al Módulo B: el reloj, las llegadas y las camas
+            corren al {RULES.helpSlowFactor * 100} % durante {RULES.helpSlowSeconds} s. Te da tiempo para pensar, no la respuesta.
+            Ganas un uso cada {RULES.helpEvery} casos (máximo {RULES.helpMax}).
           </p>
         </section>
 

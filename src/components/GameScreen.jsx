@@ -5,7 +5,7 @@ import SoundToggle from './SoundToggle';
 import Ward from './Ward';
 import { generatePatient, resetPatientHistory } from '../data/patients';
 import { LEVELS } from '../data/levels';
-import { BED_AREAS, RULES, admitToBed, chargesAfter, correctDestination, eliminateOptions, evaluateDecision, label, tickBeds } from '../game/rules';
+import { BED_AREAS, RULES, admitToBed, chargesAfter, evaluateDecision, label, tickBeds } from '../game/rules';
 import {
   playArrival,
   playBlocked,
@@ -209,17 +209,14 @@ export default function GameScreen({ level, onFinish }) {
     notify(messages.join(' · '), r.correct || r.partial ? 'ok' : 'bad', patient.nota && !r.correct ? 6 : 2.6);
   };
 
-  // Módulo B: descarta destinos incorrectos del primer paciente y enlentece el tiempo.
-  const target = waiting.find((p) => !p.exiting && !p.helped);
-  const canHelp = running && charges > 0 && Boolean(target);
+  // Módulo B: solo enlentece el tiempo (reloj, llegadas y camas); no toca al paciente ni da pistas.
+  const canHelp = running && charges > 0 && !slowing;
   const askHelp = () => {
     if (!canHelp) return;
-    const out = eliminateOptions(level.destinations, correctDestination(target));
-    setWaiting((w) => w.map((p) => (p.id === target.id ? { ...p, helped: true, eliminated: out } : p)));
     setCharges((c) => c - 1);
     setSlowLeft(RULES.helpSlowSeconds);
     playBreath();
-    notify(`Módulo B: descartado ${out.map(label).join(' y ')} · tiempo lento ${RULES.helpSlowSeconds} s`, 'ok', 4);
+    notify(`Módulo B: tiempo lento ${RULES.helpSlowSeconds} s`, 'ok', 4);
   };
   const untilNext = RULES.helpEvery - (decided % RULES.helpEvery);
 
