@@ -188,29 +188,6 @@ body {
   animation: shine 1.6s linear infinite;
 }
 
-@keyframes toast {
-  0% { opacity: 0; transform: translate(-50%, -8px) scale(0.95); }
-  10%, 82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -6px); }
-}
-.toast {
-  position: absolute;
-  left: 50%;
-  z-index: 40;
-  width: max-content;
-  max-width: 90%;
-  padding: 10px 16px;
-  border-radius: 14px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-align: center;
-  background: rgba(5, 11, 24, 0.96);
-  border: 1px solid var(--border);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7);
-  animation: toast 2.6s ease forwards;
-  pointer-events: none;
-}
-
 @keyframes shake {
   0%, 100% { transform: none; }
   20% { transform: translateX(-5px); }
@@ -250,6 +227,10 @@ body {
   pointer-events: none;
   animation: confetti var(--dur) cubic-bezier(0.3, 0.5, 0.6, 1) var(--delay) both;
 }
+
+/* Parpadeo del paciente que se atiende (solo la tarjeta, no la fila ni las camas). */
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+article .avatar-eyes { transform-box: fill-box; transform-origin: center; animation: blink 3.5s linear infinite; }
 
 .no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

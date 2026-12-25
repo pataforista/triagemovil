@@ -10,7 +10,7 @@ export const LEVELS = [
     spawnRate: 4200,
     beds: 3,
     uce: 0,
-    goal: 350,
+    goal: 400,
     meal: "🌮 Tres tacos de canasta de frijol (sudados)",
     premio: "🎁 Un bote de pomada de la campana + un vale para un café de olla"
   },
@@ -22,8 +22,8 @@ export const LEVELS = [
     spawnRate: 3800,
     beds: 3,
     uce: 2,
-    goal: 650,
-    meal: "🥪 Tortas de tamal con atole de fresa",
+    goal: 800,
+    meal: "🫔 Tortas de tamal con atole de fresa",
     premio: "💊 Una caja de naproxeno genérico y un estetoscopio que sí sirve"
   },
   {
@@ -34,7 +34,7 @@ export const LEVELS = [
     spawnRate: 3400,
     beds: 3,
     uce: 2,
-    goal: 1000,
+    goal: 1100,
     meal: "🍲 Pozole rojo con tostadas y cueritos",
     premio: "🖊️ Un paquete de plumas Bic que no se pierden"
   },
@@ -58,7 +58,7 @@ export const LEVELS = [
     spawnRate: 2500,
     beds: 4,
     uce: 4,
-    goal: 2000,
+    goal: 1900,
     meal: "🌯 Burrito de machaca con salsa roja bien picosita",
     premio: "🩹 Una dotación de parches para ojeras de R1"
   },
@@ -67,10 +67,10 @@ export const LEVELS = [
     destinations: ["ALTA", "CE", "OBS", "UCE", "HOSPITAL", "REF_URG", "REF_CE"],
     name: "Guardia 6: La Noche de las Episiotomías",
     duration: 160,
-    spawnRate: 2000,
+    spawnRate: 2400,
     beds: 5,
     uce: 5,
-    goal: 2800,
+    goal: 2500,
     meal: "🥘 Barbacoa de borrego con consomé y cebollitas",
     premio: "🎒 Una mochila con compartimiento térmico para tu torta"
   },
@@ -79,11 +79,11 @@ export const LEVELS = [
     destinations: ["ALTA", "CE", "OBS", "UCE", "HOSPITAL", "REF_URG", "REF_CE"],
     name: "Guardia 7: La Auditoría",
     duration: 180,
-    spawnRate: 1800,
+    spawnRate: 2200,
     beds: 5,
     uce: 6,
-    goal: 4200,
-    meal: "🦞 Enchiladas de jaiba con crema y queso fresco",
+    goal: 3000,
+    meal: "🦀 Enchiladas de jaiba con crema y queso fresco",
     premio: "🧴 Un kit de skin-care para ocultar el cansancio"
   },
   {
@@ -91,11 +91,11 @@ export const LEVELS = [
     destinations: ["ALTA", "CE", "OBS", "UCE", "HOSPITAL", "REF_URG", "REF_CE"],
     name: "Final: El Director General y su Caja de Seguros",
     duration: 220,
-    spawnRate: 1500,
+    spawnRate: 2000,
     beds: 6,
     uce: 8,
-    goal: 6000,
-    meal: "🥂 Mole poblano con arroz y mezcal artesanal",
+    goal: 3900,
+    meal: "🍗 Mole poblano con arroz y mezcal artesanal",
     premio: "🏆 Título de Especialista y el respeto de las enfermeras"
   },
 ];

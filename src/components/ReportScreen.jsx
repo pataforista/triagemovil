@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Jaspers } from './Avatar';
+import { DEST_INFO } from '../data/destinations';
+import { label, starsFor } from '../game/rules';
 import { mealEmoji } from '../data/levels';
 import { playFail, playStamp, playSuccess, playTick } from '../utils/audio';
 import { vibrateError, vibrateSuccess } from '../utils/haptics';
@@ -6,7 +9,7 @@ import { vibrateError, vibrateSuccess } from '../utils/haptics';
 const TICK_MS = 1100;
 const CONFETTI_COLORS = ['#2dd4bf', '#fbbf24', '#fb7185', '#38bdf8', '#a78bfa', '#f8fafc'];
 
-export default function ReportScreen({ level, score, isLast, onNext, onRetry }) {
+export default function ReportScreen({ level, score, shift, isLast, onNext, onRetry }) {
   const success = score >= level.goal;
   const [shown, setShown] = useState(0);
   const [stamped, setStamped] = useState(false);
@@ -59,10 +62,13 @@ export default function ReportScreen({ level, score, isLast, onNext, onRetry }) 
     };
   }, [score, success]);
 
+  const stars = starsFor(score, level.goal);
+  const log = shift?.log ?? [];
+  const missed = log.filter((c) => c.result !== 'ok');
   const [levelTag, levelTitle] = level.name.split(': ');
 
   return (
-    <main className="flex-1 flex flex-col justify-center px-6 py-8 gap-6 anim-rise">
+    <main className="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col px-6 py-6 gap-5 anim-rise before:content-[''] before:mt-auto after:content-[''] after:mb-auto">
       <header className="text-center">
         <p className="eyebrow">{levelTag} · Reporte</p>
         <h1 className="text-2xl font-black mt-1">{levelTitle}</h1>
@@ -78,6 +84,12 @@ export default function ReportScreen({ level, score, isLast, onNext, onRetry }) 
             <dt className="text-slate-400">Meta</dt>
             <dd className="font-bold text-obs">${level.goal}</dd>
           </div>
+          {log.length > 0 && (
+            <div className="flex justify-between">
+              <dt className="text-slate-400">Aciertos · racha</dt>
+              <dd className="font-bold">{log.length - missed.length}/{log.length} · x{shift.bestCombo}</dd>
+            </div>
+          )}
         </dl>
 
         <div className="text-center pt-5 min-h-[190px]">
@@ -88,6 +100,10 @@ export default function ReportScreen({ level, score, isLast, onNext, onRetry }) 
           >
             {success ? 'APROBADO' : 'REPROBADO'}
           </span>
+          <p className={`text-3xl tracking-widest mb-2 ${stamped ? 'anim-pop' : 'opacity-0'}`} role="img" aria-label={`${stars} de 3 estrellas`}>
+            <span className="text-obs">{'★'.repeat(stars)}</span><span className="text-slate-600">{'★'.repeat(3 - stars)}</span>
+          </p>
+          {shift?.record && stamped && <p className="text-sm font-bold text-sky-300 mb-2">¡Nuevo récord!</p>}
           {success ? (
             <>
               <div className={`text-6xl mb-3 ${stamped ? 'anim-pop' : 'opacity-0'}`}>{mealEmoji(level.meal)}</div>
@@ -96,7 +112,10 @@ export default function ReportScreen({ level, score, isLast, onNext, onRetry }) 
             </>
           ) : (
             <>
-              <div className="text-6xl mb-3 grayscale opacity-60">🦗</div>
+              <div className="flex items-end justify-center gap-2 mb-3">
+                <Jaspers mood="BAD" className="w-20 h-20" />
+                <span className="text-5xl" aria-hidden="true">🍘</span>
+              </div>
               <p className="font-extrabold text-lg text-slate-300">Galletas saladas</p>
               <p className="text-sm text-slate-400 mt-2">No alcanzaste la meta. Toca cenar lo que quede en el comedor.</p>
             </>
@@ -104,6 +123,28 @@ export default function ReportScreen({ level, score, isLast, onNext, onRetry }) 
         </div>
 
       </section>
+
+      {missed.length > 0 && (
+        <details className="panel p-4">
+          <summary className="font-bold cursor-pointer min-h-[28px]">🔍 Repasar {missed.length} {missed.length === 1 ? 'caso' : 'casos'}</summary>
+          <ul className="mt-3 space-y-3">
+            {missed.map((c) => (
+              <li key={c.id} className="flex gap-3 border-t border-white/10 pt-3 text-sm leading-snug">
+                <span className="text-2xl leading-none" aria-hidden="true">{c.sprite}</span>
+                <div className="min-w-0">
+                  <p className="font-bold">{c.diag}</p>
+                  <p className="text-slate-400">“{c.complaint}”</p>
+                  <p className="mt-1">
+                    <span className={DEST_INFO[c.expected].color}>✓ {label(c.expected)}</span>
+                    <span className="text-slate-400"> · elegiste {label(c.chosen)}</span>
+                  </p>
+                  <p className="text-slate-300 mt-1">{c.nota ?? DEST_INFO[c.expected].hint}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {confetti.map((c, i) => (
         <span
@@ -118,9 +159,9 @@ export default function ReportScreen({ level, score, isLast, onNext, onRetry }) 
         <button onClick={onNext} className="btn btn-primary w-full text-lg">
           {isLast ? 'Graduación 🎓' : 'Siguiente guardia'}
         </button>
-        {!success && (
+        {stars < 3 && (
           <button onClick={onRetry} className="btn btn-ghost w-full text-sm">
-            Repetir esta guardia
+            {success ? 'Repetir por 3 estrellas' : 'Repetir esta guardia'}
           </button>
         )}
       </div>

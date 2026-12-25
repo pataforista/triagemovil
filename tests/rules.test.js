@@ -1,10 +1,12 @@
 // Pruebas de la lógica pura del juego. Ejecutar: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chargesAfter, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
+import { chargesAfter, comboBonus, starsFor, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
 import { categoryWeights, generatePatient, trapWeight, NAMES, NAMES_F, NAMES_M, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
+import { DEST_INFO, GROUPS, LEVEL_TIPS } from '../src/data/destinations.js';
+import { HAIR_STYLES, MOODS, makeLook } from '../src/game/avatar.js';
 
 const patient = (over = {}) => ({ id: 1, name: 'Ana', type: 'OBS', real: null, score: 100, spawnTime: 0, ...over });
 
@@ -247,4 +249,50 @@ test('nombre, sexo y edad concuerdan con el caso', () => {
     if (c.sex === 'M') assert.ok(NAMES_M.includes(p.name), `${c.diag} con ${p.name}`);
     if (c.age) assert.ok(p.age >= c.age[0] && p.age <= c.age[1], `${c.diag} edad ${p.age}`);
   }
+});
+
+// ---- Sprites, lectura de signos y juego (v2.13.0) ----
+const ALL = [...CASES_ALTA, ...CASES_OBS, ...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_REF_URG, ...CASES_TRAMPA, ...CASES_UCE];
+
+test('cada caso tiene un solo ícono de diagnóstico', () => {
+  const seg = new Intl.Segmenter('es', { granularity: 'grapheme' });
+  for (const c of ALL) assert.equal([...seg.segment(c.sprite ?? '')].length, 1, `${c.diag}: ${c.sprite}`);
+});
+
+test('todo paciente trae retrato completo y el gesto sale de la queja, no del destino', () => {
+  for (let i = 0; i < 2000; i++) {
+    const p = generatePatient(8);
+    const sex = NAMES_F.includes(p.name) ? 'F' : 'M';
+    for (const k of ['skin', 'shade', 'hair', 'shirt']) assert.match(p.look[k], /^#/);
+    assert.ok(HAIR_STYLES[sex].includes(p.look.style) && MOODS.includes(p.look.mood));
+    assert.equal(p.look.old, p.age >= 60);
+    if (p.complaint.startsWith('(')) assert.equal(p.look.mood, 'absent');
+  }
+  // Misma queja visible y mismo azar → mismo retrato, sea cual sea el caso.
+  const seen = { sex: 'F', age: 30, complaint: 'Me siento mal.' };
+  assert.deepEqual(makeLook({ ...seen, type: 'UCE', real: 'UCE' }, () => 0.3), makeLook({ ...seen, type: 'ALTA' }, () => 0.3));
+});
+
+test('signos vitales: no inventa cifras ni pierde el matiz que cambia la lectura', () => {
+  const one = (t) => parseVitals(t)[0];
+  assert.deepEqual([one('PaCO2 bajo').label, one('PaCO2 bajo').value], ['Hallazgo', 'PaCO2 bajo']); // antes: SpO₂ 2 %
+  assert.equal(one('Piel fría').label, 'Hallazgo'); // antes: frecuencia respiratoria
+  assert.equal(one('Sat 98% (falsa)').note, 'falsa');
+  assert.equal(one('FC 110 en crisis').note, 'en crisis');
+  assert.equal(one('FR 6').status, 'danger');
+  assert.equal(one('FC inestable').status, 'danger');
+  assert.equal(one('Fiebre central').status, 'warning');
+});
+
+test('racha y estrellas', () => {
+  assert.equal(comboBonus(RULES.comboThreshold - 1), 0);
+  assert.equal(comboBonus(RULES.comboThreshold), RULES.comboBonus);
+  assert.deepEqual([999, 1000, 1600, 2400].map((s) => starsFor(s, 1000)), [0, 1, 2, 3]);
+});
+
+test('cada destino y guardia tienen texto e ícono; los botones cubren todos los destinos', () => {
+  for (const d of DECISIONS) assert.ok(DEST_INFO[d].icon && DEST_INFO[d].short && DEST_INFO[d].hint, d);
+  assert.equal(new Set(DECISIONS.map((d) => DEST_INFO[d].icon)).size, DECISIONS.length, 'íconos repetidos');
+  assert.deepEqual(GROUPS.flatMap((g) => g.options).sort(), [...DECISIONS].sort());
+  for (const l of LEVELS) assert.ok(LEVEL_TIPS[l.id], `guardia ${l.id}`);
 });

@@ -14,13 +14,13 @@ const PARSERS = [
     label: 'FC', icon: '🫀',
     read: (raw) => {
       const v = num(raw);
-      if (v === null) return { value: raw, status: 'normal' };
+      if (v === null) return { value: raw, status: /inestable|rvr/i.test(raw) ? 'danger' : 'normal' };
       return { value: `${v} lpm`, status: grade(v, (x) => x > 100 || x < 50, (x) => x > 90 || x < 60) };
     },
   },
   {
-    test: (l) => /sat|paco2|cianosis/.test(l),
-    label: 'SpO₂', icon: '🫧',
+    test: (l) => /\bsat\b|spo2|cianosis/.test(l),
+    label: 'SpO₂', icon: '💨',
     read: (raw) => {
       const v = num(raw);
       if (v === null) return { value: raw, status: 'normal' };
@@ -44,12 +44,12 @@ const PARSERS = [
     label: 'Temp', icon: '🌡️',
     read: (raw) => {
       const v = num(raw);
-      if (v === null) return { value: /afebril/i.test(raw) ? 'Afebril' : raw, status: 'normal' };
+      if (v === null) return { value: /afebril/i.test(raw) ? 'Afebril' : raw, status: /fiebre/i.test(raw) ? 'warning' : 'normal' };
       return { value: `${v} °C`, status: grade(v, (x) => x >= 38.5 || x < 35, (x) => x >= 37.5 || x < 36) };
     },
   },
   {
-    test: (l) => /\bfr\b/.test(l) || /taquipnea|respiratoria/.test(l),
+    test: (l) => /\bfr(?=\s|$)/.test(l) || /taquipnea|respiratoria/.test(l),
     label: 'FR', icon: '🫁',
     read: (raw) => {
       const v = num(raw);
@@ -77,6 +77,13 @@ const PARSERS = [
   },
 ];
 
+// Matiz que acompaña a la cifra y cambia su lectura: «(falsa)», «en crisis», «en reposo»…
+const QUALIFIER = /\(([^)]+)\)|\b(en (?:crisis|exposición|reposo)|al pensar|por ansiedad|basal)\b/i;
+const qualifier = (raw) => {
+  const m = raw.match(QUALIFIER);
+  return m ? (m[1] ?? m[2]).toLowerCase() : null;
+};
+
 export function parseVitals(text) {
   if (!text) return [];
   return text.split('|').map((part) => {
@@ -84,6 +91,6 @@ export function parseVitals(text) {
     const lower = raw.toLowerCase();
     const parser = PARSERS.find((p) => p.test(lower));
     if (!parser) return { label: 'Hallazgo', icon: '📋', value: raw, status: 'normal' };
-    return { label: parser.label, icon: parser.icon, ...parser.read(raw) };
+    return { label: parser.label, icon: parser.icon, note: qualifier(raw), ...parser.read(raw) };
   });
 }

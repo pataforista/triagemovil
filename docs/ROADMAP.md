@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-12** · versión `2.12.2`
+Última actualización: **2026-12-25** · versión `2.13.0`
 
 ---
 
@@ -55,20 +55,25 @@ src/
 ├── App.jsx                  Máquina de fases + progreso en localStorage
 ├── index.css                Tokens de color, componentes CSS (.panel, .btn…), animaciones
 ├── game/
-│   ├── rules.js             Reglas PURAS: puntuación, penalizaciones, camas  ← lógica del juego
+│   ├── rules.js             Reglas PURAS: puntuación, racha, estrellas, penalizaciones, camas  ← lógica del juego
+│   ├── avatar.js            Rasgos del retrato (sexo, edad, queja visible); nunca recibe el destino
 │   └── vitals.js            Texto de signos vitales → tarjetas con estado normal/warning/danger
 ├── data/
 │   ├── levels.js            Las 8 guardias (duración, ritmo, camas, meta, comida, premio)
+│   ├── destinations.js      Texto e ícono de cada destino, grupos de botones y consejo por guardia
 │   └── patients.js          Casos clínicos + generador de pacientes por nivel
 ├── components/
 │   ├── IntroScreen.jsx      Portada, continuar / reiniciar
+│   ├── Avatar.jsx           Sprites SVG: pacientes (con gesto) y Dr. Jaspers (4 gestos)
+│   ├── Briefing.jsx         Presentación de la guardia: solo lo nuevo; el reloj espera
 │   ├── TutorialModal.jsx    Manual (lee los números de RULES, nunca los duplica)
 │   ├── GameScreen.jsx       Bucle de juego: reloj, llegadas, decisiones, pausa
-│   ├── PatientCard.jsx      Tarjeta de paciente + 3 botones de decisión
-│   ├── Ward.jsx             Monitor de camas OBS / UCE
-│   ├── Supervisor.jsx       Dr. Jaspers: reacción sarcástica, en la cabecera (nunca sobre la tarjeta)
+│   ├── PatientCard.jsx      Tarjeta del paciente que se atiende (retrato, queja, signos, hallazgos)
+│   ├── DecisionBar.jsx      Botones de destino, fijos abajo; la variante reemplaza a la fila principal
+│   ├── Ward.jsx             Camas OBS / UCE con el retrato de quien las ocupa
+│   ├── Supervisor.jsx       Franja única de retroalimentación: Dr. Jaspers + resultado
 │   ├── SoundToggle.jsx      Botón 🔊/🔇 (portada y pausa); guarda la preferencia
-│   ├── ReportScreen.jsx     Resultado de la guardia, sello, repetir / siguiente
+│   ├── ReportScreen.jsx     Resultado, sello, estrellas, récord, repaso de fallos, repetir / siguiente
 │   └── EndScreen.jsx        Fin de la residencia
 └── utils/
     ├── audio.js             Motor de sonido sintetizado (Web Audio, sin archivos) + silencio
@@ -89,10 +94,11 @@ Los componentes solo orquestan estado y pintan. Si una regla cambia, se cambia e
 ```
 INTRO ──Iniciar──▶ GAME ──tiempo = 0──▶ REPORT ──Siguiente──▶ GAME (nivel+1) … ──▶ END
                      ▲                    │
-                     └────Repetir─────────┘  (solo si reprobó)
+                     └────Repetir─────────┘  (si no tiene 3 estrellas)
 ```
 
-- `App.jsx` guarda en `localStorage`: `triage_phase`, `triage_level_index`, `triage_last_score`.
+- `App.jsx` guarda en `localStorage`: `triage_phase`, `triage_level_index`, `triage_last_score`,
+  `triage_best` (mejor puntaje por guardia). El detalle para el repaso no se guarda: se pierde al recargar.
   `audio.js` guarda `triage_muted` (`'1'` = silencio).
   Todo acceso va en `try/catch` (modo privado no rompe el juego). Valores inválidos vuelven a `INTRO` / nivel 0.
 - Reprobar **no** bloquea el avance: el jugador puede seguir o repetir la guardia.
@@ -100,13 +106,17 @@ INTRO ──Iniciar──▶ GAME ──tiempo = 0──▶ REPORT ──Siguien
 
 ### Bucle de juego (`GameScreen.jsx`)
 
+- Empieza con la **presentación** (`Briefing`): destino nuevo y un consejo. El reloj arranca con «Empezar».
+- **Un paciente a la vez.** La tarjeta muestra al más antiguo; los demás esperan en una fila de retratos y se puede
+  tocar uno para atenderlo antes. Los botones no cambian de lugar.
 - Un `setInterval` de 1 s descuenta el reloj y el tiempo de cada cama ocupada.
-- Otro `setInterval` (cada `level.spawnRate` ms) agrega pacientes; máximo 10 en espera.
-- El primer paciente aparece al instante.
+- Otro `setInterval` (cada `level.spawnRate` ms) agrega pacientes; máximo `RULES.maxWaiting` (6, contando al que se atiende).
+- Con la sala vacía, el siguiente llega en `RULES.refillMs` (0.7 s): sin tiempos muertos.
 - Pausa manual o **automática** al ocultarse la app (`visibilitychange`). En pausa se detienen reloj,
-  llegadas, pitidos de monitor y botones; el botón de silencio aparece en la pausa.
-- Al llegar a 0 s suena el silbato y, 700 ms después, se llama `onFinish(score)` una sola vez (guardado por `useRef`).
-- Al decidir, la tarjeta se marca `exiting` (anima su salida) y se retira a los 300 ms; no cuenta para el tope de 10.
+  llegadas, pitidos de monitor y botones; el botón de silencio aparece en la pausa, junto a «Salir al menú».
+- Al llegar a 0 s suena el silbato y, 700 ms después, se llama `onFinish({ score, log, bestCombo })` una sola vez (guardado por `useRef`).
+- Al decidir, la tarjeta se marca `exiting` (anima su salida) y se retira a los 300 ms; no cuenta para el tope. Mientras sale, los botones se bloquean
+  (un doble toque no decide por el siguiente paciente).
 
 ## 5. Reglas del juego
 
@@ -115,12 +125,13 @@ Todas en `src/game/rules.js` → objeto `RULES`.
 | Regla | Valor |
 | --- | --- |
 | Acierto | `score` del caso: ALTA 80 · OBS 120 · UCE 200 · trampa 150 |
-| Bono de rapidez | +10 si decide en < 3 s desde que llegó el paciente |
+| Bono de rapidez | +10 si decide en < 5 s desde que el paciente está enfrente |
 | Error | −10 |
 | Error crítico (sub-triage) | −20 si el destino correcto era **UCE** y se eligió **ALTA** |
 | OBS llena | −5 y se rompe la racha |
 | UCE llena | −10 y se rompe la racha |
-| Racha | desde 3 aciertos seguidos (cambia mensaje y reacción) |
+| Racha | desde el 3.er acierto seguido, +20 por cada uno |
+| Estrellas | 1 = meta · 2 = 1.6 × meta · 3 = 2.4 × meta |
 | Piedad | 3 errores seguidos → +15 s |
 | Estancia en cama | OBS 6 s, UCE 12 s |
 | Módulo B (guardia 2+) | Botón «pedir ayuda»: pone reloj, llegadas y camas al 50 % durante 8 s. No toca al paciente ni da pistas; la puntuación no cambia. No se puede reactivar mientras dura. Empieza con 1 uso; +1 cada 5 casos atendidos (máx. 2) |
@@ -143,14 +154,14 @@ mezcla.
 
 | Guardia | Duración | Llegada cada | Camas OBS | Camas UCE | Meta | ALTA / OBS / UCE / Trampa (%) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 75 s | 4.2 s | 3 | 0 | $350 | 60 / 40 / 0 / 0 |
-| 2 | 95 s | 3.8 s | 3 | 2 | $650 | 40 / 30 / 30 / 0 |
-| 3 | 115 s | 3.4 s | 3 | 2 | $1000 | 38 / 28 / 28 / 5 |
+| 1 | 75 s | 4.2 s | 3 | 0 | $400 | 60 / 40 / 0 / 0 |
+| 2 | 95 s | 3.8 s | 3 | 2 | $800 | 40 / 30 / 30 / 0 |
+| 3 | 115 s | 3.4 s | 3 | 2 | $1100 | 38 / 28 / 28 / 5 |
 | 4 | 130 s | 3 s | 4 | 3 | $1500 | 36 / 27 / 27 / 10 |
-| 5 | 145 s | 2.5 s | 4 | 4 | $2000 | 34 / 26 / 26 / 15 |
-| 6 | 160 s | 2 s | 5 | 5 | $2800 | 32 / 24 / 24 / 20 |
-| 7 | 180 s | 1.8 s | 5 | 6 | $4200 | 30 / 22 / 22 / 25 |
-| 8 | 220 s | 1.5 s | 6 | 8 | $6000 | 28 / 21 / 21 / 30 |
+| 5 | 145 s | 2.5 s | 4 | 4 | $1900 | 34 / 26 / 26 / 15 |
+| 6 | 160 s | 2.4 s | 5 | 5 | $2500 | 32 / 24 / 24 / 20 |
+| 7 | 180 s | 2.2 s | 5 | 6 | $3000 | 30 / 22 / 22 / 25 |
+| 8 | 220 s | 2 s | 6 | 8 | $3900 | 28 / 21 / 21 / 30 |
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
@@ -160,15 +171,17 @@ El reparto de la tabla vale para las categorías clásicas; los destinos nuevos 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
 
 ### Agregar un caso
-Campo opcional `nota`: texto que se muestra al fallar o acertar a medias (criterio de escalamiento); úsalo cuando el destino depende de un dato que cambia la decisión.
+Campo opcional `nota`: texto del repaso al final de la guardia, para fallos y casi aciertos (criterio de escalamiento); úsalo cuando el destino depende de un dato que cambia la decisión.
 En `src/data/patients.js`, dentro del arreglo de su categoría:
 ```js
 { type: "OBS", score: 120, sprite: "🤢", diag: "Nombre único", txt: ["Queja 1", "Queja 2"], vitals: ["FC 110 | TA 100/60"] }
 ```
+- `sprite` es el **ícono del diagnóstico** (un solo emoji, Unicode 13 o anterior). Solo aparece en el repaso, después de decidir:
+  en la tarjeta delataba la respuesta. El retrato se genera solo.
 - `diag` debe ser único (lo usa el filtro anti-repetición).
 - Opcionales: `sex: "F" | "M"` y `age: [mín, máx]` cuando el texto del caso lo exige (posparto, «anciano», adjetivos con género); sin ellos, nombre y edad (18–85) son al azar.
 - Signos vitales separados por `|`. `vitals.js` reconoce FC, Sat/SpO₂, TA, Temp, FR, Glu, Glasgow; lo demás
-  se muestra como "Hallazgo".
+  se muestra como "Hallazgo". Conserva el matiz junto a la cifra: «(falsa)», «en crisis», «en reposo», «basal».
 - Trampa: `type: "TRAP"` y `real` con cualquier destino (`ALTA`, `CE`, `OBS`, `UCE`, `REF_URG`…).
 - Puntos por tipo: ALTA 80 · CE 90 · REF_CE 100 · OBS 120 · REF_URG 180 · HOSPITAL 190 · UCE 200 · trampa 150.
 - `npm test` valida que todo caso tenga un destino válido.
@@ -194,7 +207,21 @@ Los colores de triage están en `:root` (`index.css`) **y** en `tailwind.config.
 Si cambias uno, cambia ambos.
 
 Componentes CSS (`@layer components` en `index.css`): `.panel`, `.btn` + `.btn-primary | -ghost | -alta |
--obs | -uce`, `.eyebrow`, `.mono`, `.toast`.
+-obs | -uce`, `.eyebrow`, `.mono`.
+
+### Sprites
+
+Todo es SVG en `Avatar.jsx`, sin archivos ni red. Pacientes: 5 tonos de piel, 7 peinados (canas desde los 60 años), lentes, barba y
+5 gestos. El gesto sale de la queja visible: `¡…!` o «grita» → grita; «(…)» → ausente; el resto, al azar entre tranquilo, preocupado y cansado.
+El retrato se repite en tarjeta, fila de espera y camas. La ropa evita los colores de triage. Dr. Jaspers: `START`, `GOOD`, `COMBO`, `BAD`.
+
+### Carga cognitiva
+
+- Un paciente, una pregunta: signos con cifra en cuadros (3 por fila) y hallazgos en lista.
+- **Un solo canal de respuesta**: la franja de Jaspers, de alto fijo. No hay avisos flotantes sobre la tarjeta. Jaspers solo habla al
+  empezar, cada 3 aciertos en racha y en error crítico.
+- Durante la guardia, un fallo dice solo el destino correcto y el diagnóstico; la nota clínica se lee en el repaso, sin reloj.
+- Cada guardia presenta únicamente lo que se desbloquea.
 
 ### Animaciones (`index.css`)
 
@@ -214,7 +241,8 @@ Curvas compartidas: `--ease-out` y `--ease-spring`. Todas duran < 0.5 s salvo el
 | `anim-stamp` | Reporte | Sello APROBADO / REPROBADO con desenfoque inicial |
 | `confetti` | Reporte (solo si aprueba) | 36 piezas con posición, giro y retraso aleatorios |
 | `anim-ecg` | Portada | Trazo de ECG que se dibuja en bucle |
-| `anim-rise`, `toast` | Pantallas, avisos | Entrada suave; aviso inferior de 2.6 s |
+| `anim-rise` | Pantallas | Entrada suave |
+| `avatar-eyes` | `PatientCard` | Parpadeo del paciente que se atiende (no en fila ni camas) |
 
 Reglas: las claves (`key`) que fuerzan reinicio de animación llevan prefijo (`hdr-`, `sup-`, `score-`…).
 Dos hermanos con la misma `key` hacen que React duplique elementos.
@@ -286,18 +314,19 @@ plantilla de PR siguen siendo necesarias.
 Prioridad alta
 - [ ] Decisión del revisor sobre casos que no encajan limpio en la regla de decisión (auditoría 2.11.1): **URGENCIAS médicos** (Status epiléptico, Intoxicación por opioides, Psicotoxicosis por hongos; hoy se aceptan como estabilización básica); **ALTA con síntoma médico menor** (Cefalea tensional, Disfonía funcional, Fatiga visual); **REF_URG psiquiátricos** aprobados por inestabilidad médica (Sobredosis, Intento suicida, Capgras, Catatonía maligna).
 - [ ] Hacer que el espacio de camas presione de verdad (hoy casi no se llenan con juego perfecto); decidirlo con el tiempo real de decisión.
+- [ ] Decisión del revisor sobre pistas que engañan o no distinguen (revisión 2.13.0): **Anorexia (Alarma)** dice «Criterios de ingreso UCE» y se refiere; **Hipomanía** (HOSPITAL) e **Hipomanía creativa** (CE) comparten 3 días sin dormir, FC 100-105 y verborrea; **Taquicardia sinusal inapropiada** va a REFERIR a urgencias sin dato de urgencia (FC 110, EKG sinusal).
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
 - [x] Visto bueno clínico a las 8 trampas nuevas (v2.10.1; 6 sin cambios y 2 resueltas con literatura).
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
-- [ ] Récord por guardia en `localStorage` y pantalla de estadísticas (aciertos por categoría, trampas).
-- [ ] Revisión final de la guardia: lista de diagnósticos vistos con su destino correcto.
+- [x] Récord por guardia y repaso final de los casos fallados (v2.13.0).
+- [ ] Pantalla de estadísticas (aciertos por categoría, trampas).
 - [ ] Balancear metas con datos reales de partidas (hoy son estimaciones).
 
 Prioridad baja
-- [ ] Distinguir por icono o forma los destinos de la segunda fila (URGENCIAS/HOSPITAL y ALTA/ALTA a CE comparten color).
+- [x] (v2.13.0) Distinguir por icono o forma los destinos de la segunda fila (URGENCIAS/HOSPITAL y ALTA/ALTA a CE comparten color).
 - [ ] Autohospedar fuentes (eliminar dependencia de Google Fonts y mejorar offline en primera visita).
 - [ ] Pruebas de componentes (p. ej. Vitest + Testing Library) para el bucle de `GameScreen`.
 - [ ] Modo práctica sin reloj.
@@ -305,6 +334,16 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-25 · 2.13.0 · Sprites de personas, un paciente a la vez y repaso final
+
+- **Sprites:** los pacientes eran emojis de objetos (32 de 195 con dos o tres emojis) y varios delataban el diagnóstico. Ahora son retratos SVG en tarjeta, fila y camas; Dr. Jaspers también. El emoji pasa al repaso.
+- **Carga cognitiva:** una tarjeta en vez de hasta 10 apiladas, botones fijos abajo, un solo canal de respuesta, notas clínicas fuera del tiempo de juego, presentación por guardia y sala con tope de 6.
+- **Diversión:** la racha paga +20, estrellas y récord por guardia, repetir aunque se apruebe, siguiente paciente inmediato si la sala está vacía, salir al menú desde la pausa.
+- **Balance** (simulador, 200 partidas): con 85 % de aciertos y 6 s por caso, la guardia 8 pasa de 0 % a 94 % de aprobación, y la 7 de 0 % a 95 %. Nuevas metas, llegadas de las guardias 6-8 y bono de rapidez (3 s → 5 s). Son jugadores artificiales, no datos reales.
+- **Errores corregidos en signos vitales:** «PaCO2 bajo» salía como «SpO₂ 2 %» en rojo, «Piel fría» como FR, «Sat 98% (falsa)» perdía «falsa»; «FC inestable», «FA con RVR» y «Fiebre central» salían como normales.
+- **Datos:** edad acorde al texto en 9 casos (nido vacío, «cumplí 40»…) y sexo en Catatonia. Ningún destino clínico cambió.
+- Probado en navegador a 390×844, 360×640 y 320×568: sin errores, sin recortes de botones y sin tarjetas con desplazamiento en las muestras jugadas. No se probó en teléfono físico ni con jugadores reales.
 
 ### 2026-12-12 · 2.12.2 · Psicosis paranoide (estable) vuelve a OBS
 
