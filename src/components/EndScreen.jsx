@@ -3,7 +3,8 @@ import { LEVELS } from '../data/levels';
 import { starsFor } from '../game/rules';
 
 export default function EndScreen({ best, onRestart }) {
-  const stars = LEVELS.reduce((n, l) => n + starsFor(best[l.id] ?? 0, l.goal), 0);
+  // Los récords solo se guardan con la precisión mínima cumplida.
+  const stars = LEVELS.reduce((n, l) => n + starsFor(best[l.id] ?? 0, l.goal, 1), 0);
 
   return (
     <main className="flex-1 flex flex-col items-center justify-center text-center px-6 gap-6 anim-rise">

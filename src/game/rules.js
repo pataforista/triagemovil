@@ -42,6 +42,7 @@ export const RULES = {
   comboBonus: 20,         // extra por cada acierto a partir de `comboThreshold` seguidos
   maxWaiting: 6,          // pacientes en sala, contando al que se atiende
   refillMs: 700,          // sala vacía: el siguiente llega en este tiempo (sin tiempos muertos)
+  minAccuracy: 0.5,       // fracción mínima de aciertos para aprobar (adivinar no basta)
   starShare: [1, 1.6, 2.4], // fracción de la meta que da 1, 2 y 3 estrellas
   bedSeconds: { OBS: 6, UCE: 12 },
   // Módulo B (pedir ayuda): solo da tiempo; no revela la respuesta.
@@ -91,8 +92,11 @@ export const grantsPity = (streak, given) => streak >= RULES.pityErrors && given
 /** Puntos extra por racha para el acierto número `streak` seguido. */
 export const comboBonus = (streak) => (streak >= RULES.comboThreshold ? RULES.comboBonus : 0);
 
-/** Estrellas de la guardia (0 a 3) según el puntaje y la meta. */
-export const starsFor = (score, goal) => RULES.starShare.filter((k) => score >= goal * k).length;
+/** Fracción de aciertos plenos; los casi aciertos no cuentan. Sin decisiones, 0. */
+export const accuracyOf = (hits, total) => (total > 0 ? hits / total : 0);
+
+/** Estrellas de la guardia (0 a 3). Sin la precisión mínima no hay ninguna; con una o más, se aprueba. */
+export const starsFor = (score, goal, accuracy) => (accuracy < RULES.minAccuracy ? [] : RULES.starShare).filter((k) => score >= goal * k).length;
 
 /** Coloca al paciente en la primera cama libre. Devuelve las camas nuevas o null si no hay lugar. */
 export function admitToBed(beds, patient, area) {

@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-25** · versión `2.13.1`
+Última actualización: **2026-12-25** · versión `2.14.0`
 
 ---
 
@@ -99,7 +99,7 @@ INTRO ──Iniciar──▶ GAME ──tiempo = 0──▶ REPORT ──Siguien
 ```
 
 - `App.jsx` guarda en `localStorage`: `triage_phase`, `triage_level_index`, `triage_last_score`,
-  `triage_best` (mejor puntaje por guardia). El detalle para el repaso no se guarda: se pierde al recargar.
+  `triage_best` (mejor puntaje por guardia, solo con la precisión mínima) y `triage_last_accuracy`. El detalle para el repaso no se guarda: se pierde al recargar.
   `audio.js` guarda `triage_muted` (`'1'` = silencio).
   Todo acceso va en `try/catch` (modo privado no rompe el juego). Valores inválidos vuelven a `INTRO` / nivel 0.
 - Reprobar **no** bloquea el avance: el jugador puede seguir o repetir la guardia.
@@ -132,7 +132,8 @@ Todas en `src/game/rules.js` → objeto `RULES`.
 | OBS llena | −5 y se rompe la racha |
 | UCE llena | −10 y se rompe la racha |
 | Racha | desde el 3.er acierto seguido, +20 por cada uno |
-| Estrellas | 1 = meta · 2 = 1.6 × meta · 3 = 2.4 × meta |
+| Aprobar | Llegar a la meta **y** acertar ≥ 50 % de los casos (`minAccuracy`). Los casi aciertos no cuentan como acierto |
+| Estrellas | 0 si no aprueba · 1 = meta · 2 = 1.6 × meta · 3 = 2.4 × meta |
 | Piedad | 3 errores seguidos → +15 s, máximo 2 veces por guardia (`pityMax`) |
 | Estancia en cama | OBS 6 s, UCE 12 s |
 | Módulo B (guardia 2+) | Botón «pedir ayuda»: pone reloj, llegadas y camas al 50 % durante 8 s. No toca al paciente ni da pistas; la puntuación no cambia. No se puede reactivar mientras dura. Empieza con 1 uso; +1 cada 5 casos atendidos (máx. 2) |
@@ -313,7 +314,6 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
-- [ ] Responder a ciegas y rápido aprueba las guardias 1 a 4 (recorrido 2.13.1: un toque cada 1.5 s, 23 % de aciertos en la 4). Decidir si el error debe costar más o si hace falta una precisión mínima.
 - [ ] Aplicar la revisión clínica cuando el revisor devuelva el Excel (195 casos, 15 temas prioritarios; generado desde 2.13.1).
 - [ ] Decisión del revisor sobre casos que no encajan limpio en la regla de decisión (auditoría 2.11.1): **URGENCIAS médicos** (Status epiléptico, Intoxicación por opioides, Psicotoxicosis por hongos; hoy se aceptan como estabilización básica); **ALTA con síntoma médico menor** (Cefalea tensional, Disfonía funcional, Fatiga visual); **REF_URG psiquiátricos** aprobados por inestabilidad médica (Sobredosis, Intento suicida, Capgras, Catatonía maligna).
 - [ ] Hacer que el espacio de camas presione de verdad (hoy casi no se llenan con juego perfecto); decidirlo con el tiempo real de decisión.
@@ -338,6 +338,12 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-25 · 2.14.0 · Mínimo de 50 % de aciertos para aprobar
+
+- Aprobar exige la meta de puntos y al menos la mitad de los casos acertados. Los casi aciertos siguen dando medio puntaje, pero no cuentan como acierto. Decisión del dueño.
+- Se avisa en la presentación, en el manual y, solo si ya hay puntos pero falta precisión, junto al marcador. El reporte dice qué faltó.
+- Sin la precisión mínima no hay estrellas, récord ni aviso de meta. El simulador incluye un jugador a ciegas.
 
 ### 2026-12-25 · 2.13.1 · La guardia siempre termina
 

@@ -1,7 +1,7 @@
 import { Jaspers } from './Avatar';
 import { LEVELS } from '../data/levels';
 import { DEST_INFO, LEVEL_TIPS } from '../data/destinations';
-import { label } from '../game/rules';
+import { RULES, label } from '../game/rules';
 
 /** Presentación antes de cada guardia: solo lo nuevo. El reloj no corre hasta tocar «Empezar». */
 export default function Briefing({ level, onStart }) {
@@ -17,7 +17,7 @@ export default function Briefing({ level, onStart }) {
           <div>
             <p className="eyebrow">{tag}</p>
             <h1 className="text-2xl font-black leading-tight">{title}</h1>
-            <p className="mono text-sm text-slate-300 mt-1">Meta ${level.goal} · {level.duration} s</p>
+            <p className="mono text-sm text-slate-300 mt-1">Meta ${level.goal} y {RULES.minAccuracy * 100} % de aciertos · {level.duration} s</p>
           </div>
         </header>
 

@@ -4,9 +4,10 @@ import GameScreen from './components/GameScreen';
 import ReportScreen from './components/ReportScreen';
 import EndScreen from './components/EndScreen';
 import { LEVELS } from './data/levels';
+import { RULES, accuracyOf } from './game/rules';
 
 // Progreso guardado en localStorage. Puede fallar (modo privado), por eso el try/catch.
-const KEYS = { phase: 'triage_phase', level: 'triage_level_index', score: 'triage_last_score', best: 'triage_best' };
+const KEYS = { phase: 'triage_phase', level: 'triage_level_index', score: 'triage_last_score', best: 'triage_best', accuracy: 'triage_last_accuracy' };
 const PHASES = ['INTRO', 'GAME', 'REPORT', 'END'];
 
 const load = (key, fallback) => {
@@ -41,6 +42,11 @@ export default function App() {
   });
   const [levelIndex, setLevelIndex] = useState(() => clampLevel(parseInt(load(KEYS.level, '0'), 10)));
   const [lastScore, setLastScore] = useState(() => parseInt(load(KEYS.score, '0'), 10) || 0);
+  // Partidas guardadas antes de la 2.14.0 no traen precisión: se respeta su resultado.
+  const [lastAccuracy, setLastAccuracy] = useState(() => {
+    const a = parseFloat(load(KEYS.accuracy, '1'));
+    return Number.isFinite(a) ? a : 1;
+  });
   const [best, setBest] = useState(loadBest);
   const [shift, setShift] = useState(null); // detalle de la última guardia (no se guarda)
 
@@ -49,12 +55,17 @@ export default function App() {
   useEffect(() => save(KEYS.level, levelIndex), [levelIndex]);
   useEffect(() => save(KEYS.score, lastScore), [lastScore]);
 
+  useEffect(() => save(KEYS.accuracy, lastAccuracy), [lastAccuracy]);
+
   const level = LEVELS[levelIndex];
 
   const finishLevel = ({ score, log, bestCombo }) => {
     const previous = best[level.id];
-    setShift({ log, bestCombo, record: previous !== undefined && score > previous });
-    if (previous === undefined || score > previous) setBest({ ...best, [level.id]: score });
+    const accuracy = accuracyOf(log.filter((c) => c.result === 'ok').length, log.length);
+    const valid = accuracy >= RULES.minAccuracy; // sin precisión mínima no hay récord
+    setShift({ log, bestCombo, record: valid && previous !== undefined && score > previous });
+    if (valid && (previous === undefined || score > previous)) setBest({ ...best, [level.id]: score });
+    setLastAccuracy(accuracy);
     setLastScore(score);
     setPhase('REPORT');
   };
@@ -92,6 +103,7 @@ export default function App() {
         <ReportScreen
           level={level}
           score={lastScore}
+          accuracy={lastAccuracy}
           shift={shift}
           isLast={levelIndex === LEVELS.length - 1}
           onNext={nextLevel}

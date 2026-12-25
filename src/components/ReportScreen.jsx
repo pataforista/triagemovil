@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Jaspers } from './Avatar';
 import { DEST_INFO } from '../data/destinations';
-import { label, starsFor } from '../game/rules';
+import { RULES, label, starsFor } from '../game/rules';
 import { mealEmoji } from '../data/levels';
 import { playFail, playStamp, playSuccess, playTick } from '../utils/audio';
 import { vibrateError, vibrateSuccess } from '../utils/haptics';
@@ -9,8 +9,12 @@ import { vibrateError, vibrateSuccess } from '../utils/haptics';
 const TICK_MS = 1100;
 const CONFETTI_COLORS = ['#2dd4bf', '#fbbf24', '#fb7185', '#38bdf8', '#a78bfa', '#f8fafc'];
 
-export default function ReportScreen({ level, score, shift, isLast, onNext, onRetry }) {
-  const success = score >= level.goal;
+export default function ReportScreen({ level, score, accuracy, shift, isLast, onNext, onRetry }) {
+  const stars = starsFor(score, level.goal, accuracy);
+  const success = stars > 0;
+  const enoughPoints = score >= level.goal;
+  const enoughHits = accuracy >= RULES.minAccuracy;
+  const minPct = RULES.minAccuracy * 100;
   const [shown, setShown] = useState(0);
   const [stamped, setStamped] = useState(false);
 
@@ -62,7 +66,6 @@ export default function ReportScreen({ level, score, shift, isLast, onNext, onRe
     };
   }, [score, success]);
 
-  const stars = starsFor(score, level.goal);
   const log = shift?.log ?? [];
   const missed = log.filter((c) => c.result !== 'ok');
   const [levelTag, levelTitle] = level.name.split(': ');
@@ -78,7 +81,7 @@ export default function ReportScreen({ level, score, shift, isLast, onNext, onRe
         <dl className="mono text-sm space-y-2 pb-4 border-b border-white/10">
           <div className="flex justify-between">
             <dt className="text-slate-400">Balance</dt>
-            <dd className={`font-bold ${success ? 'text-alta' : 'text-uce'}`}>${score < 0 ? score : shown}</dd>
+            <dd className={`font-bold ${enoughPoints ? 'text-alta' : 'text-uce'}`}>${score < 0 ? score : shown}</dd>
           </div>
           <div className="flex justify-between">
             <dt className="text-slate-400">Meta</dt>
@@ -87,7 +90,9 @@ export default function ReportScreen({ level, score, shift, isLast, onNext, onRe
           {log.length > 0 && (
             <div className="flex justify-between">
               <dt className="text-slate-400">Aciertos · racha</dt>
-              <dd className="font-bold">{log.length - missed.length}/{log.length} · x{shift.bestCombo}</dd>
+              <dd className="font-bold">
+                <span className={enoughHits ? 'text-alta' : 'text-uce'}>{log.length - missed.length}/{log.length} ({Math.floor(accuracy * 100)} %)</span> · x{shift.bestCombo}
+              </dd>
             </div>
           )}
         </dl>
@@ -117,7 +122,13 @@ export default function ReportScreen({ level, score, shift, isLast, onNext, onRe
                 <span className="text-5xl" aria-hidden="true">🍘</span>
               </div>
               <p className="font-extrabold text-lg text-slate-300">Galletas saladas</p>
-              <p className="text-sm text-slate-400 mt-2">No alcanzaste la meta. Toca cenar lo que quede en el comedor.</p>
+              <p className="text-sm text-slate-400 mt-2">
+                {enoughPoints
+                  ? `Juntaste los puntos, pero acertaste menos del ${minPct} % de los casos. Lee con calma: hay tiempo.`
+                  : enoughHits
+                    ? 'Acertaste lo suficiente, pero no alcanzaste la meta de puntos.'
+                    : `Faltaron puntos y aciertos (mínimo ${minPct} %).`}
+              </p>
             </>
           )}
         </div>

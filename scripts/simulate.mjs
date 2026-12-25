@@ -3,7 +3,7 @@
 // No es un jugador real: no modela fatiga, lectura ni el Módulo B.
 import { LEVELS } from '../src/data/levels.js';
 import { generatePatient, resetPatientHistory } from '../src/data/patients.js';
-import { BED_AREAS, RULES, admitToBed, comboBonus, evaluateDecision, grantsPity, tickBeds } from '../src/game/rules.js';
+import { BED_AREAS, RULES, accuracyOf, admitToBed, comboBonus, evaluateDecision, grantsPity, starsFor, tickBeds } from '../src/game/rules.js';
 
 const runs = Number(process.argv[process.argv.indexOf('--runs') + 1]) || 300;
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -15,6 +15,8 @@ function playLevel(level, accuracy, reactionSec) {
   let errorStreak = 0;
   let combo = 0;
   let pity = 0;
+  let hits = 0;
+  let total = 0;
   const beds = { OBS: Array(level.beds).fill(null), UCE: Array(level.uce).fill(null) };
   const queue = [];
   const spawn = (t) => {
@@ -48,6 +50,8 @@ function playLevel(level, accuracy, reactionSec) {
       const decision = Math.random() < accuracy ? correct : pick(wrongs);
       const r = evaluateDecision({ ...p, spawnTime: 0 }, decision, reactionSec * 1000);
       if (!r.partial) combo = r.correct ? combo + 1 : 0;
+      total++;
+      if (r.correct) hits++;
       let pts = r.points + (r.correct ? comboBonus(combo) : 0);
       if (r.correct || r.partial) errorStreak = r.correct ? 0 : errorStreak;
       else if (grantsPity(++errorStreak, pity)) { pity++; end += RULES.pitySeconds; errorStreak = 0; }
@@ -60,10 +64,11 @@ function playLevel(level, accuracy, reactionSec) {
       if (!queue.length) spawn(t + RULES.refillMs / 1000); // sala vacía: el siguiente llega enseguida
     }
   }
-  return score;
+  return { score, pass: starsFor(score, level.goal, accuracyOf(hits, total)) > 0 };
 }
 
 const profiles = [
+  { name: 'a ciegas (25 %, 1.5 s)', acc: 0.25, rt: 1.5 },
   { name: 'lento    (75 %, 8 s)', acc: 0.75, rt: 8 },
   { name: 'lector   (85 %, 6 s)', acc: 0.85, rt: 6 },
   { name: 'novato   (70 %, 4 s)', acc: 0.7, rt: 4 },
@@ -72,7 +77,7 @@ const profiles = [
   { name: 'experto  (95 %, 2 s)', acc: 0.95, rt: 2 },
 ];
 
-console.log(`Simulación: ${runs} partidas por celda. Celda = % que alcanza la meta (puntaje medio).\n`);
+console.log(`Simulación: ${runs} partidas por celda. Celda = % que aprueba, meta y precisión mínima (puntaje medio).\n`);
 console.log('Guardia  Meta   ' + profiles.map((p) => p.name.padEnd(26)).join(''));
 for (const level of LEVELS) {
   let line = `${String(level.id).padEnd(8)} ${('$' + level.goal).padEnd(6)} `;
@@ -81,8 +86,8 @@ for (const level of LEVELS) {
     let sum = 0;
     for (let i = 0; i < runs; i++) {
       const s = playLevel(level, p.acc, p.rt);
-      sum += s;
-      if (s >= level.goal) pass++;
+      sum += s.score;
+      if (s.pass) pass++;
     }
     line += `${Math.round((pass / runs) * 100)}% (${Math.round(sum / runs)})`.padEnd(26);
   }

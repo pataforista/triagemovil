@@ -7,7 +7,7 @@ import Supervisor from './Supervisor';
 import SoundToggle from './SoundToggle';
 import Ward from './Ward';
 import { generatePatient, resetPatientHistory } from '../data/patients';
-import { BED_AREAS, RULES, admitToBed, chargesAfter, comboBonus, evaluateDecision, grantsPity, label, tickBeds } from '../game/rules';
+import { BED_AREAS, RULES, accuracyOf, admitToBed, chargesAfter, comboBonus, evaluateDecision, grantsPity, label, starsFor, tickBeds } from '../game/rules';
 import {
   playArrival,
   playBlocked,
@@ -40,10 +40,11 @@ export default function GameScreen({ level, onFinish, onExit }) {
   const [paused, setPaused] = useState(false);
   const [reaction, setReaction] = useState({ id: 0, mood: 'START', speaks: true, msg: null, tone: 'info' });
   const [delta, setDelta] = useState(null); // { id, value } puntos flotantes
-  const [goalReached, setGoalReached] = useState(false);
+  const [celebrated, setCelebrated] = useState(false); // el aviso de meta suena una sola vez
   // Módulo B: usos disponibles, casos atendidos y segundos de tiempo lento que quedan.
   const hasHelp = level.id >= RULES.helpFromLevel;
   const [decided, setDecided] = useState(0);
+  const [hits, setHits] = useState(0);
   const [charges, setCharges] = useState(hasHelp ? 1 : 0);
   const [slowLeft, setSlowLeft] = useState(0);
   const slowRef = useRef(false);
@@ -217,13 +218,15 @@ export default function GameScreen({ level, onFinish, onExit }) {
     });
 
     const nd = decided + 1;
+    const nh = hits + (r.correct ? 1 : 0);
     setDecided(nd);
+    setHits(nh);
     if (hasHelp && chargesAfter(nd, charges) > charges) messages.push('+1 🆘');
     if (hasHelp) setCharges((c) => chargesAfter(nd, c));
 
     const newScore = score + points;
-    if (!goalReached && newScore >= level.goal) {
-      setGoalReached(true);
+    if (!celebrated && starsFor(newScore, level.goal, accuracyOf(nh, nd)) > 0) {
+      setCelebrated(true);
       vibrateSuccess();
       setTimeout(playGoal, 250);
       messages.unshift('¡Meta alcanzada! 🍽️');
@@ -255,6 +258,9 @@ export default function GameScreen({ level, onFinish, onExit }) {
 
   const full = BED_AREAS.filter((a) => beds[a].length > 0 && !beds[a].includes(null));
   const others = queue.filter((p) => p !== active);
+  const accuracy = accuracyOf(hits, decided);
+  const goalReached = starsFor(score, level.goal, accuracy) > 0;
+  const lowAccuracy = score >= level.goal && !goalReached; // tiene los puntos, le falta precisión
   const progress = Math.max(0, Math.min((score / level.goal) * 100, 100));
   const [levelTag, levelTitle] = level.name.split(': ');
 
@@ -297,6 +303,9 @@ export default function GameScreen({ level, onFinish, onExit }) {
               </span>
             )}
           </span>
+          {lowAccuracy && (
+            <span className="text-xs font-bold text-uce whitespace-nowrap">{Math.floor(accuracy * 100)} % aciertos</span>
+          )}
           {combo > 1 && (
             <span key={`combo-${combo}`} className="text-sm font-black text-orange-400 anim-pop">🔥x{combo}</span>
           )}
