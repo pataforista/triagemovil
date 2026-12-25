@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Jaspers } from './Avatar';
 
-// Dr. Jaspers, el adscrito sarcástico. Reacciona a cada decisión del jugador.
+// Dr. Jaspers, el adscrito sarcástico. Gesticula en cada decisión; solo habla en momentos clave.
 const QUOTES = {
   START: [
     '¿Ya terminaste tu café? Los pacientes no se curan solos.',
@@ -17,36 +18,22 @@ const QUOTES = {
   COMBO: ['Estás en racha. No te emociones.', 'Vaya, parece que sabes lo que haces.', 'Casi pareces un doctor de verdad.'],
 };
 
-const FACES = { START: '👨‍⚕️', GOOD: '👨‍⚕️', COMBO: '😎', BAD: '😡' };
-const TONE = { START: 'border-l-sky-400', GOOD: 'border-l-alta', COMBO: 'border-l-alta', BAD: 'border-l-uce' };
-
+const TONE = { ok: 'text-alta', bad: 'text-uce', info: 'text-sky-300' };
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-/** Se muestra en la cabecera (entre pausa y reloj): nunca sobre la tarjeta del paciente ni sobre sus botones.
+/** Franja única de retroalimentación: la cara de Jaspers, el resultado y, solo a veces, un comentario.
+ * Tiene alto fijo y vive fuera de la tarjeta: nada tapa al paciente ni mueve los botones.
  * El padre lo monta con `key` distinta en cada evento, así cada reacción reinicia el componente. */
-export default function Supervisor({ mood }) {
-  const [quote] = useState(() => pick(QUOTES[mood] ?? QUOTES.START));
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const t = setTimeout(() => setVisible(false), 3800);
-    return () => clearTimeout(t);
-  }, []);
-
-  if (!visible) return null;
+export default function Supervisor({ mood, speaks, msg, tone }) {
+  const [quote] = useState(() => (speaks ? pick(QUOTES[mood] ?? QUOTES.START) : null));
 
   return (
-    <div
-      className={`pointer-events-none absolute top-1.5 left-[4.25rem] right-[5.5rem] z-30 ${mood === 'BAD' ? 'anim-shake' : 'anim-rise'}`}
-      role="status"
-    >
-      <p className={`panel !bg-slate-950 border-l-4 ${TONE[mood]} rounded-xl px-2.5 py-1.5 text-xs leading-snug text-slate-200 flex items-center gap-2`}>
-        <span className="text-xl leading-none" aria-hidden="true">{FACES[mood]}</span>
-        <span>
-          <span className="font-black uppercase tracking-wider text-slate-400">Dr. Jaspers · </span>
-          {quote}
-        </span>
-      </p>
+    <div className={`flex items-center gap-2 h-14 ${mood === 'BAD' ? 'anim-shake' : ''}`} role="status">
+      <span key={mood} className="anim-pop shrink-0"><Jaspers mood={mood} className="w-12 h-12 block" /></span>
+      <div className="min-w-0 text-sm leading-tight">
+        {msg && <p className={`font-bold ${quote ? 'line-clamp-1' : 'line-clamp-2'} ${TONE[tone]}`}>{msg}</p>}
+        {quote && <p className="text-slate-300 line-clamp-2">«{quote}»</p>}
+      </div>
     </div>
   );
 }

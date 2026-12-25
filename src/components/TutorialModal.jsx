@@ -1,15 +1,8 @@
 import { useEffect } from 'react';
+import { DEST_INFO } from '../data/destinations';
 import { RULES, label } from '../game/rules';
 
-const AREAS = [
-  { key: 'ALTA', color: 'text-alta', desc: 'Leve o situacional, sin riesgo. Se va a casa.', ex: 'Ansiedad situacional, duelo no complicado, fobia específica.' },
-  { key: 'CE', color: 'text-alta', desc: 'Psiquiátrico sin riesgo que necesita seguimiento. Cita en consulta externa. (Desde la guardia 3.)', ex: 'Depresión leve, TDAH, insomnio crónico, TOC leve.' },
-  { key: 'OBS', color: 'text-obs', desc: 'Psiquiátrico con riesgo, o crisis aguda que espera valoración. Ocupa cama.', ex: 'Ideación suicida pasiva, autolesiones, intoxicación estable.' },
-  { key: 'UCE', color: 'text-uce', desc: 'Agitación o riesgo inminente: contención o medicación IV. Ocupa cama.', ex: 'Agitación violenta, plan suicida letal, delirium tremens.' },
-  { key: 'REF_URG', color: 'text-sky-300', desc: 'Problema médico no psiquiátrico y urgente: el servicio solo trata psiquiatría y agitación. (Desde la guardia 4.)', ex: 'Ictus, TEP, meningitis, sepsis, hemorragia subaracnoidea.' },
-  { key: 'REF_CE', color: 'text-sky-300', desc: 'Problema médico no psiquiátrico y no urgente: va a la consulta de otra especialidad. (Desde la guardia 4.)', ex: 'Hipotiroidismo leve, intestino irritable, vértigo postural.' },
-  { key: 'HOSPITAL', color: 'text-uce', desc: 'Tratamiento largo, con sujeción o TEC. No ocupa cama. (Desde la guardia 5.)', ex: 'Psicosis resistente, depresión grave.' },
-];
+const ORDER = ['ALTA', 'CE', 'OBS', 'UCE', 'REF_URG', 'HOSPITAL', 'REF_CE'];
 
 export default function TutorialModal({ onClose }) {
   useEffect(() => {
@@ -39,10 +32,13 @@ export default function TutorialModal({ onClose }) {
             va a <strong>consulta externa</strong>; con riesgo, a <strong>observación</strong>. Excepción: si basta una maniobra
             básica (glucosa, tiamina, naloxona, benzodiacepinas IV), se estabiliza en URGENCIAS.
           </p>
-          {AREAS.map((a) => (
-            <div key={a.key} className="rounded-xl border border-white/10 p-3">
-              <p><strong className={a.color}>{label(a.key)}</strong> <span className="text-slate-300">{a.desc}</span></p>
-              <p className="text-xs text-slate-400 mt-1">Ej.: {a.ex}</p>
+          {ORDER.map((d) => (
+            <div key={d} className="rounded-xl border border-white/10 p-3">
+              <p>
+                <span aria-hidden="true">{DEST_INFO[d].icon} </span>
+                <strong className={DEST_INFO[d].color}>{label(d)}</strong> <span className="text-slate-300">{DEST_INFO[d].desc}</span>
+              </p>
+              <p className="text-xs text-slate-400 mt-1">Ej.: {DEST_INFO[d].ex}</p>
             </div>
           ))}
         </section>
@@ -68,10 +64,14 @@ export default function TutorialModal({ onClose }) {
           <h3 className="eyebrow mb-2">4 · Puntuación</h3>
           <ul className="text-sm text-slate-300 space-y-1 list-disc list-inside">
             <li>Acierto: puntos del caso; +{RULES.speedBonus} si decides en menos de {RULES.speedBonusMs / 1000} s.</li>
-            <li>Error: −{RULES.wrongPenalty}. Mandar a casa a un paciente de URGENCIAS: −{RULES.undertriagePenalty}.</li>
+            <li>Racha: desde el acierto {RULES.comboThreshold} seguido, +{RULES.comboBonus} por cada uno.</li>
+            <li>Familia correcta, variante equivocada (p. ej. ALTA en vez de CE): mitad de puntos.</li>
+            <li>Error: −{RULES.wrongPenalty}. Referir sin necesidad: −{RULES.wrongReferralPenalty}. Mandar a casa a un paciente grave: −{RULES.undertriagePenalty}.</li>
             <li>Sin cama libre: −{RULES.fullObsPenalty} (OBS) o −{RULES.fullUcePenalty} (URGENCIAS).</li>
-            <li>{RULES.pityErrors} errores seguidos te regalan +{RULES.pitySeconds} s para respirar.</li>
-            <li>Si no llegas a la meta, cenas galletas saladas.</li>
+            <li>{RULES.pityErrors} errores seguidos te regalan +{RULES.pitySeconds} s para respirar (máximo {RULES.pityMax} por guardia).</li>
+            <li>Para aprobar: llegar a la meta y acertar al menos {RULES.minAccuracy * 100} % de los casos.</li>
+            <li>La meta da una estrella; {RULES.starShare[1]} veces la meta, dos; {RULES.starShare[2]} veces, tres.</li>
+            <li>Si repruebas, cenas galletas saladas.</li>
           </ul>
         </section>
 

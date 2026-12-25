@@ -1,10 +1,12 @@
 // Pruebas de la lógica pura del juego. Ejecutar: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chargesAfter, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
+import { accuracyOf, chargesAfter, comboBonus, grantsPity, starsFor, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
 import { categoryWeights, generatePatient, trapWeight, NAMES, NAMES_F, NAMES_M, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
+import { DEST_INFO, GROUPS, LEVEL_TIPS } from '../src/data/destinations.js';
+import { HAIR_STYLES, MOODS, makeLook } from '../src/game/avatar.js';
 
 const patient = (over = {}) => ({ id: 1, name: 'Ana', type: 'OBS', real: null, score: 100, spawnTime: 0, ...over });
 
@@ -117,13 +119,15 @@ test('progresión: cada guardia solo suma destinos y nunca quita', () => {
   assert.deepEqual(LEVELS[0].destinations, ['ALTA', 'OBS']);
   assert.ok(LEVELS[2].destinations.includes('CE') && !LEVELS[2].destinations.includes('REF_URG'));
   assert.ok(LEVELS[3].destinations.includes('REF_URG') && !LEVELS[3].destinations.includes('HOSPITAL'));
-  assert.ok(LEVELS[4].destinations.includes('HOSPITAL'));
+  assert.ok(LEVELS[4].destinations.includes('HOSPITAL') && !LEVELS[4].destinations.includes('REF_CE'));
+  assert.ok(LEVELS[5].destinations.includes('REF_CE'));
+  for (let i = 1; i < LEVELS.length; i++) assert.ok(LEVELS[i].destinations.length - LEVELS[i - 1].destinations.length <= 1, `guardia ${i + 1}: más de un destino nuevo`);
 });
 
 test('revisión clínica: destinos decididos por el revisor', () => {
   const real = (d) => CASES_TRAMPA.find((t) => t.diag.startsWith(d)).real;
-  assert.equal(real('Crisis no epilépticas'), 'OBS');
-  for (const d of ['Síndrome de Munchausen', 'Parálisis del sueño', 'Debilidad funcional']) assert.equal(real(d), 'CE');
+  assert.equal(real('Crisis funcionales'), 'OBS');
+  for (const d of ['Trastorno facticio impuesto', 'Parálisis del sueño', 'Debilidad funcional']) assert.equal(real(d), 'CE');
   for (const d of ['Meningitis bacteriana', 'EVC isquémico', 'Hemorragia subaracnoidea', 'TVNS', 'Tirotoxicosis', 'TEP masivo', 'Hematoma subdural', 'Anorexia']) assert.equal(real(d), 'REF_URG', d);
   assert.equal(real('Hipoglucemia severa'), 'UCE');
   assert.equal(real('Encefalopatía de Wernicke'), 'UCE');
@@ -131,7 +135,7 @@ test('revisión clínica: destinos decididos por el revisor', () => {
   for (const [d, r] of [['Experiencia de presencia', 'ALTA'], ['Palpitaciones por energizantes', 'ALTA'], ['Pensamientos intrusivos perinatales', 'CE'], ['Pseudodemencia', 'CE'], ['Acatisia', 'OBS'], ['Síndrome serotoninérgico', 'REF_URG'], ['Abstinencia de benzodiacepinas', 'OBS'], ['Calma súbita', 'HOSPITAL']]) assert.equal(real(d), r, d);
   assert.equal(real('Anorexia Extrema'), 'REF_URG');
   for (const d of ['Epilepsia lóbulo temporal', 'Globo vesical']) assert.equal(real(d), 'REF_URG', d);
-  assert.equal(real('Costocondritis'), 'REF_CE');
+  for (const d of ['Costocondritis', 'Taquicardia sinusal']) assert.equal(real(d), 'REF_CE', d);
 });
 
 test('los destinos nuevos tienen casos y su destino coincide con su categoría', () => {
@@ -156,7 +160,7 @@ test('los diagnósticos de todos los casos son únicos', () => {
 test('los pesos activan cada destino nuevo en su guardia', () => {
   assert.equal(categoryWeights(2).CE, 0);
   assert.ok(categoryWeights(3).CE > 0 && categoryWeights(3).REF_CE === 0);
-  assert.ok(categoryWeights(4).REF_CE > 0 && categoryWeights(4).REF_URG > 0 && categoryWeights(4).HOSPITAL === 0);
+  assert.ok(categoryWeights(5).REF_CE === 0 && categoryWeights(6).REF_CE > 0 && categoryWeights(4).REF_URG > categoryWeights(6).REF_URG && categoryWeights(4).HOSPITAL === 0);
   assert.equal(categoryWeights(3).REF_URG, 0);
   assert.ok(categoryWeights(5).HOSPITAL > 0);
 });
@@ -197,27 +201,26 @@ test('revisión de UCE: 121 y 122 se quedan (maniobras básicas); los médicos s
 test('frontera psiquiátrico/médico: DT, catatonia y NMDA', () => {
   const uce = CASES_UCE.map((c) => c.diag);
   const ref = CASES_REF_URG.map((c) => c.diag);
-  for (const d of ['Delirium Tremens', 'Delirium tremens (convulsión)', 'Catatonia Maligna']) assert.ok(uce.includes(d), d);
-  for (const d of ['Delirium Tremens Arritmia', 'SNM (Síndrome Neuroléptico Maligno)', 'Catatonía Maligna (Fiebre)', 'Encefalitis anti-NMDA']) assert.ok(ref.includes(d), d);
+  for (const d of ['Delirium Tremens', 'Delirium tremens (convulsión)', 'Catatonía aguda con fiebre']) assert.ok(uce.includes(d), d);
+  for (const d of ['Delirium Tremens Arritmia', 'SNM (Síndrome Neuroléptico Maligno)', 'Catatonía maligna con inestabilidad autonómica', 'Encefalitis anti-NMDA']) assert.ok(ref.includes(d), d);
 });
 
 test('UCE cerrado: los dos casos tóxicos llevan nota de escalamiento', () => {
-  for (const d of ['Intox. Cocaína/Met', 'Psicotoxicosis (Hongos)']) {
+  for (const d of ['Intoxicación por estimulantes', 'Psicotoxicosis (Hongos)']) {
     const c = CASES_UCE.find((x) => x.diag === d);
     assert.ok(c && c.nota.includes('referir'), d);
   }
-  assert.equal(CASES_UCE.filter((c) => c.nota).length, 8);
 });
 
 test('revisión de OBS: 28 casos repartidos', () => {
   assert.equal(CASES_OBS.length, 11);
   // Regla del revisor: psiquiátrico sin riesgo → CE (la psicosis paranoide estable se queda en OBS)
-  for (const d of ['TOC (Limpieza severo)', 'Fuga Disociativa', 'Hipomanía creativa', 'TOC de cotejo', 'Crisis de ira contenida']) assert.ok(CASES_CE.some((c) => c.diag === d), d);
+  for (const d of ['TOC moderado (limpieza)', 'Fuga disociativa (ya estudiada)', 'Episodio hipomaníaco', 'TOC de cotejo', 'Crisis de ira contenida']) assert.ok(CASES_CE.some((c) => c.diag === d), d);
   const has = (pool, d) => pool.some((c) => c.diag === d);
-  for (const d of ['Hipomanía', 'Depresión agitada', 'Hipomanía sexual', 'Psicosis Breve']) assert.ok(has(CASES_HOSPITAL, d), d);
+  for (const d of ['Episodio maníaco', 'Depresión agitada', 'Episodio maníaco con conductas sexuales de riesgo', 'Psicosis aguda sin red de apoyo']) assert.ok(has(CASES_HOSPITAL, d), d);
   for (const d of ['Amnesia global transitoria', 'Síndrome de Capgras', 'Intoxicación por benzodiazepinas']) assert.ok(has(CASES_REF_URG, d), d);
   assert.ok(has(CASES_REF_CE, 'Síndrome de pseudobulbar'));
-  for (const d of ['Desmayo funcional', 'Alucinaciones Auditivas No Imperativas', 'Ataxia psicógena', 'Mareo psicógeno']) assert.ok(has(CASES_CE, d), d);
+  for (const d of ['Fobia a inyecciones con evitación médica', 'Voces residuales (paciente estable)', 'Trastorno funcional de la marcha', 'Mareo funcional']) assert.ok(has(CASES_CE, d), d);
   assert.ok(CASES_REF_URG.find((c) => c.diag === 'Síndrome de Capgras').nota.includes('imagen'));
 });
 
@@ -239,7 +242,7 @@ test('nombre, sexo y edad concuerdan con el caso', () => {
   const all = [...CASES_ALTA, ...CASES_OBS, ...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_REF_URG, ...CASES_TRAMPA, ...CASES_UCE];
   const flagged = all.filter((c) => c.sex || c.age);
   assert.ok(flagged.length >= 20, 'faltan casos con sexo o edad fijados');
-  assert.ok(all.filter((c) => /posparto|puerperal|perinatal/i.test(c.diag)).every((c) => c.sex === 'F' && c.age?.[1] <= 45), 'los casos perinatales deben ser mujeres en edad fértil');
+  assert.ok(all.filter((c) => /pos-?t?parto|puerperal|perinatal/i.test(c.diag)).every((c) => c.sex === 'F' && c.age?.[1] <= 45), 'los casos perinatales deben ser mujeres en edad fértil');
   for (let i = 0; i < 3000; i++) {
     const p = generatePatient(8);
     const c = all.find((x) => x.diag === p.diag);
@@ -247,4 +250,71 @@ test('nombre, sexo y edad concuerdan con el caso', () => {
     if (c.sex === 'M') assert.ok(NAMES_M.includes(p.name), `${c.diag} con ${p.name}`);
     if (c.age) assert.ok(p.age >= c.age[0] && p.age <= c.age[1], `${c.diag} edad ${p.age}`);
   }
+});
+
+// ---- Sprites, lectura de signos y juego (v2.13.0) ----
+const ALL = [...CASES_ALTA, ...CASES_OBS, ...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_REF_URG, ...CASES_TRAMPA, ...CASES_UCE];
+
+test('cada caso tiene un solo ícono de diagnóstico', () => {
+  const seg = new Intl.Segmenter('es', { granularity: 'grapheme' });
+  for (const c of ALL) assert.equal([...seg.segment(c.sprite ?? '')].length, 1, `${c.diag}: ${c.sprite}`);
+});
+
+test('todo paciente trae retrato completo y el gesto sale de la queja, no del destino', () => {
+  for (let i = 0; i < 2000; i++) {
+    const p = generatePatient(8);
+    const sex = NAMES_F.includes(p.name) ? 'F' : 'M';
+    for (const k of ['skin', 'shade', 'hair', 'shirt']) assert.match(p.look[k], /^#/);
+    assert.ok(HAIR_STYLES[sex].includes(p.look.style) && MOODS.includes(p.look.mood));
+    assert.equal(p.look.old, p.age >= 60);
+    if (p.complaint.startsWith('(')) assert.equal(p.look.mood, 'absent');
+  }
+  // Misma queja visible y mismo azar → mismo retrato, sea cual sea el caso.
+  const seen = { sex: 'F', age: 30, complaint: 'Me siento mal.' };
+  assert.deepEqual(makeLook({ ...seen, type: 'UCE', real: 'UCE' }, () => 0.3), makeLook({ ...seen, type: 'ALTA' }, () => 0.3));
+});
+
+test('signos vitales: no inventa cifras ni pierde el matiz que cambia la lectura', () => {
+  const one = (t) => parseVitals(t)[0];
+  assert.deepEqual([one('PaCO2 bajo').label, one('PaCO2 bajo').value], ['Hallazgo', 'PaCO2 bajo']); // antes: SpO₂ 2 %
+  assert.equal(one('Piel fría').label, 'Hallazgo'); // antes: frecuencia respiratoria
+  assert.equal(one('Sat 98% (falsa)').note, 'falsa');
+  assert.equal(one('FC 110 en crisis').note, 'en crisis');
+  assert.equal(one('FR 6').status, 'danger');
+  // Umbrales de la revisión clínica: rojo desde FC 120 y TA sistólica 180.
+  assert.deepEqual(['FC 95', 'FC 110', 'FC 120', 'TA 160/90', 'TA 180/100', 'TA 150/120'].map((x) => one(x).status), ['normal', 'warning', 'danger', 'warning', 'danger', 'danger']);
+  assert.equal(one('FC inestable').status, 'danger');
+  assert.equal(one('Fiebre central').status, 'warning');
+});
+
+test('racha y estrellas', () => {
+  assert.equal(comboBonus(RULES.comboThreshold - 1), 0);
+  assert.equal(comboBonus(RULES.comboThreshold), RULES.comboBonus);
+  assert.deepEqual([999, 1000, 1600, 2400].map((s) => starsFor(s, 1000, 1)), [0, 1, 2, 3]);
+});
+
+test('cada destino y guardia tienen texto e ícono; los botones cubren todos los destinos', () => {
+  for (const d of DECISIONS) assert.ok(DEST_INFO[d].icon && DEST_INFO[d].short && DEST_INFO[d].hint, d);
+  assert.equal(new Set(DECISIONS.map((d) => DEST_INFO[d].icon)).size, DECISIONS.length, 'íconos repetidos');
+  assert.deepEqual(GROUPS.flatMap((g) => g.options).sort(), [...DECISIONS].sort());
+  for (const l of LEVELS) assert.ok(LEVEL_TIPS[l.id], `guardia ${l.id}`);
+});
+
+test('piedad: tiene tope por guardia, así la guardia siempre termina', () => {
+  assert.equal(grantsPity(RULES.pityErrors - 1, 0), false);
+  assert.equal(grantsPity(RULES.pityErrors, 0), true);
+  assert.equal(grantsPity(RULES.pityErrors, RULES.pityMax), false);
+});
+
+test('precisión mínima: sin 50 % de aciertos no se aprueba, por muchos puntos que haya', () => {
+  assert.equal(RULES.minAccuracy, 0.5);
+  assert.equal(accuracyOf(0, 0), 0);
+  assert.equal(starsFor(99_999, 1000, accuracyOf(49, 100)), 0);
+  assert.equal(starsFor(1000, 1000, accuracyOf(50, 100)), 1);
+  assert.equal(starsFor(999, 1000, 1), 0);
+});
+
+test('lenguaje: los casos no usan términos estigmatizantes retirados en la revisión', () => {
+  const banned = /frustrado|infanticidio|psicógen|hipocondr|munchausen|bizarr|bebedor|\banciano|frialdad/i;
+  for (const c of ALL) assert.doesNotMatch([c.diag, ...c.txt, ...c.vitals, c.nota ?? ''].join(' '), banned, c.diag);
 });

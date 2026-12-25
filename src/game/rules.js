@@ -27,7 +27,7 @@ const HOME = ['ALTA', 'CE'];
 export const BED_AREAS = ['OBS', 'UCE'];
 
 export const RULES = {
-  speedBonusMs: 3000,     // triage en menos de 3 s
+  speedBonusMs: 5000,     // decidir en menos de 5 s desde que el paciente está enfrente (da tiempo a leer)
   speedBonus: 10,
   wrongPenalty: 10,       // decisión incorrecta
   wrongReferralPenalty: 15, // REFERIR equivocado (evita usarlo para salir del paso)
@@ -37,7 +37,13 @@ export const RULES = {
   fullUcePenalty: 10,
   pityErrors: 3,          // errores seguidos que regalan tiempo
   pitySeconds: 15,
+  pityMax: 2,             // regalos por guardia (sin tope, fallar rápido la volvía infinita)
   comboThreshold: 3,
+  comboBonus: 20,         // extra por cada acierto a partir de `comboThreshold` seguidos
+  maxWaiting: 6,          // pacientes en sala, contando al que se atiende
+  refillMs: 700,          // sala vacía: el siguiente llega en este tiempo (sin tiempos muertos)
+  minAccuracy: 0.5,       // fracción mínima de aciertos para aprobar (adivinar no basta)
+  starShare: [1, 1.6, 2.4], // fracción de la meta que da 1, 2 y 3 estrellas
   bedSeconds: { OBS: 6, UCE: 12 },
   // Módulo B (pedir ayuda): solo da tiempo; no revela la respuesta.
   helpFromLevel: 2,       // primera guardia con Módulo B
@@ -80,13 +86,25 @@ export function evaluateDecision(patient, decision, now = Date.now()) {
   };
 }
 
+/** ¿Toca regalar tiempo? `streak` = errores seguidos; `given` = regalos ya dados en la guardia. */
+export const grantsPity = (streak, given) => streak >= RULES.pityErrors && given < RULES.pityMax;
+
+/** Puntos extra por racha para el acierto número `streak` seguido. */
+export const comboBonus = (streak) => (streak >= RULES.comboThreshold ? RULES.comboBonus : 0);
+
+/** Fracción de aciertos plenos; los casi aciertos no cuentan. Sin decisiones, 0. */
+export const accuracyOf = (hits, total) => (total > 0 ? hits / total : 0);
+
+/** Estrellas de la guardia (0 a 3). Sin la precisión mínima no hay ninguna; con una o más, se aprueba. */
+export const starsFor = (score, goal, accuracy) => (accuracy < RULES.minAccuracy ? [] : RULES.starShare).filter((k) => score >= goal * k).length;
+
 /** Coloca al paciente en la primera cama libre. Devuelve las camas nuevas o null si no hay lugar. */
 export function admitToBed(beds, patient, area) {
   const idx = beds.indexOf(null);
   if (idx === -1) return null;
   const seconds = RULES.bedSeconds[area];
   const next = [...beds];
-  next[idx] = { id: patient.id, initial: patient.name.charAt(0), timeLeft: seconds, maxTime: seconds };
+  next[idx] = { id: patient.id, name: patient.name, look: patient.look, timeLeft: seconds, maxTime: seconds };
   return next;
 }
 
