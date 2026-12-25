@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-25** · versión `2.15.0`
+Última actualización: **2026-12-25** · versión `2.16.0`
 
 ---
 
@@ -160,17 +160,17 @@ mezcla.
 | 2 | 95 s | 3.8 s | 3 | 2 | $800 | 40 / 30 / 30 / 0 |
 | 3 | 115 s | 3.4 s | 3 | 2 | $1100 | 38 / 28 / 28 / 5 |
 | 4 | 130 s | 3 s | 4 | 3 | $1500 | 36 / 27 / 27 / 10 |
-| 5 | 145 s | 2.5 s | 4 | 4 | $1900 | 34 / 26 / 26 / 15 |
-| 6 | 160 s | 2.4 s | 5 | 5 | $2500 | 32 / 24 / 24 / 20 |
-| 7 | 180 s | 2.2 s | 5 | 6 | $3000 | 30 / 22 / 22 / 25 |
-| 8 | 220 s | 2 s | 6 | 8 | $3900 | 28 / 21 / 21 / 30 |
+| 5 | 145 s | 4 s | 4 | 4 | $1900 | 34 / 26 / 26 / 15 |
+| 6 | 160 s | 3.8 s | 5 | 5 | $2500 | 32 / 24 / 24 / 20 |
+| 7 | 180 s | 3.6 s | 5 | 6 | $3000 | 30 / 22 / 22 / 25 |
+| 8 | 220 s | 3.4 s | 6 | 8 | $3900 | 28 / 21 / 21 / 30 |
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
 Inventario actual de casos (195): ALTA 47 · OBS 11 · UCE 16 · CE 42 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 5, OBS 5, UCE 2, HOSPITAL 1, REF_CE 2, REF_URG 20).
-El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
+El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_URG 10 % en la 4 y la 5 y 3 % desde la 6, HOSPITAL 10 % desde la 5, REF_CE 7 % desde la 6** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
 
-Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
+Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR A URGENCIAS · 5 + HOSPITAL · 6-8 + REFERIR A CE. **Regla: un destino nuevo por guardia, como máximo.**
 
 ### Agregar un caso
 Campo opcional `nota`: texto del repaso al final de la guardia, para fallos y casi aciertos (criterio de escalamiento); úsalo cuando el destino depende de un dato que cambia la decisión.
@@ -336,6 +336,14 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-25 · 2.16.0 · Menos carga: un destino por guardia y fila más tranquila
+
+- REFERIR A CE pasa de la guardia 4 a la 6: cada guardia estrena un destino como máximo (prueba nueva).
+- En las guardias 4 y 5, REF_URG toma la parte de REF_CE (10 %), para que el botón nuevo se practique.
+- Llegadas de las guardias 5 a 8: 2.5 / 2.4 / 2.2 / 2 s → 4 / 3.8 / 3.6 / 3.4 s. La guardia 4 sigue en 3 s y queda como la de llegadas más rápidas.
+- Las metas no cambian. Consejos de las guardias 5 y 6 y orden del manual actualizados.
+- Pantallas de hasta 660 px de alto: camas más bajas, para que la tarjeta quepa sin deslizar cuando hay dos filas (guardias 6 a 8).
 
 ### 2026-12-25 · 2.15.0 · Revisión clínica aplicada
 

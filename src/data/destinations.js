@@ -7,7 +7,7 @@ export const DEST_INFO = {
   OBS: { icon: '👁️', color: 'text-obs', short: 'Observación', hint: 'Psiquiátrico con riesgo o en crisis. Ocupa cama.', desc: 'Psiquiátrico con riesgo, o crisis aguda que espera valoración. Ocupa cama.', ex: 'Ideación suicida pasiva, autolesiones, intoxicación estable.' },
   UCE: { icon: '💉', color: 'text-uce', short: 'Urgencias: IV', hint: 'Agitación o riesgo inminente: calmar con la palabra y, si no basta, medicación IV. Ocupa cama.', desc: 'Agitación o riesgo inminente: calmar con la palabra y, si no basta, medicación IV. Ocupa cama.', ex: 'Agitación violenta, plan suicida con acceso a un arma, delirium tremens.' },
   REF_URG: { icon: '🚑', color: 'text-sky-300', short: 'A otras urgencias', hint: 'Problema médico (no psiquiátrico) urgente.', desc: 'Problema médico no psiquiátrico y urgente: el servicio solo trata psiquiatría y agitación. (Desde la guardia 4.)', ex: 'Ictus, TEP, meningitis, sepsis, hemorragia subaracnoidea.' },
-  REF_CE: { icon: '📋', color: 'text-sky-300', short: 'A otra consulta', hint: 'Problema médico (no psiquiátrico) sin prisa.', desc: 'Problema médico no psiquiátrico y no urgente: va a la consulta de otra especialidad. (Desde la guardia 4.)', ex: 'Hipotiroidismo leve, intestino irritable, vértigo postural.' },
+  REF_CE: { icon: '📋', color: 'text-sky-300', short: 'A otra consulta', hint: 'Problema médico (no psiquiátrico) sin prisa.', desc: 'Problema médico no psiquiátrico y no urgente: va a la consulta de otra especialidad. (Desde la guardia 6.)', ex: 'Hipotiroidismo leve, intestino irritable, vértigo postural.' },
   HOSPITAL: { icon: '🏥', color: 'text-uce', short: 'Hospitalizar', hint: 'Psiquiátrico grave que necesita ingreso largo. No ocupa cama.', desc: 'Psiquiátrico grave que necesita ingreso y tratamiento largo (p. ej. TEC). No ocupa cama. (Desde la guardia 5.)', ex: 'Primer episodio psicótico, manía, depresión con plan suicida.' },
 };
 
@@ -25,8 +25,8 @@ export const LEVEL_TIPS = {
   2: `¿Muy rápido? El botón 🆘 (Módulo B) hace más lento el tiempo durante ${RULES.helpSlowSeconds} s.`,
   3: 'Aparecen las primeras trampas: antes de decidir, mira lo que está en rojo.',
   4: 'Pregúntate primero: ¿es psiquiátrico o es médico? Lo médico se refiere.',
-  5: 'Ya tienes todos los destinos. Si aciertas la familia pero no la variante, ganas la mitad.',
-  6: 'Nada nuevo que aprender: más pacientes y más trampas.',
+  5: 'URGENCIAS ahora tiene dos opciones. Si aciertas la familia pero no la variante, ganas la mitad.',
+  6: 'Último destino nuevo: lo médico sin prisa también se refiere, pero a consulta.',
   7: 'Mismas reglas, más trampas. Cuida la racha: cada acierto seguido paga extra.',
   8: 'Última guardia. Todo lo que ya sabes, durante más tiempo.',
 };

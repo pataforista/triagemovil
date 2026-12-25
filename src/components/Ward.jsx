@@ -18,10 +18,10 @@ export default function Ward({ area, beds }) {
       </p>
       <div className="flex flex-wrap gap-1 [@media(max-height:600px)]:hidden">
         {beds.map((b, i) => (
-          <div key={i} className={`relative w-9 h-8 rounded-lg border flex items-end justify-center overflow-hidden ${b ? t.fill : 'border-dashed border-white/15'}`}>
+          <div key={i} className={`relative w-9 h-8 [@media(max-height:660px)]:h-6 rounded-lg border flex items-end justify-center overflow-hidden ${b ? t.fill : 'border-dashed border-white/15'}`}>
             {b ? (
               <>
-                <span key={b.id} className="anim-pop"><Avatar look={b.look} className="w-7 h-7 block" /></span>
+                <span key={b.id} className="anim-pop"><Avatar look={b.look} className="w-7 h-7 [@media(max-height:660px)]:w-6 [@media(max-height:660px)]:h-6 block" /></span>
                 <span
                   className={`absolute bottom-0 left-0 h-1 ${t.bar} transition-[width] duration-1000 ease-linear`}
                   style={{ width: `${(b.timeLeft / b.maxTime) * 100}%` }}

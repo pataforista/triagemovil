@@ -119,7 +119,9 @@ test('progresión: cada guardia solo suma destinos y nunca quita', () => {
   assert.deepEqual(LEVELS[0].destinations, ['ALTA', 'OBS']);
   assert.ok(LEVELS[2].destinations.includes('CE') && !LEVELS[2].destinations.includes('REF_URG'));
   assert.ok(LEVELS[3].destinations.includes('REF_URG') && !LEVELS[3].destinations.includes('HOSPITAL'));
-  assert.ok(LEVELS[4].destinations.includes('HOSPITAL'));
+  assert.ok(LEVELS[4].destinations.includes('HOSPITAL') && !LEVELS[4].destinations.includes('REF_CE'));
+  assert.ok(LEVELS[5].destinations.includes('REF_CE'));
+  for (let i = 1; i < LEVELS.length; i++) assert.ok(LEVELS[i].destinations.length - LEVELS[i - 1].destinations.length <= 1, `guardia ${i + 1}: más de un destino nuevo`);
 });
 
 test('revisión clínica: destinos decididos por el revisor', () => {
@@ -158,7 +160,7 @@ test('los diagnósticos de todos los casos son únicos', () => {
 test('los pesos activan cada destino nuevo en su guardia', () => {
   assert.equal(categoryWeights(2).CE, 0);
   assert.ok(categoryWeights(3).CE > 0 && categoryWeights(3).REF_CE === 0);
-  assert.ok(categoryWeights(4).REF_CE > 0 && categoryWeights(4).REF_URG > 0 && categoryWeights(4).HOSPITAL === 0);
+  assert.ok(categoryWeights(5).REF_CE === 0 && categoryWeights(6).REF_CE > 0 && categoryWeights(4).REF_URG > categoryWeights(6).REF_URG && categoryWeights(4).HOSPITAL === 0);
   assert.equal(categoryWeights(3).REF_URG, 0);
   assert.ok(categoryWeights(5).HOSPITAL > 0);
 });

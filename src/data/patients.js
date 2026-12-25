@@ -283,7 +283,7 @@ const POOLS = { ALTA: CASES_ALTA, OBS: CASES_OBS, UCE: CASES_UCE, TRAP: CASES_TR
 export const TRAP_REF_URG_WEIGHT = 0.5;
 export const trapWeight = (c) => (c.real === 'REF_URG' ? TRAP_REF_URG_WEIGHT : 1);
 
-const NEW_SHARE = { CE: [3, 0.1], REF_CE: [4, 0.07], REF_URG: [4, 0.03], HOSPITAL: [5, 0.1] };
+const NEW_SHARE = { CE: [3, 0.1], REF_CE: [6, 0.07], REF_URG: [4, 0.03], HOSPITAL: [5, 0.1] };
 
 /** Probabilidad de cada categoría según el nivel (suman 1). */
 export function categoryWeights(levelId) {
@@ -292,7 +292,9 @@ export function categoryWeights(levelId) {
   const trap = levelId >= 3 ? Math.min(0.05 * (levelId - 2), 0.3) : 0;
   const rest = 1 - trap;
   const share = (cat) => (levelId >= NEW_SHARE[cat][0] ? NEW_SHARE[cat][1] : 0);
-  const [ce, refCe, refUrg, hosp] = [share('CE'), share('REF_CE'), share('REF_URG'), share('HOSPITAL')];
+  const [ce, refCe, hosp] = [share('CE'), share('REF_CE'), share('HOSPITAL')];
+  // Mientras REF_CE no se desbloquea, REF_URG toma su parte: el botón nuevo se practica desde el principio.
+  const refUrg = share('REF_URG') && share('REF_URG') + (refCe ? 0 : NEW_SHARE.REF_CE[1]);
   const classic = rest * (1 - ce - refCe - refUrg - hosp);
   return {
     ALTA: classic * 0.4, OBS: classic * 0.3, UCE: classic * 0.3, TRAP: trap,

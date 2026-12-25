@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { DEST_INFO } from '../data/destinations';
 import { RULES, label } from '../game/rules';
 
-const ORDER = ['ALTA', 'CE', 'OBS', 'UCE', 'REF_URG', 'REF_CE', 'HOSPITAL'];
+const ORDER = ['ALTA', 'CE', 'OBS', 'UCE', 'REF_URG', 'HOSPITAL', 'REF_CE'];
 
 export default function TutorialModal({ onClose }) {
   useEffect(() => {
