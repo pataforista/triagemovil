@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-25** · versión `2.13.0`
+Última actualización: **2026-12-25** · versión `2.13.1`
 
 ---
 
@@ -133,7 +133,7 @@ Todas en `src/game/rules.js` → objeto `RULES`.
 | UCE llena | −10 y se rompe la racha |
 | Racha | desde el 3.er acierto seguido, +20 por cada uno |
 | Estrellas | 1 = meta · 2 = 1.6 × meta · 3 = 2.4 × meta |
-| Piedad | 3 errores seguidos → +15 s |
+| Piedad | 3 errores seguidos → +15 s, máximo 2 veces por guardia (`pityMax`) |
 | Estancia en cama | OBS 6 s, UCE 12 s |
 | Módulo B (guardia 2+) | Botón «pedir ayuda»: pone reloj, llegadas y camas al 50 % durante 8 s. No toca al paciente ni da pistas; la puntuación no cambia. No se puede reactivar mientras dura. Empieza con 1 uso; +1 cada 5 casos atendidos (máx. 2) |
 | Casi acierto (v3.0) | Misma familia, otra variante (ALTA↔CE, UCE↔HOSPITAL, REF_URG↔REF_CE): 50 % de los puntos del caso, sin castigo y sin romper la racha |
@@ -313,6 +313,8 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
+- [ ] Responder a ciegas y rápido aprueba las guardias 1 a 4 (recorrido 2.13.1: un toque cada 1.5 s, 23 % de aciertos en la 4). Decidir si el error debe costar más o si hace falta una precisión mínima.
+- [ ] Aplicar la revisión clínica cuando el revisor devuelva el Excel (195 casos, 15 temas prioritarios; generado desde 2.13.1).
 - [ ] Decisión del revisor sobre casos que no encajan limpio en la regla de decisión (auditoría 2.11.1): **URGENCIAS médicos** (Status epiléptico, Intoxicación por opioides, Psicotoxicosis por hongos; hoy se aceptan como estabilización básica); **ALTA con síntoma médico menor** (Cefalea tensional, Disfonía funcional, Fatiga visual); **REF_URG psiquiátricos** aprobados por inestabilidad médica (Sobredosis, Intento suicida, Capgras, Catatonía maligna).
 - [ ] Hacer que el espacio de camas presione de verdad (hoy casi no se llenan con juego perfecto); decidirlo con el tiempo real de decisión.
 - [ ] Decisión del revisor sobre pistas que engañan o no distinguen (revisión 2.13.0): **Anorexia (Alarma)** dice «Criterios de ingreso UCE» y se refiere; **Hipomanía** (HOSPITAL) e **Hipomanía creativa** (CE) comparten 3 días sin dormir, FC 100-105 y verborrea; **Taquicardia sinusal inapropiada** va a REFERIR a urgencias sin dato de urgencia (FC 110, EKG sinusal).
@@ -336,6 +338,11 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-25 · 2.13.1 · La guardia siempre termina
+
+- La piedad (+15 s cada 3 errores seguidos) no tenía tope: fallando rápido, el reloj subía y la guardia no acababa. Ahora se regala como máximo 2 veces.
+- Recorridas en navegador las 8 guardias seguidas, de la portada a la graduación, con decisiones a ciegas.
 
 ### 2026-12-25 · documentación · Lista de sprites pendientes
 

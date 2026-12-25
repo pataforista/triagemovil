@@ -1,7 +1,7 @@
 // Pruebas de la lógica pura del juego. Ejecutar: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chargesAfter, comboBonus, starsFor, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
+import { chargesAfter, comboBonus, grantsPity, starsFor, BED_AREAS, DECISIONS, FAMILY, LABELS, RULES, admitToBed, correctDestination, evaluateDecision, tickBeds } from '../src/game/rules.js';
 import { categoryWeights, generatePatient, trapWeight, NAMES, NAMES_F, NAMES_M, CASES_TRAMPA, CASES_CE, CASES_HOSPITAL, CASES_REF_CE, CASES_REF_URG, CASES_UCE, CASES_ALTA, CASES_OBS } from '../src/data/patients.js';
 import { parseVitals } from '../src/game/vitals.js';
 import { LEVELS } from '../src/data/levels.js';
@@ -295,4 +295,10 @@ test('cada destino y guardia tienen texto e ícono; los botones cubren todos los
   assert.equal(new Set(DECISIONS.map((d) => DEST_INFO[d].icon)).size, DECISIONS.length, 'íconos repetidos');
   assert.deepEqual(GROUPS.flatMap((g) => g.options).sort(), [...DECISIONS].sort());
   for (const l of LEVELS) assert.ok(LEVEL_TIPS[l.id], `guardia ${l.id}`);
+});
+
+test('piedad: tiene tope por guardia, así la guardia siempre termina', () => {
+  assert.equal(grantsPity(RULES.pityErrors - 1, 0), false);
+  assert.equal(grantsPity(RULES.pityErrors, 0), true);
+  assert.equal(grantsPity(RULES.pityErrors, RULES.pityMax), false);
 });

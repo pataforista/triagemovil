@@ -7,7 +7,7 @@ import Supervisor from './Supervisor';
 import SoundToggle from './SoundToggle';
 import Ward from './Ward';
 import { generatePatient, resetPatientHistory } from '../data/patients';
-import { BED_AREAS, RULES, admitToBed, chargesAfter, comboBonus, evaluateDecision, label, tickBeds } from '../game/rules';
+import { BED_AREAS, RULES, admitToBed, chargesAfter, comboBonus, evaluateDecision, grantsPity, label, tickBeds } from '../game/rules';
 import {
   playArrival,
   playBlocked,
@@ -64,6 +64,7 @@ export default function GameScreen({ level, onFinish, onExit }) {
   }, [activeKey]);
   const log = useRef([]); // decisiones de la guardia, para el repaso del reporte
   const bestCombo = useRef(0);
+  const pityGiven = useRef(0); // regalos de tiempo ya dados
   const queueSize = useRef(queue.length);
   useEffect(() => {
     queueSize.current = queue.length;
@@ -186,7 +187,8 @@ export default function GameScreen({ level, onFinish, onExit }) {
       mood = 'BAD';
       speaks = r.undertriage;
       const streak = errorStreak + 1;
-      if (streak >= RULES.pityErrors) {
+      if (grantsPity(streak, pityGiven.current)) {
+        pityGiven.current += 1;
         setTimeLeft((t) => t + RULES.pitySeconds);
         setTimeout(playBreath, 350);
         messages.push(`+${RULES.pitySeconds} s para respirar`);

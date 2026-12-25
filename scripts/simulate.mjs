@@ -3,7 +3,7 @@
 // No es un jugador real: no modela fatiga, lectura ni el Módulo B.
 import { LEVELS } from '../src/data/levels.js';
 import { generatePatient, resetPatientHistory } from '../src/data/patients.js';
-import { BED_AREAS, RULES, admitToBed, comboBonus, evaluateDecision, tickBeds } from '../src/game/rules.js';
+import { BED_AREAS, RULES, admitToBed, comboBonus, evaluateDecision, grantsPity, tickBeds } from '../src/game/rules.js';
 
 const runs = Number(process.argv[process.argv.indexOf('--runs') + 1]) || 300;
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -14,6 +14,7 @@ function playLevel(level, accuracy, reactionSec) {
   let score = 0;
   let errorStreak = 0;
   let combo = 0;
+  let pity = 0;
   const beds = { OBS: Array(level.beds).fill(null), UCE: Array(level.uce).fill(null) };
   const queue = [];
   const spawn = (t) => {
@@ -49,7 +50,7 @@ function playLevel(level, accuracy, reactionSec) {
       if (!r.partial) combo = r.correct ? combo + 1 : 0;
       let pts = r.points + (r.correct ? comboBonus(combo) : 0);
       if (r.correct || r.partial) errorStreak = r.correct ? 0 : errorStreak;
-      else if (++errorStreak >= RULES.pityErrors) { end += RULES.pitySeconds; errorStreak = 0; }
+      else if (grantsPity(++errorStreak, pity)) { pity++; end += RULES.pitySeconds; errorStreak = 0; }
       if (BED_AREAS.includes(decision)) {
         const next = admitToBed(beds[decision], { id: p.id, name: 'X' }, decision);
         if (next) beds[decision] = next;

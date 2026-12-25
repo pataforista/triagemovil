@@ -68,7 +68,7 @@ export default function TutorialModal({ onClose }) {
             <li>Familia correcta, variante equivocada (p. ej. ALTA en vez de CE): mitad de puntos.</li>
             <li>Error: −{RULES.wrongPenalty}. Referir sin necesidad: −{RULES.wrongReferralPenalty}. Mandar a casa a un paciente grave: −{RULES.undertriagePenalty}.</li>
             <li>Sin cama libre: −{RULES.fullObsPenalty} (OBS) o −{RULES.fullUcePenalty} (URGENCIAS).</li>
-            <li>{RULES.pityErrors} errores seguidos te regalan +{RULES.pitySeconds} s para respirar.</li>
+            <li>{RULES.pityErrors} errores seguidos te regalan +{RULES.pitySeconds} s para respirar (máximo {RULES.pityMax} por guardia).</li>
             <li>La meta da una estrella; {RULES.starShare[1]} veces la meta, dos; {RULES.starShare[2]} veces, tres.</li>
             <li>Si no llegas a la meta, cenas galletas saladas.</li>
           </ul>

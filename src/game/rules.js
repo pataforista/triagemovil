@@ -37,6 +37,7 @@ export const RULES = {
   fullUcePenalty: 10,
   pityErrors: 3,          // errores seguidos que regalan tiempo
   pitySeconds: 15,
+  pityMax: 2,             // regalos por guardia (sin tope, fallar rápido la volvía infinita)
   comboThreshold: 3,
   comboBonus: 20,         // extra por cada acierto a partir de `comboThreshold` seguidos
   maxWaiting: 6,          // pacientes en sala, contando al que se atiende
@@ -83,6 +84,9 @@ export function evaluateDecision(patient, decision, now = Date.now()) {
     undertriage,
   };
 }
+
+/** ¿Toca regalar tiempo? `streak` = errores seguidos; `given` = regalos ya dados en la guardia. */
+export const grantsPity = (streak, given) => streak >= RULES.pityErrors && given < RULES.pityMax;
 
 /** Puntos extra por racha para el acierto número `streak` seguido. */
 export const comboBonus = (streak) => (streak >= RULES.comboThreshold ? RULES.comboBonus : 0);
