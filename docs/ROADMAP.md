@@ -82,6 +82,7 @@ tests/rules.test.js          Pruebas de rules.js, vitals.js y el generador
 scripts/check-roadmap.mjs    Verificador de este documento (CI + hook)
 scripts/simulate.mjs         Simulador de guardias (balance de metas)
 docs/DISENO_V3_DESTINOS.md   Propuesta v3.0 (no implementada): destinos nuevos y Módulo B
+docs/PENDIENTES_SPRITES.md   Lista de sprites por dibujar, por etapas
 docs/REVISION_CLINICA.md     Registro de decisiones del revisor, por bloques
 ```
 
@@ -319,6 +320,7 @@ Prioridad alta
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
 Prioridad media
+- [ ] Sprites propios para todo lo que sigue siendo emoji: lista por etapas en `docs/PENDIENTES_SPRITES.md`.
 - [x] Visto bueno clínico a las 8 trampas nuevas (v2.10.1; 6 sin cambios y 2 resueltas con literatura).
 - [ ] Control de volumen (además de silencio) y vibración desactivable.
 - [x] Récord por guardia y repaso final de los casos fallados (v2.13.0).
@@ -334,6 +336,10 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-25 · documentación · Lista de sprites pendientes
+
+- Nuevo `docs/PENDIENTES_SPRITES.md`: inventario de 201 dibujos en cuatro etapas, con reglas de estilo. Sin cambios en la app.
 
 ### 2026-12-25 · 2.13.0 · Sprites de personas, un paciente a la vez y repaso final
 
