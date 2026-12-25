@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-25** · versión `2.16.0`
+Última actualización: **2026-12-25** · versión `2.16.1`
 
 ---
 
@@ -159,7 +159,7 @@ mezcla.
 | 1 | 75 s | 4.2 s | 3 | 0 | $400 | 60 / 40 / 0 / 0 |
 | 2 | 95 s | 3.8 s | 3 | 2 | $800 | 40 / 30 / 30 / 0 |
 | 3 | 115 s | 3.4 s | 3 | 2 | $1100 | 38 / 28 / 28 / 5 |
-| 4 | 130 s | 3 s | 4 | 3 | $1500 | 36 / 27 / 27 / 10 |
+| 4 | 130 s | 4 s | 4 | 3 | $1500 | 36 / 27 / 27 / 10 |
 | 5 | 145 s | 4 s | 4 | 4 | $1900 | 34 / 26 / 26 / 15 |
 | 6 | 160 s | 3.8 s | 5 | 5 | $2500 | 32 / 24 / 24 / 20 |
 | 7 | 180 s | 3.6 s | 5 | 6 | $3000 | 30 / 22 / 22 / 25 |
@@ -336,6 +336,10 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-25 · 2.16.1 · Guardia 4 más tranquila
+
+- Llegadas de la guardia 4: 3 → 4 s, para que no sea la más apurada justo cuando estrena REFERIR. La meta no cambia.
 
 ### 2026-12-25 · 2.16.0 · Menos carga: un destino por guardia y fila más tranquila
 

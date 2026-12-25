@@ -43,7 +43,7 @@ export const LEVELS = [
     destinations: ["ALTA", "CE", "OBS", "UCE", "REF_URG"],
     name: "Guardia 4: El Dr. Simi y la Receta Mágica",
     duration: 130,
-    spawnRate: 3000,
+    spawnRate: 4000,
     beds: 4,
     uce: 3,
     goal: 1500,
