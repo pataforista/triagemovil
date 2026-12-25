@@ -15,7 +15,7 @@ const PARSERS = [
     read: (raw) => {
       const v = num(raw);
       if (v === null) return { value: raw, status: /inestable|rvr/i.test(raw) ? 'danger' : 'normal' };
-      return { value: `${v} lpm`, status: grade(v, (x) => x > 100 || x < 50, (x) => x > 90 || x < 60) };
+      return { value: `${v} lpm`, status: grade(v, (x) => x >= 120 || x < 50, (x) => x >= 100 || x < 60) };
     },
   },
   {
@@ -33,8 +33,8 @@ const PARSERS = [
     read: (raw) => {
       const m = raw.match(/(\d+)\/(\d+)/);
       if (m) {
-        const sys = +m[1];
-        return { value: `${m[1]}/${m[2]}`, status: grade(sys, (x) => x > 150 || x < 90, (x) => x > 135 || x < 100) };
+        const [sys, dia] = [+m[1], +m[2]];
+        return { value: `${m[1]}/${m[2]}`, status: grade(sys, (x) => x >= 180 || x < 90 || dia >= 120, (x) => x > 135 || x < 100) };
       }
       return /hipotensión/i.test(raw) ? { value: 'Hipotensión', status: 'danger' } : { value: raw, status: 'normal' };
     },

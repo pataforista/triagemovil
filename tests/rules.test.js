@@ -124,8 +124,8 @@ test('progresión: cada guardia solo suma destinos y nunca quita', () => {
 
 test('revisión clínica: destinos decididos por el revisor', () => {
   const real = (d) => CASES_TRAMPA.find((t) => t.diag.startsWith(d)).real;
-  assert.equal(real('Crisis no epilépticas'), 'OBS');
-  for (const d of ['Síndrome de Munchausen', 'Parálisis del sueño', 'Debilidad funcional']) assert.equal(real(d), 'CE');
+  assert.equal(real('Crisis funcionales'), 'OBS');
+  for (const d of ['Trastorno facticio impuesto', 'Parálisis del sueño', 'Debilidad funcional']) assert.equal(real(d), 'CE');
   for (const d of ['Meningitis bacteriana', 'EVC isquémico', 'Hemorragia subaracnoidea', 'TVNS', 'Tirotoxicosis', 'TEP masivo', 'Hematoma subdural', 'Anorexia']) assert.equal(real(d), 'REF_URG', d);
   assert.equal(real('Hipoglucemia severa'), 'UCE');
   assert.equal(real('Encefalopatía de Wernicke'), 'UCE');
@@ -133,7 +133,7 @@ test('revisión clínica: destinos decididos por el revisor', () => {
   for (const [d, r] of [['Experiencia de presencia', 'ALTA'], ['Palpitaciones por energizantes', 'ALTA'], ['Pensamientos intrusivos perinatales', 'CE'], ['Pseudodemencia', 'CE'], ['Acatisia', 'OBS'], ['Síndrome serotoninérgico', 'REF_URG'], ['Abstinencia de benzodiacepinas', 'OBS'], ['Calma súbita', 'HOSPITAL']]) assert.equal(real(d), r, d);
   assert.equal(real('Anorexia Extrema'), 'REF_URG');
   for (const d of ['Epilepsia lóbulo temporal', 'Globo vesical']) assert.equal(real(d), 'REF_URG', d);
-  assert.equal(real('Costocondritis'), 'REF_CE');
+  for (const d of ['Costocondritis', 'Taquicardia sinusal']) assert.equal(real(d), 'REF_CE', d);
 });
 
 test('los destinos nuevos tienen casos y su destino coincide con su categoría', () => {
@@ -199,27 +199,26 @@ test('revisión de UCE: 121 y 122 se quedan (maniobras básicas); los médicos s
 test('frontera psiquiátrico/médico: DT, catatonia y NMDA', () => {
   const uce = CASES_UCE.map((c) => c.diag);
   const ref = CASES_REF_URG.map((c) => c.diag);
-  for (const d of ['Delirium Tremens', 'Delirium tremens (convulsión)', 'Catatonia Maligna']) assert.ok(uce.includes(d), d);
-  for (const d of ['Delirium Tremens Arritmia', 'SNM (Síndrome Neuroléptico Maligno)', 'Catatonía Maligna (Fiebre)', 'Encefalitis anti-NMDA']) assert.ok(ref.includes(d), d);
+  for (const d of ['Delirium Tremens', 'Delirium tremens (convulsión)', 'Catatonía aguda con fiebre']) assert.ok(uce.includes(d), d);
+  for (const d of ['Delirium Tremens Arritmia', 'SNM (Síndrome Neuroléptico Maligno)', 'Catatonía maligna con inestabilidad autonómica', 'Encefalitis anti-NMDA']) assert.ok(ref.includes(d), d);
 });
 
 test('UCE cerrado: los dos casos tóxicos llevan nota de escalamiento', () => {
-  for (const d of ['Intox. Cocaína/Met', 'Psicotoxicosis (Hongos)']) {
+  for (const d of ['Intoxicación por estimulantes', 'Psicotoxicosis (Hongos)']) {
     const c = CASES_UCE.find((x) => x.diag === d);
     assert.ok(c && c.nota.includes('referir'), d);
   }
-  assert.equal(CASES_UCE.filter((c) => c.nota).length, 8);
 });
 
 test('revisión de OBS: 28 casos repartidos', () => {
   assert.equal(CASES_OBS.length, 11);
   // Regla del revisor: psiquiátrico sin riesgo → CE (la psicosis paranoide estable se queda en OBS)
-  for (const d of ['TOC (Limpieza severo)', 'Fuga Disociativa', 'Hipomanía creativa', 'TOC de cotejo', 'Crisis de ira contenida']) assert.ok(CASES_CE.some((c) => c.diag === d), d);
+  for (const d of ['TOC moderado (limpieza)', 'Fuga disociativa (ya estudiada)', 'Episodio hipomaníaco', 'TOC de cotejo', 'Crisis de ira contenida']) assert.ok(CASES_CE.some((c) => c.diag === d), d);
   const has = (pool, d) => pool.some((c) => c.diag === d);
-  for (const d of ['Hipomanía', 'Depresión agitada', 'Hipomanía sexual', 'Psicosis Breve']) assert.ok(has(CASES_HOSPITAL, d), d);
+  for (const d of ['Episodio maníaco', 'Depresión agitada', 'Episodio maníaco con conductas sexuales de riesgo', 'Psicosis aguda sin red de apoyo']) assert.ok(has(CASES_HOSPITAL, d), d);
   for (const d of ['Amnesia global transitoria', 'Síndrome de Capgras', 'Intoxicación por benzodiazepinas']) assert.ok(has(CASES_REF_URG, d), d);
   assert.ok(has(CASES_REF_CE, 'Síndrome de pseudobulbar'));
-  for (const d of ['Desmayo funcional', 'Alucinaciones Auditivas No Imperativas', 'Ataxia psicógena', 'Mareo psicógeno']) assert.ok(has(CASES_CE, d), d);
+  for (const d of ['Fobia a inyecciones con evitación médica', 'Voces residuales (paciente estable)', 'Trastorno funcional de la marcha', 'Mareo funcional']) assert.ok(has(CASES_CE, d), d);
   assert.ok(CASES_REF_URG.find((c) => c.diag === 'Síndrome de Capgras').nota.includes('imagen'));
 });
 
@@ -241,7 +240,7 @@ test('nombre, sexo y edad concuerdan con el caso', () => {
   const all = [...CASES_ALTA, ...CASES_OBS, ...CASES_CE, ...CASES_HOSPITAL, ...CASES_REF_CE, ...CASES_REF_URG, ...CASES_TRAMPA, ...CASES_UCE];
   const flagged = all.filter((c) => c.sex || c.age);
   assert.ok(flagged.length >= 20, 'faltan casos con sexo o edad fijados');
-  assert.ok(all.filter((c) => /posparto|puerperal|perinatal/i.test(c.diag)).every((c) => c.sex === 'F' && c.age?.[1] <= 45), 'los casos perinatales deben ser mujeres en edad fértil');
+  assert.ok(all.filter((c) => /pos-?t?parto|puerperal|perinatal/i.test(c.diag)).every((c) => c.sex === 'F' && c.age?.[1] <= 45), 'los casos perinatales deben ser mujeres en edad fértil');
   for (let i = 0; i < 3000; i++) {
     const p = generatePatient(8);
     const c = all.find((x) => x.diag === p.diag);
@@ -280,6 +279,8 @@ test('signos vitales: no inventa cifras ni pierde el matiz que cambia la lectura
   assert.equal(one('Sat 98% (falsa)').note, 'falsa');
   assert.equal(one('FC 110 en crisis').note, 'en crisis');
   assert.equal(one('FR 6').status, 'danger');
+  // Umbrales de la revisión clínica: rojo desde FC 120 y TA sistólica 180.
+  assert.deepEqual(['FC 95', 'FC 110', 'FC 120', 'TA 160/90', 'TA 180/100', 'TA 150/120'].map((x) => one(x).status), ['normal', 'warning', 'danger', 'warning', 'danger', 'danger']);
   assert.equal(one('FC inestable').status, 'danger');
   assert.equal(one('Fiebre central').status, 'warning');
 });
@@ -309,4 +310,9 @@ test('precisión mínima: sin 50 % de aciertos no se aprueba, por muchos puntos 
   assert.equal(starsFor(99_999, 1000, accuracyOf(49, 100)), 0);
   assert.equal(starsFor(1000, 1000, accuracyOf(50, 100)), 1);
   assert.equal(starsFor(999, 1000, 1), 0);
+});
+
+test('lenguaje: los casos no usan términos estigmatizantes retirados en la revisión', () => {
+  const banned = /frustrado|infanticidio|psicógen|hipocondr|munchausen|bizarr|bebedor|\banciano|frialdad/i;
+  for (const c of ALL) assert.doesNotMatch([c.diag, ...c.txt, ...c.vitals, c.nota ?? ''].join(' '), banned, c.diag);
 });

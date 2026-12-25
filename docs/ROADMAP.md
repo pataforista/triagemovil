@@ -9,7 +9,7 @@
 > la CI falla si cambia la app sin que cambie este archivo, un hook de Claude Code impide cerrar una sesión
 > en el mismo caso, y `CLAUDE.md` lo exige como primera instrucción.
 
-Última actualización: **2026-12-25** · versión `2.14.0`
+Última actualización: **2026-12-25** · versión `2.15.0`
 
 ---
 
@@ -27,7 +27,7 @@ glucosa, tiamina, naloxona, benzodiacepinas IV); lo **psiquiátrico sin riesgo**
 medicación IV o contención activa va a **URGENCIAS** y el de tratamiento largo (sujeción, TEC) a **HOSPITAL**. El Módulo B solo da más tiempo (reloj, llegadas y camas al 50 % durante 8 s); no da pistas. Ocho guardias de dificultad creciente; si llega a la meta de
 puntos, "cena".
 
-Uso educativo y lúdico. Los umbrales y casos son didácticos; **no** son un protocolo clínico.
+Uso educativo y lúdico. **Prioridad del dueño: diversión y reflexión, no exhaustividad;** quien quiera profundizar tendrá que leer aparte. Los umbrales y casos son didácticos; **no** son un protocolo clínico.
 
 ## 2. Comandos
 
@@ -167,7 +167,7 @@ mezcla.
 
 Fórmula: guardia 1 fija; desde la 2, trampa = `min(5 % × (nivel − 2), 30 %)` y el resto se reparte 40/30/30.
 
-Inventario actual de casos (195): ALTA 47 · OBS 11 · UCE 16 · CE 42 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 5, OBS 5, UCE 2, HOSPITAL 1, REF_CE 1, REF_URG 21).
+Inventario actual de casos (195): ALTA 47 · OBS 11 · UCE 16 · CE 42 · HOSPITAL 13 · REF_CE 11 · REF_URG 17 · Trampa 38 (ALTA 3, CE 5, OBS 5, UCE 2, HOSPITAL 1, REF_CE 2, REF_URG 20).
 El reparto de la tabla vale para las categorías clásicas; los destinos nuevos toman parte de lo que no es trampa: **CE 10 % desde la guardia 3, REF_CE 7 % y REF_URG 3 % desde la 4, HOSPITAL 10 % desde la 5** (`NEW_SHARE` en `patients.js`). REF_URG también sale como trampa (18 casos). **Vigilar:** en la guardia 8 REF_URG llega a ~21 % de los pacientes (la categoría más frecuente, junto a ALTA).
 
 Destinos por guardia (desbloqueo): 1 ALTA, OBS · 2 + URGENCIAS · 3 + CE · 4 + REFERIR (urgencias / CE) · 5-8 + HOSPITAL.
@@ -186,6 +186,7 @@ En `src/data/patients.js`, dentro del arreglo de su categoría:
   se muestra como "Hallazgo". Conserva el matiz junto a la cifra: «(falsa)», «en crisis», «en reposo», «basal».
 - Trampa: `type: "TRAP"` y `real` con cualquier destino (`ALTA`, `CE`, `OBS`, `UCE`, `REF_URG`…).
 - Puntos por tipo: ALTA 80 · CE 90 · REF_CE 100 · OBS 120 · REF_URG 180 · HOSPITAL 190 · UCE 200 · trampa 150.
+- **Tono:** texto corto, sin estigma y neutro en género salvo motivo biológico. La nota invita a pensar en una idea; el estudio va fuera del juego.
 - `npm test` valida que todo caso tenga un destino válido.
 
 ### Agregar o ajustar una guardia
@@ -314,10 +315,7 @@ plantilla de PR siguen siendo necesarias.
 ## 10. Pendientes y próximos pasos
 
 Prioridad alta
-- [ ] Aplicar la revisión clínica cuando el revisor devuelva el Excel (195 casos, 15 temas prioritarios; generado desde 2.13.1).
-- [ ] Decisión del revisor sobre casos que no encajan limpio en la regla de decisión (auditoría 2.11.1): **URGENCIAS médicos** (Status epiléptico, Intoxicación por opioides, Psicotoxicosis por hongos; hoy se aceptan como estabilización básica); **ALTA con síntoma médico menor** (Cefalea tensional, Disfonía funcional, Fatiga visual); **REF_URG psiquiátricos** aprobados por inestabilidad médica (Sobredosis, Intento suicida, Capgras, Catatonía maligna).
 - [ ] Hacer que el espacio de camas presione de verdad (hoy casi no se llenan con juego perfecto); decidirlo con el tiempo real de decisión.
-- [ ] Decisión del revisor sobre pistas que engañan o no distinguen (revisión 2.13.0): **Anorexia (Alarma)** dice «Criterios de ingreso UCE» y se refiere; **Hipomanía** (HOSPITAL) e **Hipomanía creativa** (CE) comparten 3 días sin dormir, FC 100-105 y verborrea; **Taquicardia sinusal inapropiada** va a REFERIR a urgencias sin dato de urgencia (FC 110, EKG sinusal).
 - [ ] Medir el tiempo real de decisión de un jugador y ajustar las metas con `npm run simulate`.
 - [x] Revisión clínica de los 186 casos completa (v2.9.0). El proyecto tiene **un solo revisor** (el dueño) y no hay segunda validación independiente: el contenido clínico es didáctico y no está auditado.
 
@@ -338,6 +336,15 @@ Prioridad baja
 ## 11. Bitácora de cambios
 
 Formato: fecha · versión · resumen. La entrada más reciente va arriba.
+
+### 2026-12-25 · 2.15.0 · Revisión clínica aplicada
+
+- Aplicadas las 15 decisiones de prioridad y los cambios de lenguaje del resumen de revisión, que el dueño dio por revisado. Detalle y fuentes en `docs/REVISION_CLINICA.md` (bloque 2.15.0).
+- Único cambio de destino: taquicardia sinusal inapropiada pasa de REFERIR A URGENCIAS a REFERIR A CE.
+- Umbrales: FC en rojo desde 120 y ámbar desde 100; TA en rojo desde 180 sistólica o 120 diastólica.
+- HOSPITAL deja de describirse con «sujeción»; URGENCIAS pone primero la palabra. ALTA admite molestias médicas menores.
+- El repaso abre con una pregunta de reflexión. Prueba que impide volver a los términos retirados.
+- El Excel revisado no se recibió: los textos los redactó Claude a partir del resumen y los casos que este no menciona quedaron igual.
 
 ### 2026-12-25 · 2.14.0 · Mínimo de 50 % de aciertos para aprobar
 

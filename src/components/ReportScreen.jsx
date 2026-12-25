@@ -138,6 +138,7 @@ export default function ReportScreen({ level, score, accuracy, shift, isLast, on
       {missed.length > 0 && (
         <details className="panel p-4">
           <summary className="font-bold cursor-pointer min-h-[28px]">🔍 Repasar {missed.length} {missed.length === 1 ? 'caso' : 'casos'}</summary>
+          <p className="mt-2 text-sm text-sky-300">¿Qué dato te habría hecho decidir distinto?</p>
           <ul className="mt-3 space-y-3">
             {missed.map((c) => (
               <li key={c.id} className="flex gap-3 border-t border-white/10 pt-3 text-sm leading-snug">

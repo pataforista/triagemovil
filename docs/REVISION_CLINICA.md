@@ -166,3 +166,35 @@ Se añaden para diluir la repetición de las trampas tras bajar el peso de REF_U
 **Revisión desde el juego (v2.10.3):** acatisia, abstinencia de benzodiacepinas, pensamientos intrusivos perinatales y psicosis puerperal estable reescritos para que sus pistas concuerden con la regla de decisión (ver bitácora).
 
 **Ajuste (v2.11.0):** epilepsia de lóbulo temporal y globo vesical → REFERIR a urgencias; costocondritis → REFERIR a CE (regla: médico no psiquiátrico se refiere).
+
+## Bloque 2.15.0 · Revisión de los 195 casos (2026-12-25)
+
+El dueño dio la revisión por buena. Se aplicó a partir de su resumen (el Excel revisado no se recibió); redacción breve de Claude.
+
+| Tema | Decisión aplicada |
+| --- | --- |
+| Anorexia (Alarma) | Se refiere; se quita «Criterios de ingreso UCE» y se agregan datos objetivos |
+| Manía / hipomanía | HOSPITAL si hay deterioro grave; CE si conserva juicio y funcionamiento |
+| Taquicardia sinusal inapropiada | **REF_URG → REF_CE** |
+| Catatonía con fiebre | Estable → URGENCIAS; con inestabilidad autonómica → REFERIR A URGENCIAS |
+| Delirium tremens | URGENCIAS; se refiere con fiebre ≥ 39.5 °C, arritmia, hipotensión, hipoxemia o convulsión que no cede |
+| Psicosis | CE si está estable en tratamiento; OBS si recae; HOSPITAL si pierde el juicio o no tiene red |
+| Amnesia y fuga | CE solo si ya se estudió; si no, REFERIR A URGENCIAS |
+| Médicos menores en ALTA; naloxona y benzodiacepina IV en URGENCIAS | Se confirman como excepciones |
+| Lenguaje | Sin «frustrado», «infanticidio», «psicógeno», «hipocondría», «anciano», etc. |
+
+El resumen daba «39.5–40 °C» para la fiebre: se tomó 39.5, el valor más prudente.
+
+### Cotejo con otras fuentes (PubMed)
+
+Se leyeron **resúmenes, no textos completos**. Respaldan la orientación general, no cada cifra del juego.
+
+| Punto | Fuente | Qué aporta |
+| --- | --- | --- |
+| Catatonía | Rogers et al., 2023, https://doi.org/10.1177/02698811231158232 | Guía de consenso: benzodiacepinas y TEC; trata aparte la forma maligna |
+| Catatonía | Sienaert et al., 2014, https://doi.org/10.3389/fpsyt.2014.00181 | La forma maligna, con fiebre y alteración autonómica, amenaza la vida |
+| Agitación | Richmond et al., 2012, https://doi.org/10.5811/westjem.2011.9.6864 | Desescalamiento verbal primero; evitar la sujeción siempre que se pueda |
+| Taquicardia sinusal | Yusuf y Camm, 2005, https://doi.org/10.1038/ncpcardio0068 | Es una entidad distinta de la taquicardia sinusal normal; hay que diferenciarlas |
+| Amnesia | Metin et al., 2024, https://doi.org/10.1186/s12991-024-00536-8 | Un caso: es difícil separar la amnesia disociativa de la orgánica |
+
+Sin confirmar en el cotejo: el corte de 39.5 °C, los umbrales de FC y TA, y el destino ambulatorio de la taquicardia sinusal inapropiada. Son criterio de la revisión.

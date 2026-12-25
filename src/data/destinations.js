@@ -2,13 +2,13 @@
 import { RULES } from '../game/rules.js';
 
 export const DEST_INFO = {
-  ALTA: { icon: '🏠', color: 'text-alta', short: 'A casa', hint: 'Leve o situacional, sin riesgo.', desc: 'Leve o situacional, sin riesgo. Se va a casa.', ex: 'Ansiedad situacional, duelo no complicado, fobia específica.' },
+  ALTA: { icon: '🏠', color: 'text-alta', short: 'A casa', hint: 'Leve o situacional, sin riesgo.', desc: 'Leve o situacional, sin riesgo. Se va a casa. Incluye molestias médicas menores que se quitan solas.', ex: 'Ansiedad situacional, duelo no complicado, fobia específica.' },
   CE: { icon: '📅', color: 'text-alta', short: 'Casa + cita (CE)', hint: 'Psiquiátrico sin riesgo que necesita seguimiento.', desc: 'Psiquiátrico sin riesgo que necesita seguimiento. Cita en consulta externa. (Desde la guardia 3.)', ex: 'Depresión leve, TDAH, insomnio crónico, TOC leve.' },
   OBS: { icon: '👁️', color: 'text-obs', short: 'Observación', hint: 'Psiquiátrico con riesgo o en crisis. Ocupa cama.', desc: 'Psiquiátrico con riesgo, o crisis aguda que espera valoración. Ocupa cama.', ex: 'Ideación suicida pasiva, autolesiones, intoxicación estable.' },
-  UCE: { icon: '💉', color: 'text-uce', short: 'Urgencias: IV', hint: 'Agitación o riesgo inminente: contención o medicación IV. Ocupa cama.', desc: 'Agitación o riesgo inminente: contención o medicación IV. Ocupa cama.', ex: 'Agitación violenta, plan suicida letal, delirium tremens.' },
+  UCE: { icon: '💉', color: 'text-uce', short: 'Urgencias: IV', hint: 'Agitación o riesgo inminente: calmar con la palabra y, si no basta, medicación IV. Ocupa cama.', desc: 'Agitación o riesgo inminente: calmar con la palabra y, si no basta, medicación IV. Ocupa cama.', ex: 'Agitación violenta, plan suicida con acceso a un arma, delirium tremens.' },
   REF_URG: { icon: '🚑', color: 'text-sky-300', short: 'A otras urgencias', hint: 'Problema médico (no psiquiátrico) urgente.', desc: 'Problema médico no psiquiátrico y urgente: el servicio solo trata psiquiatría y agitación. (Desde la guardia 4.)', ex: 'Ictus, TEP, meningitis, sepsis, hemorragia subaracnoidea.' },
   REF_CE: { icon: '📋', color: 'text-sky-300', short: 'A otra consulta', hint: 'Problema médico (no psiquiátrico) sin prisa.', desc: 'Problema médico no psiquiátrico y no urgente: va a la consulta de otra especialidad. (Desde la guardia 4.)', ex: 'Hipotiroidismo leve, intestino irritable, vértigo postural.' },
-  HOSPITAL: { icon: '🏥', color: 'text-uce', short: 'Hospitalizar', hint: 'Psiquiátrico grave que necesita ingreso largo. No ocupa cama.', desc: 'Tratamiento largo, con sujeción o TEC. No ocupa cama. (Desde la guardia 5.)', ex: 'Psicosis resistente, depresión grave.' },
+  HOSPITAL: { icon: '🏥', color: 'text-uce', short: 'Hospitalizar', hint: 'Psiquiátrico grave que necesita ingreso largo. No ocupa cama.', desc: 'Psiquiátrico grave que necesita ingreso y tratamiento largo (p. ej. TEC). No ocupa cama. (Desde la guardia 5.)', ex: 'Primer episodio psicótico, manía, depresión con plan suicida.' },
 };
 
 /** Botones principales. Con una sola opción activa, tocar decide; con dos, se elige la variante. */
